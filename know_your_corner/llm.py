@@ -1,7 +1,7 @@
 """AI access: the only module that imports the Gemini SDK."""
 
+import threading
 from dataclasses import dataclass
-from functools import cache
 from typing import Any
 
 from google import genai
@@ -24,11 +24,20 @@ class ModelReply:
     calls: list[ToolCall]
 
 
-@cache
+_lock = threading.Lock()
+_shared: genai.Client | None = None
+
+
 def _client() -> genai.Client:
-    if not config.GOOGLE_API_KEY:
-        raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
-    return genai.Client(api_key=config.GOOGLE_API_KEY)
+    # One client for all threads. @cache is not thread-safe: parallel first calls each built a
+    # client, and the extras were garbage-collected mid-request, closing their connection.
+    global _shared
+    with _lock:
+        if _shared is None:
+            if not config.GOOGLE_API_KEY:
+                raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
+            _shared = genai.Client(api_key=config.GOOGLE_API_KEY)
+        return _shared
 
 
 def send(
