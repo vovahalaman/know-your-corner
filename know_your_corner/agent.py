@@ -8,7 +8,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-from know_your_corner import llm, prompts, tools
+from know_your_corner import llm, prompts, tools, tracing
 
 log = logging.getLogger(__name__)
 
@@ -28,8 +28,10 @@ class Turn:
 def _run_calls(calls: list[llm.ToolCall]) -> list[dict[str, Any]]:
     results = []
     for call in calls:
-        result = tools.run_tool(call.name, call.arguments)
-        is_error = "error" in result
+        with tracing.langfuse.start_as_current_observation(as_type="tool", name=call.name, input=call.arguments) as obs:
+            result = tools.run_tool(call.name, call.arguments)
+            is_error = "error" in result
+            obs.update(output=result, metadata={"call_id": call.id}, level="WARNING" if is_error else None)
         log.info("tool %s(%s) -> %s", call.name, call.arguments, "error" if is_error else "ok")
         results.append(
             {
@@ -43,7 +45,21 @@ def _run_calls(calls: list[llm.ToolCall]) -> list[dict[str, Any]]:
     return results
 
 
-def handle(user_text: str, previous_interaction_id: str | None) -> Turn:
+@tracing.observe(name="chat-turn", as_type="agent", capture_input=False, capture_output=False)
+def handle(user_text: str, previous_interaction_id: str | None, session_id: str | None = None) -> Turn:
+    # session_id groups a conversation's turns in Langfuse; it never reaches the model.
+    with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
+        turn = _handle(user_text, previous_interaction_id)
+    tracing.langfuse.update_current_span(
+        input=user_text,
+        output=turn.text,
+        metadata={"ok": turn.ok, "interaction_id": turn.interaction_id},
+        level=None if turn.ok else "WARNING",
+    )
+    return turn
+
+
+def _handle(user_text: str, previous_interaction_id: str | None) -> Turn:
     input: str | list[dict[str, Any]] = prompts.wrap_message(user_text)
     interaction_id = previous_interaction_id
 
