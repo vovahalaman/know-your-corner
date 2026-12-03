@@ -1,0 +1,284 @@
+{
+  "_meta": {
+    "source": {
+      "name": "Metro Lisboa network map, read 2026-11",
+      "url": "https://www.metrolisboa.pt/viajar/mapas-e-diagramas/"
+    },
+    "status": "Station order and coordinates.",
+    "compiled_by": null,
+    "assumptions": {
+      "minutes_per_stop": 2,
+      "transfer_minutes": 5,
+      "walk_m_per_min": 80,
+      "walk_detour": 1.3
+    }
+  },
+  "lines": {
+    "blue": [
+      "Reboleira",
+      "Amadora Este",
+      "Alfornelos",
+      "Pontinha",
+      "Carnide",
+      "Colégio Militar/Luz",
+      "Alto dos Moinhos",
+      "Laranjeiras",
+      "Jardim Zoológico",
+      "Praça de Espanha",
+      "São Sebastião",
+      "Parque",
+      "Marquês de Pombal",
+      "Avenida",
+      "Restauradores",
+      "Baixa-Chiado",
+      "Terreiro do Paço",
+      "Santa Apolónia"
+    ],
+    "yellow": [
+      "Odivelas",
+      "Senhor Roubado",
+      "Ameixoeira",
+      "Lumiar",
+      "Quinta das Conchas",
+      "Campo Grande",
+      "Cidade Universitária",
+      "Entre Campos",
+      "Campo Pequeno",
+      "Saldanha",
+      "Picoas",
+      "Marquês de Pombal",
+      "Rato"
+    ],
+    "green": [
+      "Telheiras",
+      "Campo Grande",
+      "Alvalade",
+      "Roma",
+      "Areeiro",
+      "Alameda",
+      "Arroios",
+      "Anjos",
+      "Intendente",
+      "Martim Moniz",
+      "Rossio",
+      "Baixa-Chiado",
+      "Cais do Sodré"
+    ],
+    "red": [
+      "São Sebastião",
+      "Saldanha",
+      "Alameda",
+      "Olaias",
+      "Bela Vista",
+      "Chelas",
+      "Olivais",
+      "Cabo Ruivo",
+      "Oriente",
+      "Moscavide",
+      "Encarnação",
+      "Aeroporto"
+    ]
+  },
+  "stations": {
+    "Reboleira": {
+      "lat": 38.7522,
+      "lon": -9.2246
+    },
+    "Amadora Este": {
+      "lat": 38.7585,
+      "lon": -9.2185
+    },
+    "Alfornelos": {
+      "lat": 38.7608,
+      "lon": -9.2048
+    },
+    "Pontinha": {
+      "lat": 38.7623,
+      "lon": -9.1967
+    },
+    "Carnide": {
+      "lat": 38.7593,
+      "lon": -9.1925
+    },
+    "Colégio Militar/Luz": {
+      "lat": 38.753,
+      "lon": -9.1886
+    },
+    "Alto dos Moinhos": {
+      "lat": 38.7497,
+      "lon": -9.1803
+    },
+    "Laranjeiras": {
+      "lat": 38.7484,
+      "lon": -9.1726
+    },
+    "Jardim Zoológico": {
+      "lat": 38.7422,
+      "lon": -9.1686
+    },
+    "Praça de Espanha": {
+      "lat": 38.7378,
+      "lon": -9.1588
+    },
+    "São Sebastião": {
+      "lat": 38.7344,
+      "lon": -9.1545
+    },
+    "Parque": {
+      "lat": 38.7295,
+      "lon": -9.1503
+    },
+    "Marquês de Pombal": {
+      "lat": 38.7253,
+      "lon": -9.1498
+    },
+    "Avenida": {
+      "lat": 38.72,
+      "lon": -9.1458
+    },
+    "Restauradores": {
+      "lat": 38.7154,
+      "lon": -9.1414
+    },
+    "Baixa-Chiado": {
+      "lat": 38.7106,
+      "lon": -9.1395
+    },
+    "Terreiro do Paço": {
+      "lat": 38.7075,
+      "lon": -9.1338
+    },
+    "Santa Apolónia": {
+      "lat": 38.7139,
+      "lon": -9.1225
+    },
+    "Odivelas": {
+      "lat": 38.793,
+      "lon": -9.173
+    },
+    "Senhor Roubado": {
+      "lat": 38.7857,
+      "lon": -9.1725
+    },
+    "Ameixoeira": {
+      "lat": 38.7798,
+      "lon": -9.1597
+    },
+    "Lumiar": {
+      "lat": 38.7729,
+      "lon": -9.1597
+    },
+    "Quinta das Conchas": {
+      "lat": 38.7672,
+      "lon": -9.1555
+    },
+    "Campo Grande": {
+      "lat": 38.7601,
+      "lon": -9.158
+    },
+    "Cidade Universitária": {
+      "lat": 38.7518,
+      "lon": -9.1588
+    },
+    "Entre Campos": {
+      "lat": 38.7477,
+      "lon": -9.1487
+    },
+    "Campo Pequeno": {
+      "lat": 38.7418,
+      "lon": -9.147
+    },
+    "Saldanha": {
+      "lat": 38.7353,
+      "lon": -9.1453
+    },
+    "Picoas": {
+      "lat": 38.7306,
+      "lon": -9.1467
+    },
+    "Rato": {
+      "lat": 38.7202,
+      "lon": -9.1543
+    },
+    "Telheiras": {
+      "lat": 38.7605,
+      "lon": -9.166
+    },
+    "Alvalade": {
+      "lat": 38.7533,
+      "lon": -9.144
+    },
+    "Roma": {
+      "lat": 38.7487,
+      "lon": -9.1415
+    },
+    "Areeiro": {
+      "lat": 38.7423,
+      "lon": -9.1335
+    },
+    "Alameda": {
+      "lat": 38.737,
+      "lon": -9.1335
+    },
+    "Arroios": {
+      "lat": 38.7333,
+      "lon": -9.1347
+    },
+    "Anjos": {
+      "lat": 38.7267,
+      "lon": -9.1352
+    },
+    "Intendente": {
+      "lat": 38.7222,
+      "lon": -9.1355
+    },
+    "Martim Moniz": {
+      "lat": 38.717,
+      "lon": -9.1356
+    },
+    "Rossio": {
+      "lat": 38.7138,
+      "lon": -9.1385
+    },
+    "Cais do Sodré": {
+      "lat": 38.706,
+      "lon": -9.1455
+    },
+    "Olaias": {
+      "lat": 38.739,
+      "lon": -9.124
+    },
+    "Bela Vista": {
+      "lat": 38.747,
+      "lon": -9.117
+    },
+    "Chelas": {
+      "lat": 38.7552,
+      "lon": -9.114
+    },
+    "Olivais": {
+      "lat": 38.761,
+      "lon": -9.1115
+    },
+    "Cabo Ruivo": {
+      "lat": 38.7625,
+      "lon": -9.1045
+    },
+    "Oriente": {
+      "lat": 38.7678,
+      "lon": -9.099
+    },
+    "Moscavide": {
+      "lat": 38.775,
+      "lon": -9.102
+    },
+    "Encarnação": {
+      "lat": 38.7755,
+      "lon": -9.1155
+    },
+    "Aeroporto": {
+      "lat": 38.7686,
+      "lon": -9.1281
+    }
+  }
+}

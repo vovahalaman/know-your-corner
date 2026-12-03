@@ -1,0 +1,1828 @@
+{
+  "_meta": {
+    "description": "Indicative monthly rents (EUR) for students in Lisbon, by neighbourhood. Ranges combine published sources; null = no data found.",
+    "compiled_on": "2026-11-26",
+    "city_reference": {
+      "rent_room_avg": 550,
+      "source": "observatorio_2026_08",
+      "price_date": "2026-08"
+    },
+    "sources": {
+      "observatorio_2026_08": {
+        "name": "Observatório do Alojamento Estudantil (student.alfredo.pt), late Aug 2026",
+        "url": "https://observador.pt/2026/08/26/rendas-sobem-10-em-lisboa-apos-colocacoes-no-ensino-superior-quarto-custa-ja-550e-e-ultrapassa-o-apoio-das-bolsas/"
+      },
+      "placetostay_2026_05": {
+        "name": "Place to Stay, Cost of living in Lisbon for students (6 May 2026)",
+        "url": "https://placetostay.pt/blog/cost-of-living-lisbon-students-2026/"
+      },
+      "spotahome_guide_2026_03": {
+        "name": "Spotahome, Lisbon Neighborhoods Guide 2026 (9 Mar 2026)",
+        "url": "https://living.spotahome.com/lisbon-neighborhoods-guide-where-to-live-in-2026/"
+      },
+      "spotahome_index_2026_01": {
+        "name": "Spotahome Index, cheapest neighbourhoods (updated 9 Jan 2026)",
+        "url": "https://www.spotahome.com/blog/cheapest-neighbourhoods-in-lisbon/"
+      },
+      "uniplaces_col_2026": {
+        "name": "Uniplaces, Cost of Living in Lisbon 2026 (~Jun 2026)",
+        "url": "https://www.uniplaces.com/city-explorer/cost-of-living-in-lisbon-2026/"
+      },
+      "uniplaces_sites_2026": {
+        "name": "Uniplaces, Best Websites for Student Accommodation in Lisbon 2026 (~Mar 2026)",
+        "url": "https://www.uniplaces.com/city-explorer/best-websites-to-find-student-accommodation-in-lisbon-2026-guide/"
+      },
+      "spotahome_rental_guide_2026_02": {
+        "name": "Spotahome, Lisbon rental guide (2026) (18 Feb 2026)",
+        "url": "https://www.spotahome.com/blog/lisbon-rental-guide-2026/"
+      }
+    },
+    "bus_lines_source": {
+      "name": "Carris line pages (carris.pt/viaje/carreiras), stop lists with coordinates, read 2026-11-26",
+      "url": "https://www.carris.pt/viaje/carreiras/",
+      "method": "Day bus and tram lines with a stop within 300 m of the neighborhood's central stops. Night lines 201-210 excluded."
+    }
+  },
+  "neighborhoods": [
+    {
+      "id": "baixa",
+      "name": "Baixa",
+      "parish_id": "santa-maria-maior",
+      "rent_room": {
+        "min": 600,
+        "max": 850
+      },
+      "rent_studio": {
+        "min": 1000,
+        "max": 1500
+      },
+      "rent_t1": {
+        "min": 1500,
+        "max": 2200
+      },
+      "rent_t2": {
+        "min": 2200,
+        "max": 3500
+      },
+      "sources": [
+        "spotahome_guide_2026_03",
+        "uniplaces_sites_2026"
+      ],
+      "price_date": "2026-03",
+      "student_notes": "Mostly short-term/tourist stock; few student rooms.",
+      "aliases": [],
+      "metro_lines": [
+        "blue",
+        "green"
+      ],
+      "nearest_stations": [
+        "Baixa-Chiado",
+        "Rossio",
+        "Terreiro do Paço"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "10B",
+        "12E",
+        "15E",
+        "19B",
+        "25E",
+        "28E",
+        "51E",
+        "706",
+        "708",
+        "709",
+        "711",
+        "722",
+        "728",
+        "732",
+        "734",
+        "735",
+        "736",
+        "737",
+        "744",
+        "746",
+        "759",
+        "760",
+        "774",
+        "781",
+        "782",
+        "783",
+        "794"
+      ],
+      "lifestyle": {
+        "note": "Flat, central downtown by the river, crowded with tourists all day but quiet at night because few people live there. The Ribeira das Naus riverfront lawn is a popular sunbathing spot.",
+        "tags": [
+          "touristy",
+          "lively",
+          "flat",
+          "riverside"
+        ],
+        "sources": [
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://www.visitlisboa.com/en/places/baixa-chiado",
+          "https://www.visitlisboa.com/en/places/ribeira-das-naus"
+        ],
+        "flags": null
+      }
+    },
+    {
+      "id": "chiado",
+      "name": "Chiado",
+      "parish_id": "misericordia",
+      "rent_room": {
+        "min": 600,
+        "max": 850
+      },
+      "rent_studio": {
+        "min": 1000,
+        "max": 1500
+      },
+      "rent_t1": {
+        "min": 1500,
+        "max": 2200
+      },
+      "rent_t2": {
+        "min": 2200,
+        "max": 3500
+      },
+      "sources": [
+        "spotahome_guide_2026_03",
+        "uniplaces_sites_2026"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "blue",
+        "green"
+      ],
+      "nearest_stations": [
+        "Baixa-Chiado"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "12E",
+        "22B",
+        "24E",
+        "25E",
+        "28E",
+        "51E",
+        "758",
+        "774"
+      ],
+      "lifestyle": {
+        "note": "Polished area of theatres, cafés, bookshops and boutiques, uphill from Baixa. Calmer than neighbouring Bairro Alto, but pricey and busy with visitors.",
+        "tags": [
+          "upscale",
+          "touristy",
+          "lively",
+          "hilly"
+        ],
+        "sources": [
+          "https://housinganywhere.com/Lisbon--Portugal/best-neighbourhoods-in-lisbon",
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://www.uniplaces.com/city-explorer/best-neighborhoods-in-lisbon-for-students-a-complete-guide/"
+        ],
+        "flags": "Noise level is contested (see disagreements). The \"good for light sleepers\" claim is [snippet], so it is left out."
+      }
+    },
+    {
+      "id": "bairro-alto",
+      "name": "Bairro Alto",
+      "parish_id": "misericordia",
+      "rent_room": {
+        "min": 525,
+        "max": 775
+      },
+      "rent_studio": {
+        "min": 900,
+        "max": 1400
+      },
+      "rent_t1": {
+        "min": 1300,
+        "max": 2000
+      },
+      "rent_t2": {
+        "min": 2000,
+        "max": 3200
+      },
+      "sources": [
+        "spotahome_guide_2026_03",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Nightlife = noise at night.",
+      "aliases": [],
+      "metro_lines": [
+        "blue",
+        "green"
+      ],
+      "nearest_stations": [
+        "Baixa-Chiado"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "12E",
+        "22B",
+        "24E",
+        "25E",
+        "28E",
+        "51E",
+        "758",
+        "774"
+      ],
+      "lifestyle": {
+        "note": "Lisbon's main nightlife district: quiet by day, packed and loud at night (especially Thursday to Saturday), with street drinking until the early hours. Popular with students and night owls, but steep and full of short-term rentals.",
+        "tags": [
+          "nightlife",
+          "lively",
+          "student-heavy",
+          "touristy",
+          "hilly"
+        ],
+        "sources": [
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://housinganywhere.com/Lisbon--Portugal/best-neighbourhoods-in-lisbon",
+          "https://www.visitlisboa.com/en/places/bairro-alto"
+        ],
+        "flags": "`student-heavy` is qualitative (Uniplaces, Portugalist)."
+      }
+    },
+    {
+      "id": "cais-do-sodre",
+      "name": "Cais do Sodré",
+      "parish_id": "misericordia",
+      "rent_room": {
+        "min": 525,
+        "max": 775
+      },
+      "rent_studio": {
+        "min": 900,
+        "max": 1400
+      },
+      "rent_t1": {
+        "min": 1300,
+        "max": 2000
+      },
+      "rent_t2": {
+        "min": 1900,
+        "max": 3000
+      },
+      "sources": [
+        "spotahome_guide_2026_03",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Cais do Sodré"
+      ],
+      "train_or_bus_notes": "Also Cascais train line and ferries to Cacilhas.",
+      "bus_lines": [
+        "12E",
+        "15E",
+        "18E",
+        "22B",
+        "25E",
+        "28E",
+        "706",
+        "714",
+        "728",
+        "732",
+        "735",
+        "736",
+        "758",
+        "760",
+        "774",
+        "781",
+        "782"
+      ],
+      "lifestyle": {
+        "note": "Riverside transport hub with a bar scene around Pink Street that stays loud until late. The best base for beaches: the Cascais train reaches Carcavelos in about 25 minutes, and ferries cross to the south bank towards Costa da Caparica.",
+        "tags": [
+          "nightlife",
+          "lively",
+          "riverside",
+          "beach-access",
+          "touristy",
+          "flat",
+          "sporty"
+        ],
+        "sources": [
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://www.visitlisboa.com/en/places/cais-do-sodre",
+          "https://www.thelisbonconnection.com/cais-do-sodre-lisbons-major-railway-station-and-ferry-terminal/",
+          "https://greatruns.com/lisbon-riverside-path/"
+        ],
+        "flags": "`sporty` refers only to the lit, flat riverside running and cycling path to Belém (about 7.5 km). Journey time to Cascais differs between sources."
+      }
+    },
+    {
+      "id": "principe-real",
+      "name": "Príncipe Real",
+      "parish_id": "santo-antonio",
+      "rent_room": {
+        "min": 575,
+        "max": 850
+      },
+      "rent_studio": {
+        "min": 900,
+        "max": 1400
+      },
+      "rent_t1": {
+        "min": 1300,
+        "max": 2000
+      },
+      "rent_t2": {
+        "min": 2000,
+        "max": 3200
+      },
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-05",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "yellow"
+      ],
+      "nearest_stations": [
+        "Rato"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "19B",
+        "22B",
+        "24E",
+        "51E",
+        "758",
+        "773"
+      ],
+      "lifestyle": {
+        "note": "Leafy, calm and upscale area built around the Jardim do Príncipe Real, with design shops, restaurants and nearby viewpoints. Quiet except on the Bairro Alto side, and among the most expensive places to rent in Lisbon.",
+        "tags": [
+          "quiet",
+          "residential",
+          "green",
+          "upscale",
+          "hilly"
+        ],
+        "sources": [
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://housinganywhere.com/Lisbon--Portugal/best-neighbourhoods-in-lisbon",
+          "https://www.visitlisboa.com/en/places/principe-real"
+        ],
+        "flags": "Its gardens are small. No metro in the middle of the area."
+      }
+    },
+    {
+      "id": "santos",
+      "name": "Santos",
+      "parish_id": "estrela",
+      "rent_room": {
+        "min": 550,
+        "max": 850
+      },
+      "rent_studio": {
+        "min": 900,
+        "max": 1400
+      },
+      "rent_t1": {
+        "min": 1300,
+        "max": 2000
+      },
+      "rent_t2": {
+        "min": 1900,
+        "max": 3000
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": "No metro. Santos station on the Cascais train line.",
+      "bus_lines": [
+        "15E",
+        "18E",
+        "25E",
+        "67B",
+        "706",
+        "713",
+        "714",
+        "727",
+        "728",
+        "732",
+        "760",
+        "774"
+      ],
+      "lifestyle": {
+        "note": "Creative, design-school area (IADE) near the river, calm in the daytime, with bars and a student pre-drinks scene around Jardim de Santos at night. Its club scene is said to be smaller than it used to be.",
+        "tags": [
+          "nightlife",
+          "lively",
+          "student-heavy",
+          "riverside",
+          "hilly"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/santos",
+          "https://lisboasecreta.co/en/santos-neighborhood-guide/"
+        ],
+        "flags": "`hilly` [inferred] (flat by the river, sloping up towards Lapa). The size of the nightlife scene is contested (see disagreements)."
+      }
+    },
+    {
+      "id": "lapa",
+      "name": "Lapa",
+      "parish_id": "estrela",
+      "rent_room": {
+        "min": 600,
+        "max": 850
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "placetostay_2026_05"
+      ],
+      "price_date": "2026-05",
+      "student_notes": "Near ISEG.",
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "25E",
+        "28E",
+        "67B",
+        "713",
+        "773",
+        "774"
+      ],
+      "lifestyle": {
+        "note": "Quiet, upscale diplomatic quarter of palaces and embassies on a steep slope above the Tagus, next to Jardim da Estrela. Calm but expensive, and a long walk from the metro.",
+        "tags": [
+          "quiet",
+          "residential",
+          "upscale",
+          "hilly",
+          "family",
+          "green"
+        ],
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lapa,_Lisbon"
+        ],
+        "flags": "\"Long walk from the metro\" is [snippet] from a property site. `family` rests on a Time Out quote cited by Wikipedia. Little current (2024-26) coverage."
+      }
+    },
+    {
+      "id": "alfama",
+      "name": "Alfama",
+      "parish_id": "santa-maria-maior",
+      "rent_room": {
+        "min": 500,
+        "max": 800
+      },
+      "rent_studio": {
+        "min": 800,
+        "max": 1300
+      },
+      "rent_t1": {
+        "min": 1200,
+        "max": 1800
+      },
+      "rent_t2": {
+        "min": 1700,
+        "max": 2700
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "blue"
+      ],
+      "nearest_stations": [
+        "Santa Apolónia",
+        "Terreiro do Paço"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "10B",
+        "12E",
+        "13B",
+        "28E",
+        "706",
+        "712",
+        "728",
+        "734",
+        "735",
+        "737",
+        "759",
+        "781",
+        "782",
+        "794",
+        "797"
+      ],
+      "lifestyle": {
+        "note": "Lisbon's oldest quarter, with steep cobbled lanes, fado houses and viewpoints over the Tagus. Very touristy, and the Santo António festival fills the streets with music for weeks in June.",
+        "tags": [
+          "local-traditional",
+          "touristy",
+          "hilly",
+          "riverside"
+        ],
+        "sources": [
+          "https://www.visitlisboa.com/en/places/alfama",
+          "https://www.portugalist.com/lisbon-neighbourhoods/",
+          "https://housinganywhere.com/Lisbon--Portugal/best-neighbourhoods-in-lisbon"
+        ],
+        "flags": "Quietness is contested (see disagreements). `riverside` is weak, applying only to the lower edge by the river."
+      }
+    },
+    {
+      "id": "graca",
+      "name": "Graça",
+      "parish_id": "sao-vicente",
+      "rent_room": {
+        "min": 500,
+        "max": 800
+      },
+      "rent_studio": {
+        "min": 800,
+        "max": 1300
+      },
+      "rent_t1": {
+        "min": 1200,
+        "max": 1800
+      },
+      "rent_t2": {
+        "min": 1700,
+        "max": 2700
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "10B",
+        "12E",
+        "13B",
+        "28E",
+        "55E",
+        "712",
+        "734",
+        "797"
+      ],
+      "lifestyle": {
+        "note": "Quiet, community-minded residential area on one of Lisbon's highest hills, with the Graça and Senhora do Monte viewpoints and the terraced Jardim da Cerca da Graça above the river. Less touristy than Alfama, though tram 28 brings visitors and the climbs are steep.",
+        "tags": [
+          "quiet",
+          "residential",
+          "hilly",
+          "green",
+          "local-traditional"
+        ],
+        "sources": [
+          "https://www.portugalhomes.com/pt/move-to-portugal/local-guides/graca",
+          "https://lisbonlisboaportugal.com/Alfama-Lisbon/graca-lisbon-neighbourhood.html",
+          "https://www.timeout.com/lisbon/attractions/jardim-da-cerca-da-graca-1"
+        ],
+        "flags": "A DN report described the garden as degraded (article date unclear)."
+      }
+    },
+    {
+      "id": "mouraria",
+      "name": "Mouraria",
+      "parish_id": "santa-maria-maior",
+      "rent_room": {
+        "min": 450,
+        "max": 750
+      },
+      "rent_studio": {
+        "min": 750,
+        "max": 1100
+      },
+      "rent_t1": {
+        "min": 1000,
+        "max": 1600
+      },
+      "rent_t2": {
+        "min": 1500,
+        "max": 2300
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Martim Moniz"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "12E",
+        "15E",
+        "25E",
+        "28E",
+        "51E",
+        "55E",
+        "708",
+        "709",
+        "711",
+        "732",
+        "734",
+        "736",
+        "737",
+        "746",
+        "759",
+        "760",
+        "774",
+        "783"
+      ],
+      "lifestyle": {
+        "note": "One of Lisbon's oldest quarters and the birthplace of fado, now strongly multicultural, with cheap global food around Martim Moniz. Around Largo do Intendente it has turned trendy, with more bars and tourists.",
+        "tags": [
+          "multicultural",
+          "lively",
+          "local-traditional",
+          "touristy",
+          "hilly",
+          "nightlife"
+        ],
+        "sources": [
+          "https://www.timeout.com/lisbon/things-to-do/10-things-to-do-in-mouraria-and-intendente",
+          "https://lisboasecreta.co/en/lisbon-neighborhoods-mouraria/"
+        ],
+        "flags": "`hilly` [inferred]. `nightlife` is moderate and [dated] (2018 sources). Nationality count varies (50, 56 or about 60)."
+      }
+    },
+    {
+      "id": "arroios",
+      "name": "Arroios",
+      "parish_id": "arroios",
+      "rent_room": {
+        "min": 450,
+        "max": 595
+      },
+      "rent_studio": {
+        "min": 750,
+        "max": 1100
+      },
+      "rent_t1": {
+        "min": 1000,
+        "max": 1600
+      },
+      "rent_t2": {
+        "min": 1500,
+        "max": 2300
+      },
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_guide_2026_03",
+        "spotahome_index_2026_01",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Popular, best-value central area for students; many furnished flats rented room by room. Walkable to IST.",
+      "aliases": [],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Arroios"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "17B",
+        "37B",
+        "49B",
+        "706",
+        "708",
+        "713",
+        "716",
+        "717",
+        "718",
+        "720",
+        "726",
+        "730",
+        "732",
+        "735",
+        "736",
+        "742",
+        "767",
+        "797"
+      ],
+      "lifestyle": {
+        "note": "Dense, lively area that Time Out calls Lisbon's most multicultural neighbourhood (and ranked the world's coolest in 2019), full of global food, bars and street art. Small green pockets include Jardim Constantino, with its kiosk concerts and outdoor cinema.",
+        "tags": [
+          "multicultural",
+          "lively",
+          "nightlife",
+          "residential",
+          "student-heavy"
+        ],
+        "sources": [
+          "https://timeout.com/lisbon/arroios-lisbon-neighbourhood-guide",
+          "https://www.timeout.com/about/latest-news/from-lisbon-to-tokyo-via-lagos-arroios-shimokitazawa-and-onikan-top-time-outs-list-of-the-worlds-coolest-neighbourhoods-right-now-091719"
+        ],
+        "flags": "`student-heavy` [inferred] (next to Alameda/IST, not sourced). Terrain is mixed, so neither `flat` nor `hilly` is used."
+      }
+    },
+    {
+      "id": "anjos-intendente",
+      "name": "Anjos / Intendente",
+      "parish_id": "arroios",
+      "rent_room": {
+        "min": 365,
+        "max": 500
+      },
+      "rent_studio": {
+        "min": 750,
+        "max": 1100
+      },
+      "rent_t1": {
+        "min": 1000,
+        "max": 1600
+      },
+      "rent_t2": {
+        "min": 1500,
+        "max": 2300
+      },
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_guide_2026_03",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": null,
+      "aliases": [
+        "Anjos",
+        "Intendente"
+      ],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Anjos",
+        "Intendente"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "12E",
+        "13B",
+        "17B",
+        "28E",
+        "708",
+        "723",
+        "730",
+        "734",
+        "736"
+      ],
+      "lifestyle": {
+        "note": "Multicultural stretch of the Almirante Reis corridor with Nepali, Bengali and Chinese communities and their food. Largo do Intendente has turned from a red-light square into a trendy terrace-and-bar spot, and venues like the RDA69 cooperative add a grassroots edge.",
+        "tags": [
+          "multicultural",
+          "lively",
+          "nightlife",
+          "local-traditional",
+          "residential"
+        ],
+        "sources": [
+          "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/anjos-e-intendente-os-bairros-mais-coloridos-de-lisboa-por-quatro-guias-locais",
+          "https://www.timeout.com/lisbon/things-to-do/10-things-to-do-in-mouraria-and-intendente",
+          "https://spottedbylocals.com/lisbon/regueirao-dos-anjos"
+        ],
+        "flags": "The nightlife is bar-based rather than clubbing. Main Time Out sources are [dated] (2018). No park data."
+      }
+    },
+    {
+      "id": "alameda",
+      "name": "Alameda",
+      "parish_id": "areeiro",
+      "rent_room": {
+        "min": 350,
+        "max": 550
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Next to IST.",
+      "aliases": [],
+      "metro_lines": [
+        "green",
+        "red"
+      ],
+      "nearest_stations": [
+        "Alameda"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "17B",
+        "37B",
+        "49B",
+        "706",
+        "708",
+        "713",
+        "716",
+        "717",
+        "718",
+        "720",
+        "722",
+        "730",
+        "735",
+        "736",
+        "742",
+        "767",
+        "797"
+      ],
+      "lifestyle": {
+        "note": "One of Lisbon's biggest student neighbourhoods, built around IST's campus and the large Alameda lawn, where people picnic and kick a ball around. Casual and relaxed, with green and red metro lines, and the nightlife is mostly a cheap-beer kiosk.",
+        "tags": [
+          "student-heavy",
+          "residential",
+          "green",
+          "sporty",
+          "quiet",
+          "flat"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/alameda",
+          "https://tecnico.ulisboa.pt/en/about-tecnico/campus/alameda/"
+        ],
+        "flags": "`flat` [inferred] (the lawn slopes gently). `sporty` is mainly IST's own facilities (tennis, squash, padel, pavilion); access for non-IST students is not confirmed."
+      }
+    },
+    {
+      "id": "areeiro",
+      "name": "Areeiro",
+      "parish_id": "areeiro",
+      "rent_room": {
+        "min": 450,
+        "max": 600
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_index_2026_01",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Areeiro"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "49B",
+        "705",
+        "708",
+        "717",
+        "718",
+        "720",
+        "722",
+        "735",
+        "756",
+        "767",
+        "793"
+      ],
+      "lifestyle": {
+        "note": "Flat, unshowy 1940s–60s residential area with neighbourhood cafés and few tourists. The Alameda lawn and the IST student scene are a short walk away.",
+        "tags": [
+          "quiet",
+          "residential",
+          "flat",
+          "student-heavy",
+          "family",
+          "local-traditional"
+        ],
+        "sources": [
+          "https://lisbonproperty-pt.pages.dev/areas/areeiro",
+          "https://www.casafari.com/area-guide/portugal/lisbon/areeiro-property/",
+          "https://www.uniplaces.com/neighbourhood/lisbon/alameda"
+        ],
+        "flags": "Main source is a property marketing site. `student-heavy` comes from being next to Alameda/IST."
+      }
+    },
+    {
+      "id": "saldanha",
+      "name": "Saldanha",
+      "parish_id": "avenidas-novas",
+      "rent_room": {
+        "min": 500,
+        "max": 725
+      },
+      "rent_studio": {
+        "min": 850,
+        "max": 1250
+      },
+      "rent_t1": {
+        "min": 1100,
+        "max": 1600
+      },
+      "rent_t2": {
+        "min": 1700,
+        "max": 2500
+      },
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_guide_2026_03",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "yellow",
+        "red"
+      ],
+      "nearest_stations": [
+        "Saldanha",
+        "Picoas"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "17B",
+        "712",
+        "713",
+        "716",
+        "720",
+        "722",
+        "726",
+        "727",
+        "730",
+        "732",
+        "736",
+        "738",
+        "742",
+        "744",
+        "753",
+        "767",
+        "783",
+        "798"
+      ],
+      "lifestyle": {
+        "note": "Busy central business and shopping hub a short walk from IST, with excellent metro links. Busy by day and calmer at night, with only small gardens such as Arco do Cego.",
+        "tags": [
+          "lively",
+          "residential",
+          "flat",
+          "student-heavy",
+          "upscale"
+        ],
+        "sources": [
+          "https://www.portugalhomes.com/pt/move-to-portugal/local-guides/saldanha",
+          "https://lisbonportugaltourism.com/guide/avenidas-novas.html",
+          "https://www.uniplaces.com/city-explorer/best-neighborhoods-in-lisbon-for-students-a-complete-guide/"
+        ],
+        "flags": "`lively` here means daytime bustle, not bars. Its nightlife is contested (see disagreements)."
+      }
+    },
+    {
+      "id": "avenidas-novas",
+      "name": "Avenidas Novas",
+      "parish_id": "avenidas-novas",
+      "rent_room": {
+        "min": 550,
+        "max": 700
+      },
+      "rent_studio": {
+        "min": 850,
+        "max": 1250
+      },
+      "rent_t1": {
+        "min": 1100,
+        "max": 1600
+      },
+      "rent_t2": {
+        "min": 1700,
+        "max": 2500
+      },
+      "sources": [
+        "spotahome_guide_2026_03",
+        "spotahome_index_2026_01"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "727",
+        "732",
+        "736",
+        "738",
+        "744",
+        "749",
+        "754",
+        "756",
+        "783",
+        "798"
+      ],
+      "lifestyle": {
+        "note": "District of broad, flat avenues and offices, anchored by the Gulbenkian museum and garden and concerts at Campo Pequeno. Practical and central rather than charming, with little nightlife and moderate hotel tourism.",
+        "tags": [
+          "quiet",
+          "flat",
+          "upscale",
+          "residential",
+          "green"
+        ],
+        "sources": [
+          "https://lisbonportugaltourism.com/guide/avenidas-novas.html",
+          "https://www.casafari.com/area-guide/portugal/lisbon/avenidas-novas-property"
+        ],
+        "flags": "`green` applies only to the Gulbenkian garden. `quiet` applies to evenings."
+      }
+    },
+    {
+      "id": "alvalade",
+      "name": "Alvalade",
+      "parish_id": "alvalade",
+      "rent_room": {
+        "min": 450,
+        "max": 610
+      },
+      "rent_studio": {
+        "min": 750,
+        "max": 1100
+      },
+      "rent_t1": {
+        "min": 880,
+        "max": 1150
+      },
+      "rent_t2": {
+        "min": 1400,
+        "max": 2000
+      },
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_guide_2026_03",
+        "spotahome_index_2026_01",
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Uniplaces range is for 'Cidade Universitária'.",
+      "aliases": [
+        "Cidade Universitária"
+      ],
+      "metro_lines": [
+        "green"
+      ],
+      "nearest_stations": [
+        "Alvalade",
+        "Roma"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "735",
+        "736",
+        "755",
+        "767"
+      ],
+      "lifestyle": {
+        "note": "Calm, flat, planned neighbourhood of cafés, a local market and families, with low-key bars and bike lanes. Next to Jardim do Campo Grande, the University of Lisbon campus and the Estádio Universitário sports complex.",
+        "tags": [
+          "quiet",
+          "residential",
+          "family",
+          "flat",
+          "green",
+          "sporty",
+          "student-heavy",
+          "local-traditional"
+        ],
+        "sources": [
+          "https://rentremote.com/travel-guide/lisbon/neighborhoods/alvalade-lisbon",
+          "https://www.estadio.ulisboa.pt/en/info/university-stadium-lisbon",
+          "https://www.sas.ulisboa.pt/residence-campo-grande"
+        ],
+        "flags": "Monocle's \"15-minute neighbourhood\" piece is [snippet]. The stadium's exact parish is unconfirmed, so call it \"nearby\". \"Biggest central garden\" is unverified."
+      }
+    },
+    {
+      "id": "penha-de-franca",
+      "name": "Penha de França",
+      "parish_id": "penha-de-franca",
+      "rent_room": {
+        "min": 470,
+        "max": 530
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "placetostay_2026_05",
+        "spotahome_index_2026_01"
+      ],
+      "price_date": "2026-05",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "17B",
+        "37B",
+        "712",
+        "726",
+        "730",
+        "735",
+        "797"
+      ],
+      "lifestyle": {
+        "note": "Quiet, large residential area on a hill, popular with Erasmus students for its relatively affordable rents and within walking distance of IST. It has a little-known east-facing viewpoint and a municipal swimming pool.",
+        "tags": [
+          "quiet",
+          "residential",
+          "hilly",
+          "student-heavy",
+          "local-traditional",
+          "multicultural"
+        ],
+        "sources": [
+          "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/coisas-para-fazer-na-penha-de-franca",
+          "https://www.uniplaces.com/neighbourhood/lisbon/penha-de-franca",
+          "https://www.visitlisboa.com/en/places/miradouro-de-penha-de-franca"
+        ],
+        "flags": "Affordability is contested (see disagreements). `sporty` is left out (the pool is the only facility)."
+      }
+    },
+    {
+      "id": "campo-de-ourique",
+      "name": "Campo de Ourique",
+      "parish_id": "campo-de-ourique",
+      "rent_room": {
+        "min": 500,
+        "max": 800
+      },
+      "rent_studio": {
+        "min": 800,
+        "max": 1250
+      },
+      "rent_t1": {
+        "min": 1100,
+        "max": 1700
+      },
+      "rent_t2": {
+        "min": 1600,
+        "max": 2600
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "25E",
+        "28E",
+        "64B",
+        "65B",
+        "701",
+        "709",
+        "774"
+      ],
+      "lifestyle": {
+        "note": "Calm, traditional residential area on a plateau, built around its 1934 food market and local shops, with little tourism or nightlife. One of the flattest, most walkable parts of central Lisbon, but it has no metro station.",
+        "tags": [
+          "quiet",
+          "residential",
+          "local-traditional",
+          "family",
+          "flat"
+        ],
+        "sources": [
+          "https://www.spotahome.com/blog/spotahome-campo-de-ourique-neighbourhood-guide/"
+        ],
+        "flags": "The plateau, the 1934 market date and aircraft noise are [snippet] (Casafari, attribution uncertain). `green` (Jardim da Estrela on its edge) is [inferred], so it is left out of the tags."
+      }
+    },
+    {
+      "id": "campolide",
+      "name": "Campolide",
+      "parish_id": "campolide",
+      "rent_room": null,
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [],
+      "price_date": null,
+      "student_notes": "NOVA campus; no neighbourhood room data found.",
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": "Campolide train station (Sintra line, Fertagus).",
+      "bus_lines": [
+        "24E",
+        "61B",
+        "701",
+        "702",
+        "711",
+        "712",
+        "713",
+        "723",
+        "742",
+        "748",
+        "753",
+        "758",
+        "771",
+        "783"
+      ],
+      "lifestyle": {
+        "note": "Quiet, leafy residential area on hilly ground below the aqueduct, home to NOVA's Campolide campus (NOVA IMS, NOVA Law). The Monsanto green corridor gives walking and cycling access to Lisbon's huge forest park.",
+        "tags": [
+          "quiet",
+          "residential",
+          "hilly",
+          "green",
+          "nature",
+          "sporty",
+          "student-heavy",
+          "family"
+        ],
+        "sources": [
+          "https://lisbonproperty-pt.pages.dev/areas/campolide",
+          "https://una.city/nbs/lisboa/monsanto-green-corridor",
+          "https://novaims.unl.pt/en/nova-ims/university-campus/"
+        ],
+        "flags": "Nightlife is assumed to be minimal (no source). The Idealista corridor claim is [snippet]."
+      }
+    },
+    {
+      "id": "benfica",
+      "name": "Benfica",
+      "parish_id": "benfica",
+      "rent_room": {
+        "min": 300,
+        "max": 450
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Range shared with Marvila in source.",
+      "aliases": [],
+      "metro_lines": [
+        "blue"
+      ],
+      "nearest_stations": [
+        "Colégio Militar/Luz",
+        "Alto dos Moinhos"
+      ],
+      "train_or_bus_notes": "Also Benfica station on the Sintra train line.",
+      "bus_lines": [
+        "703",
+        "716",
+        "71B",
+        "729",
+        "72B",
+        "746",
+        "749",
+        "750",
+        "754",
+        "758",
+        "763",
+        "764",
+        "765",
+        "767",
+        "778",
+        "799"
+      ],
+      "lifestyle": {
+        "note": "One of Lisbon's most residential, family-oriented neighbourhoods, with calmer streets and lower rents than the centre. Monsanto forest park is on the doorstep for jogging, hiking and cycling, and the SL Benfica stadium is local.",
+        "tags": [
+          "quiet",
+          "residential",
+          "family",
+          "green",
+          "nature",
+          "sporty",
+          "local-traditional"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/benfica"
+        ],
+        "flags": "Single main source. Low tourism is [inferred]. No data on hills."
+      }
+    },
+    {
+      "id": "sao-domingos-de-benfica",
+      "name": "São Domingos de Benfica / Sete Rios",
+      "parish_id": "sao-domingos-de-benfica",
+      "rent_room": null,
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [],
+      "price_date": null,
+      "student_notes": null,
+      "aliases": [
+        "São Domingos de Benfica",
+        "Sete Rios"
+      ],
+      "metro_lines": [
+        "blue"
+      ],
+      "nearest_stations": [
+        "Jardim Zoológico"
+      ],
+      "train_or_bus_notes": "Also Sete Rios train station.",
+      "bus_lines": [
+        "52B",
+        "58B",
+        "60B",
+        "61B",
+        "701",
+        "716",
+        "726",
+        "731",
+        "746",
+        "754",
+        "755",
+        "758",
+        "768",
+        "771"
+      ],
+      "lifestyle": {
+        "note": "Practical, unfashionable family area around the Sete Rios transport hub (metro, trains, coaches), home to the Lisbon Zoo and Benfica's Estádio da Luz. Nightlife is thin, and the area borders Monsanto forest park.",
+        "tags": [
+          "quiet",
+          "residential",
+          "family",
+          "local-traditional",
+          "green",
+          "nature",
+          "sporty"
+        ],
+        "sources": [
+          "https://lisbonproperty-pt.pages.dev/areas/sao-domingos-de-benfica",
+          "https://en.wikipedia.org/wiki/S%C3%A3o_Domingos_de_Benfica"
+        ],
+        "flags": "`sporty` mostly means football spectating. The Monsanto border and Parque Bensaúde are [snippet]. Topography is unconfirmed."
+      }
+    },
+    {
+      "id": "lumiar",
+      "name": "Lumiar / Telheiras",
+      "parish_id": "lumiar",
+      "rent_room": null,
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [],
+      "price_date": null,
+      "student_notes": null,
+      "aliases": [
+        "Lumiar",
+        "Telheiras"
+      ],
+      "metro_lines": [
+        "yellow",
+        "green"
+      ],
+      "nearest_stations": [
+        "Lumiar",
+        "Telheiras"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "40B",
+        "41B",
+        "45B",
+        "703",
+        "717",
+        "736",
+        "747",
+        "763",
+        "767",
+        "768",
+        "778",
+        "796"
+      ],
+      "lifestyle": {
+        "note": "Quiet, leafy residential area with a strong community feel, popular with families, young workers and students close to the Cidade Universitária campuses. Quinta das Conchas, a large, shady 24-ha park, is good for runs and picnics.",
+        "tags": [
+          "quiet",
+          "residential",
+          "green",
+          "family",
+          "student-heavy"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/telheiras",
+          "https://www.uniplaces.com/neighbourhood/lisbon/lumiar",
+          "https://www.timeout.com/lisbon/attractions/quinta-das-conchas"
+        ],
+        "flags": "Uniplaces claims are [snippet]. `student-heavy` is moderate. The park's size ranking is contested."
+      }
+    },
+    {
+      "id": "olivais",
+      "name": "Olivais",
+      "parish_id": "olivais",
+      "rent_room": null,
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [],
+      "price_date": null,
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "red"
+      ],
+      "nearest_stations": [
+        "Olivais"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "29B",
+        "708",
+        "731",
+        "750",
+        "759"
+      ],
+      "lifestyle": {
+        "note": "Calm, green, planned residential district of older residents and local families, with cheaper rents than most of Lisbon and no real nightlife. Vale do Silêncio park has running paths and an outdoor workout and climbing area, but the district sits under the airport flight path.",
+        "tags": [
+          "quiet",
+          "residential",
+          "family",
+          "green",
+          "local-traditional",
+          "sporty"
+        ],
+        "sources": [
+          "https://uniplaces.com/es/neighbourhood/lisbon/olivais",
+          "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/parque-activo-do-vale-do-silencio",
+          "https://feverup.com/en/lisbon/venue/parque-vale-do-silencio"
+        ],
+        "flags": "Aircraft noise is [snippet] from low-authority sources. `flat` is unverified, so it is left out. Transport quality is contested."
+      }
+    },
+    {
+      "id": "marvila",
+      "name": "Marvila",
+      "parish_id": "marvila",
+      "rent_room": {
+        "min": 300,
+        "max": 450
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "uniplaces_col_2026"
+      ],
+      "price_date": "2026-06",
+      "student_notes": "Range shared with Benfica in source.",
+      "aliases": [],
+      "metro_lines": [
+        "red"
+      ],
+      "nearest_stations": [
+        "Chelas",
+        "Bela Vista"
+      ],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "31B",
+        "32B",
+        "718",
+        "728",
+        "793"
+      ],
+      "lifestyle": {
+        "note": "Lisbon's up-and-coming \"beer district\": riverside warehouses now hold craft-brewery taprooms, street-art galleries and alternative venues like 8 Marvila and Fábrica Braço de Prata. Gritty and still changing, with ISEL's campus, the large Bela Vista park and an indoor climbing gym nearby.",
+        "tags": [
+          "nightlife",
+          "lively",
+          "riverside",
+          "green",
+          "student-heavy",
+          "sporty",
+          "local-traditional"
+        ],
+        "sources": [
+          "https://lisboasecreta.co/en/marvila-neighbourhood-guide/",
+          "https://isel.pt/en/news/isel-marks-55-years-first-class-marvila-campus",
+          "https://www.timeout.pt/lisboa/pt/coisas-para-fazer/parque-da-bela-vista"
+        ],
+        "flags": "Nightlife is concentrated in the riverside strip, while uphill Chelas is residential. `local-traditional` and `multicultural` are [inferred], so `multicultural` is left out. The ISEL residence plan is [snippet]."
+      }
+    },
+    {
+      "id": "parque-das-nacoes",
+      "name": "Parque das Nações",
+      "parish_id": "parque-das-nacoes",
+      "rent_room": {
+        "min": 600,
+        "max": 900
+      },
+      "rent_studio": {
+        "min": 950,
+        "max": 1400
+      },
+      "rent_t1": {
+        "min": 1400,
+        "max": 2000
+      },
+      "rent_t2": {
+        "min": 2000,
+        "max": 3000
+      },
+      "sources": [
+        "spotahome_rental_guide_2026_02"
+      ],
+      "price_date": "2026-02",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [
+        "red"
+      ],
+      "nearest_stations": [
+        "Oriente",
+        "Moscavide"
+      ],
+      "train_or_bus_notes": "Oriente is also a main train station.",
+      "bus_lines": [
+        "26B",
+        "705",
+        "708",
+        "725",
+        "728",
+        "744",
+        "750",
+        "759",
+        "781",
+        "782",
+        "794"
+      ],
+      "lifestyle": {
+        "note": "Modern, flat riverside district built for Expo '98, with a long Tagus promenade and Parque Tejo for running and cycling, a marina, the Vasco da Gama mall and a big concert arena. Polished and pricey, with office workers on weekdays and families at weekends.",
+        "tags": [
+          "riverside",
+          "flat",
+          "upscale",
+          "sporty",
+          "green",
+          "family",
+          "lively"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/parque-das-nacoes",
+          "https://greatruns.com/lisbon-riverside-path/",
+          "https://lisboaparapessoas.pt/en/?p=7062"
+        ],
+        "flags": "The 4.5 km flat circuit from Visit Lisboa is [snippet]. Nightlife is marina cocktails rather than bar-hopping, so `nightlife` is not used."
+      }
+    },
+    {
+      "id": "alcantara",
+      "name": "Alcântara",
+      "parish_id": "alcantara",
+      "rent_room": {
+        "min": 500,
+        "max": 800
+      },
+      "rent_studio": {
+        "min": 800,
+        "max": 1200
+      },
+      "rent_t1": {
+        "min": 1100,
+        "max": 1700
+      },
+      "rent_t2": {
+        "min": 1600,
+        "max": 2500
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": "No metro. Cascais train line (Alcântara-Mar) and tram 15.",
+      "bus_lines": [
+        "15E",
+        "18E",
+        "67B",
+        "712",
+        "713",
+        "714",
+        "720",
+        "727",
+        "732",
+        "738",
+        "73B",
+        "742",
+        "751",
+        "756",
+        "760",
+        "773"
+      ],
+      "lifestyle": {
+        "note": "Former industrial riverside district now known for LX Factory, bars on the docks and some clubs, with many student flats. The riverfront has a jogging lane and padel courts, and Tapada da Ajuda links it on foot or by bike to Monsanto forest.",
+        "tags": [
+          "nightlife",
+          "lively",
+          "riverside",
+          "student-heavy",
+          "sporty",
+          "green"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/alcantara",
+          "https://lisboaparapessoas.pt/en/?p=1670",
+          "https://www.timeout.com/lisbon/nightlife/lisbon-nightlife-welcome-to-the-dark-side"
+        ],
+        "flags": "Time Out nightlife article is [dated] (2017). \"No metro\" is [snippet]."
+      }
+    },
+    {
+      "id": "belem",
+      "name": "Belém",
+      "parish_id": "belem",
+      "rent_room": {
+        "min": 500,
+        "max": 800
+      },
+      "rent_studio": {
+        "min": 800,
+        "max": 1200
+      },
+      "rent_t1": {
+        "min": 1100,
+        "max": 1700
+      },
+      "rent_t2": {
+        "min": 1600,
+        "max": 2500
+      },
+      "sources": [
+        "spotahome_guide_2026_03"
+      ],
+      "price_date": "2026-03",
+      "student_notes": null,
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": "No metro. Cascais train line (Belém) and tram 15.",
+      "bus_lines": [
+        "15E",
+        "714",
+        "727",
+        "728",
+        "729",
+        "751"
+      ],
+      "lifestyle": {
+        "note": "Riverside monument district with gardens and long riverside walking, running and cycling paths. Busy with tourists by day, quiet and family-oriented at night, with little nightlife.",
+        "tags": [
+          "quiet",
+          "residential",
+          "touristy",
+          "riverside",
+          "green",
+          "family",
+          "sporty",
+          "flat"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/belem",
+          "https://greatruns.com/lisbon-riverside-path/"
+        ],
+        "flags": "`beach-access` is [inferred] from its Cascais-line location, so it is left out of the tags. Cost is contested (see disagreements)."
+      }
+    },
+    {
+      "id": "ajuda",
+      "name": "Ajuda",
+      "parish_id": "ajuda",
+      "rent_room": {
+        "min": 380,
+        "max": 500
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "placetostay_2026_05"
+      ],
+      "price_date": "2026-05",
+      "student_notes": "ULisboa Ajuda campus.",
+      "aliases": [],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [
+        "18E",
+        "727",
+        "729",
+        "760",
+        "76B"
+      ],
+      "lifestyle": {
+        "note": "Slow-paced, traditional and relatively affordable hilltop area near the Ajuda university campuses, where students live alongside long-time residents. Monsanto forest and Tapada da Ajuda are close for running and cycling, but there is little nightlife.",
+        "tags": [
+          "quiet",
+          "residential",
+          "local-traditional",
+          "hilly",
+          "green",
+          "nature",
+          "sporty",
+          "student-heavy"
+        ],
+        "sources": [
+          "https://www.uniplaces.com/neighbourhood/lisbon/ajuda",
+          "https://lisboaparapessoas.pt/en/?p=1670"
+        ],
+        "flags": "Not `riverside`: the river is downhill in Belém. `student-heavy` is moderate."
+      }
+    },
+    {
+      "id": "almada",
+      "name": "Almada",
+      "parish_id": null,
+      "rent_room": {
+        "min": 430,
+        "max": 430
+      },
+      "rent_studio": null,
+      "rent_t1": null,
+      "rent_t2": null,
+      "sources": [
+        "observatorio_2026_08"
+      ],
+      "price_date": "2026-08",
+      "student_notes": "Single average, not a range. Cheapest option near Lisbon; across the river (ferry Cacilhas-Cais do Sodré, MTS light rail to NOVA FCT).",
+      "aliases": [
+        "Cacilhas"
+      ],
+      "metro_lines": [],
+      "nearest_stations": [],
+      "train_or_bus_notes": null,
+      "bus_lines": [],
+      "lifestyle": {
+        "note": "Across the Tagus, a short ferry from Cais do Sodré, and the gateway to the Costa da Caparica surf beaches and the Arriba Fóssil cliffs. The NOVA FCT campus makes it a real student hub, with cheaper rents than Lisbon in exchange for a river-crossing commute.",
+        "tags": [
+          "beach-access",
+          "riverside",
+          "sporty",
+          "nature",
+          "student-heavy",
+          "local-traditional",
+          "touristy"
+        ],
+        "sources": [
+          "https://www.fct.unl.pt/en/about-fct/campus",
+          "https://en.wikipedia.org/wiki/Costa_da_Caparica",
+          "https://lisbonlisboaportugal.com/lisbon-transport/Cacilhas-ferry-metro-bus-station.html"
+        ],
+        "flags": "Most FCT and coastline claims are [snippet]. Beach tags apply to Costa da Caparica, not Almada town, whose own character is under-sourced (consider splitting the entry). `touristy` is seasonal. The €300–600 rent figure comes from a vendor."
+      }
+    }
+  ]
+}

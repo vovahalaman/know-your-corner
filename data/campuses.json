@@ -1,0 +1,1004 @@
+{
+  "_meta": {
+    "description": "Higher-education campuses in the Lisbon area for the 'know your corner' agent. One entry per physical site, not per faculty.",
+    "as_of": "2026-11-26",
+    "coords_note": "lat/lon are APPROXIMATE (about 100-300 m). Geocode the address field before computing commute times.",
+    "parish_note": "parish_id matches neighborhoods_transport.json; null = campus outside Lisbon municipality. Best-effort for campuses near parish borders: derive it by point-in-polygon against the official CML parish boundaries once coords are geocoded.",
+    "not_included": "Small private schools (e.g. ISEC, ISCE, Egas Moniz, Atlântica, ESHTE) and secondary nursing/polytechnic sites. Add if your users need them.",
+    "bus_lines_source": {
+      "name": "Carris line pages (carris.pt/viaje/carreiras), stop lists with coordinates, read 2026-11-26",
+      "url": "https://www.carris.pt/viaje/carreiras/",
+      "method": "Day bus and tram lines with a stop within 400 m of the campus coordinates. Night lines 201-210 excluded."
+    }
+  },
+  "campuses": [
+    {
+      "id": "ulisboa-cidade-universitaria",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Cidade Universitária",
+      "schools": [
+        "Faculdade de Ciências (FCUL)",
+        "Faculdade de Letras (FLUL)",
+        "Faculdade de Direito (FDUL)",
+        "Faculdade de Medicina (FMUL)",
+        "Faculdade de Farmácia (FFUL)",
+        "Faculdade de Medicina Dentária",
+        "Faculdade de Psicologia",
+        "Instituto de Educação",
+        "IGOT",
+        "Escola Superior de Enfermagem (Polo Calouste Gulbenkian)",
+        "Reitoria"
+      ],
+      "address": "Alameda da Universidade / Av. Prof. Egas Moniz, 1600 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "alvalade",
+      "lat": 38.7525,
+      "lon": -9.158,
+      "nearest_transit": [
+        "Metro Cidade Universitária (Yellow)",
+        "Metro/CP Entrecampos",
+        "Metro Campo Grande (Yellow/Green)"
+      ],
+      "metro_lines": [
+        "yellow",
+        "green"
+      ],
+      "metro_stations": [
+        "Campo Grande",
+        "Cidade Universitária",
+        "Entre Campos"
+      ],
+      "bus_lines": [
+        "701",
+        "731",
+        "732",
+        "735",
+        "738",
+        "749",
+        "755",
+        "764",
+        "768"
+      ]
+    },
+    {
+      "id": "ulisboa-ist-alameda",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Instituto Superior Técnico — Alameda",
+      "schools": [
+        "Instituto Superior Técnico (IST)"
+      ],
+      "address": "Av. Rovisco Pais 1, 1049-001 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "areeiro",
+      "lat": 38.7369,
+      "lon": -9.1386,
+      "nearest_transit": [
+        "Metro Alameda (Red/Green)",
+        "Metro Saldanha (Yellow/Red)"
+      ],
+      "metro_lines": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "metro_stations": [
+        "Saldanha",
+        "Alameda"
+      ],
+      "bus_lines": [
+        "17B",
+        "49B",
+        "706",
+        "708",
+        "713",
+        "716",
+        "717",
+        "718",
+        "720",
+        "722",
+        "726",
+        "735",
+        "736",
+        "742",
+        "767",
+        "797"
+      ]
+    },
+    {
+      "id": "ulisboa-ist-taguspark",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Instituto Superior Técnico — Taguspark",
+      "schools": [
+        "Instituto Superior Técnico (IST)"
+      ],
+      "address": "Av. Prof. Cavaco Silva, Taguspark, Porto Salvo",
+      "municipality": "Oeiras",
+      "parish_id": null,
+      "lat": 38.737,
+      "lon": -9.303,
+      "nearest_transit": [
+        "Bus from CP Oeiras / Cacém (Carris Metropolitana)",
+        "IST inter-campus shuttle"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": []
+    },
+    {
+      "id": "ulisboa-ajuda",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Polo Universitário do Alto da Ajuda",
+      "schools": [
+        "Faculdade de Arquitetura (FA)",
+        "ISCSP",
+        "Faculdade de Medicina Veterinária (FMV)"
+      ],
+      "address": "Alto da Ajuda, 1300 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "ajuda",
+      "lat": 38.709,
+      "lon": -9.195,
+      "nearest_transit": [
+        "Carris bus only (no metro)",
+        "CP Belém (Cascais line) + bus"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": [
+        "18E",
+        "729",
+        "742",
+        "760",
+        "76B",
+        "771"
+      ]
+    },
+    {
+      "id": "ulisboa-isa-tapada",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Instituto Superior de Agronomia — Tapada da Ajuda",
+      "schools": [
+        "Instituto Superior de Agronomia (ISA)"
+      ],
+      "address": "Tapada da Ajuda, 1349-017 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "alcantara",
+      "lat": 38.708,
+      "lon": -9.186,
+      "nearest_transit": [
+        "Carris bus",
+        "CP Alcântara-Mar (Cascais line) + walk uphill"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": [
+        "18E",
+        "73B",
+        "742",
+        "760",
+        "76B"
+      ]
+    },
+    {
+      "id": "ulisboa-iseg",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "ISEG — Lisbon School of Economics & Management",
+      "schools": [
+        "ISEG"
+      ],
+      "address": "Rua do Quelhas 6, 1200-781 Lisboa (Lapa)",
+      "municipality": "Lisboa",
+      "parish_id": "estrela",
+      "lat": 38.7105,
+      "lon": -9.153,
+      "nearest_transit": [
+        "Tram 25E / 28E",
+        "CP Santos (Cascais line)",
+        "Metro Santos & Estrela (Circular line, opening planned Q1 2027)"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": [
+        "22B",
+        "25E",
+        "28E",
+        "67B",
+        "706",
+        "713",
+        "727",
+        "773",
+        "774"
+      ]
+    },
+    {
+      "id": "ulisboa-fbaul",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Faculdade de Belas-Artes",
+      "schools": [
+        "Faculdade de Belas-Artes (FBAUL)"
+      ],
+      "address": "Largo da Academia Nacional de Belas-Artes, 1249-058 Lisboa (Chiado)",
+      "municipality": "Lisboa",
+      "parish_id": "misericordia",
+      "lat": 38.7095,
+      "lon": -9.1415,
+      "nearest_transit": [
+        "Metro Baixa-Chiado (Blue/Green)",
+        "Tram 28E"
+      ],
+      "metro_lines": [
+        "blue",
+        "green"
+      ],
+      "metro_stations": [
+        "Baixa-Chiado"
+      ],
+      "bus_lines": [
+        "12E",
+        "15E",
+        "22B",
+        "24E",
+        "25E",
+        "28E",
+        "51E",
+        "706",
+        "711",
+        "728",
+        "732",
+        "735",
+        "736",
+        "746",
+        "758",
+        "759",
+        "760",
+        "774",
+        "781",
+        "782",
+        "783"
+      ]
+    },
+    {
+      "id": "ulisboa-fmh",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Faculdade de Motricidade Humana",
+      "schools": [
+        "FMH"
+      ],
+      "address": "Estrada da Costa, Cruz Quebrada",
+      "municipality": "Oeiras",
+      "parish_id": null,
+      "lat": 38.703,
+      "lon": -9.256,
+      "nearest_transit": [
+        "CP Cruz Quebrada (Cascais line)"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": []
+    },
+    {
+      "id": "nova-campolide",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "Campus de Campolide",
+      "schools": [
+        "NOVA IMS",
+        "NOVA School of Law",
+        "NOVA FCSH (Colégio Almada Negreiros)",
+        "Reitoria"
+      ],
+      "address": "Campus de Campolide, 1070-312 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "campolide",
+      "lat": 38.7325,
+      "lon": -9.16,
+      "nearest_transit": [
+        "Metro São Sebastião (Blue/Red)",
+        "Metro Praça de Espanha (Blue)",
+        "CP Campolide (Sintra line, Fertagus)"
+      ],
+      "metro_lines": [
+        "blue",
+        "red"
+      ],
+      "metro_stations": [
+        "Praça de Espanha",
+        "São Sebastião"
+      ],
+      "bus_lines": [
+        "61B",
+        "701",
+        "713",
+        "742",
+        "756",
+        "758",
+        "771"
+      ]
+    },
+    {
+      "id": "nova-fcsh-berna",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "NOVA FCSH — Avenida de Berna",
+      "schools": [
+        "NOVA FCSH"
+      ],
+      "address": "Av. de Berna 26-C, 1069-061 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "avenidas-novas",
+      "lat": 38.74,
+      "lon": -9.148,
+      "nearest_transit": [
+        "Metro Praça de Espanha (Blue)",
+        "Metro São Sebastião (Red)",
+        "Metro Campo Pequeno (Yellow)",
+        "Free FCSH shuttle to Campolide (~10 min)"
+      ],
+      "metro_lines": [
+        "blue",
+        "yellow",
+        "red"
+      ],
+      "metro_stations": [
+        "Praça de Espanha",
+        "São Sebastião",
+        "Campo Pequeno"
+      ],
+      "bus_lines": [
+        "52B",
+        "713",
+        "716",
+        "726",
+        "727",
+        "732",
+        "736",
+        "738",
+        "742",
+        "744",
+        "749",
+        "754",
+        "756",
+        "783",
+        "798"
+      ]
+    },
+    {
+      "id": "nova-medical",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "NOVA Medical School",
+      "schools": [
+        "NOVA Medical School"
+      ],
+      "address": "Campo Mártires da Pátria 130, 1169-056 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "arroios",
+      "lat": 38.72,
+      "lon": -9.139,
+      "nearest_transit": [
+        "Metro Avenida (Blue)",
+        "Metro Intendente (Green)",
+        "Tram/elevator: Elevador do Lavra"
+      ],
+      "metro_lines": [
+        "blue",
+        "green"
+      ],
+      "metro_stations": [
+        "Avenida",
+        "Intendente"
+      ],
+      "bus_lines": [
+        "12E",
+        "17B",
+        "19B",
+        "28E",
+        "708",
+        "723",
+        "730",
+        "734",
+        "736",
+        "760",
+        "767"
+      ]
+    },
+    {
+      "id": "nova-ensp",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "Escola Nacional de Saúde Pública",
+      "schools": [
+        "ENSP NOVA"
+      ],
+      "address": "Av. Padre Cruz, 1600-560 Lisboa (Lumiar)",
+      "municipality": "Lisboa",
+      "parish_id": "lumiar",
+      "lat": 38.769,
+      "lon": -9.165,
+      "nearest_transit": [
+        "Metro Lumiar / Quinta das Conchas (Yellow)",
+        "Metro Telheiras (Green)"
+      ],
+      "metro_lines": [
+        "yellow",
+        "green"
+      ],
+      "metro_stations": [
+        "Lumiar",
+        "Quinta das Conchas",
+        "Telheiras"
+      ],
+      "bus_lines": [
+        "40B",
+        "45B",
+        "703",
+        "747",
+        "778"
+      ]
+    },
+    {
+      "id": "nova-ihmt",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "Instituto de Higiene e Medicina Tropical",
+      "schools": [
+        "IHMT"
+      ],
+      "address": "Rua da Junqueira 100, 1349-008 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "belem",
+      "lat": 38.699,
+      "lon": -9.191,
+      "nearest_transit": [
+        "Tram 15E",
+        "CP Belém / Alcântara-Mar (Cascais line)"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": [
+        "15E",
+        "714",
+        "727",
+        "728",
+        "732",
+        "73B",
+        "751"
+      ]
+    },
+    {
+      "id": "nova-sbe",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "NOVA SBE — Carcavelos",
+      "schools": [
+        "NOVA School of Business and Economics"
+      ],
+      "address": "Rua da Holanda 1, 2775-405 Carcavelos",
+      "municipality": "Cascais",
+      "parish_id": null,
+      "lat": 38.678,
+      "lon": -9.327,
+      "nearest_transit": [
+        "CP Carcavelos (Cascais line from Cais do Sodré)"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": []
+    },
+    {
+      "id": "nova-fct",
+      "institution": "Universidade NOVA de Lisboa",
+      "name": "NOVA FCT — Caparica",
+      "schools": [
+        "NOVA School of Science and Technology"
+      ],
+      "address": "Campus de Caparica, 2829-516 Caparica",
+      "municipality": "Almada",
+      "parish_id": null,
+      "lat": 38.6606,
+      "lon": -9.2035,
+      "nearest_transit": [
+        "MTS light rail (Universidade stop)",
+        "Carris Metropolitana buses from Lisbon (Praça de Espanha / Sete Rios)",
+        "Ferry Cais do Sodré → Cacilhas + MTS"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": []
+    },
+    {
+      "id": "iscte",
+      "institution": "Iscte — Instituto Universitário de Lisboa",
+      "name": "Iscte — Av. das Forças Armadas",
+      "schools": [
+        "Iscte Business School",
+        "Iscte Sociologia e Políticas Públicas",
+        "Iscte Tecnologias e Arquitetura",
+        "Iscte Ciências Sociais e Humanas"
+      ],
+      "address": "Av. das Forças Armadas, 1649-026 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "alvalade",
+      "lat": 38.7486,
+      "lon": -9.1535,
+      "nearest_transit": [
+        "Metro/CP Entrecampos",
+        "Metro Cidade Universitária (Yellow)"
+      ],
+      "metro_lines": [
+        "yellow"
+      ],
+      "metro_stations": [
+        "Cidade Universitária",
+        "Entre Campos"
+      ],
+      "bus_lines": [
+        "46B",
+        "52B",
+        "701",
+        "731",
+        "732",
+        "736",
+        "738",
+        "749",
+        "754",
+        "783",
+        "798"
+      ]
+    },
+    {
+      "id": "catolica-palma-de-cima",
+      "institution": "Universidade Católica Portuguesa",
+      "name": "Campus de Palma de Cima",
+      "schools": [
+        "Católica Lisbon School of Business & Economics",
+        "Faculdade de Direito",
+        "Faculdade de Ciências Humanas",
+        "Instituto de Estudos Políticos",
+        "other faculties (HQ hosts 9 of 17)"
+      ],
+      "address": "Palma de Cima, 1649-023 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "sao-domingos-de-benfica",
+      "lat": 38.748,
+      "lon": -9.168,
+      "nearest_transit": [
+        "Metro Cidade Universitária (Yellow) + walk",
+        "Metro Jardim Zoológico (Blue) + bus",
+        "CP Sete Rios"
+      ],
+      "metro_lines": [
+        "blue",
+        "yellow"
+      ],
+      "metro_stations": [
+        "Jardim Zoológico",
+        "Cidade Universitária"
+      ],
+      "bus_lines": [
+        "58B",
+        "701",
+        "726",
+        "731",
+        "738",
+        "755",
+        "764",
+        "768"
+      ]
+    },
+    {
+      "id": "autonoma-santa-marta",
+      "institution": "Universidade Autónoma de Lisboa (UAL)",
+      "name": "Sede — Rua de Santa Marta",
+      "schools": [
+        "Most UAL departments"
+      ],
+      "address": "Rua de Santa Marta 56, 1169-023 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "santo-antonio",
+      "lat": 38.723,
+      "lon": -9.146,
+      "nearest_transit": [
+        "Metro Marquês de Pombal (Blue/Yellow)",
+        "Metro Avenida (Blue)",
+        "Metro Picoas (Yellow)"
+      ],
+      "metro_lines": [
+        "blue",
+        "yellow"
+      ],
+      "metro_stations": [
+        "Marquês de Pombal",
+        "Avenida",
+        "Picoas"
+      ],
+      "bus_lines": [
+        "19B",
+        "706",
+        "709",
+        "711",
+        "712",
+        "720",
+        "722",
+        "723",
+        "730",
+        "732",
+        "736",
+        "744",
+        "746",
+        "748",
+        "753",
+        "774",
+        "783"
+      ]
+    },
+    {
+      "id": "autonoma-arquitetura",
+      "institution": "Universidade Autónoma de Lisboa (UAL)",
+      "name": "Campus de Arquitetura (Campo de Ourique)",
+      "schools": [
+        "Escola das Artes / Arquitetura"
+      ],
+      "address": "Rua Fernando Assis Pacheco 207, 1350-300 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "campo-de-ourique",
+      "lat": 38.718,
+      "lon": -9.165,
+      "nearest_transit": [
+        "Metro Rato (Yellow) + bus",
+        "Tram 25E / 28E"
+      ],
+      "metro_lines": [
+        "yellow"
+      ],
+      "metro_stations": [
+        "Rato"
+      ],
+      "bus_lines": [
+        "25E",
+        "28E",
+        "64B",
+        "65B",
+        "709",
+        "774"
+      ]
+    },
+    {
+      "id": "lusofona-campo-grande",
+      "institution": "Universidade Lusófona",
+      "name": "Campus Campo Grande",
+      "schools": [
+        "Universidade Lusófona (most faculties)"
+      ],
+      "address": "Campo Grande 376, 1749-024 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "alvalade",
+      "lat": 38.758,
+      "lon": -9.153,
+      "nearest_transit": [
+        "Metro Campo Grande (Yellow/Green)",
+        "Campo Grande bus terminal"
+      ],
+      "metro_lines": [
+        "yellow",
+        "green"
+      ],
+      "metro_stations": [
+        "Campo Grande"
+      ],
+      "bus_lines": [
+        "45B",
+        "46B",
+        "701",
+        "717",
+        "731",
+        "735",
+        "736",
+        "738",
+        "750",
+        "755",
+        "767",
+        "783",
+        "798"
+      ]
+    },
+    {
+      "id": "europeia-quinta-bom-nome",
+      "institution": "Universidade Europeia",
+      "name": "Campus Quinta do Bom Nome",
+      "schools": [
+        "Law",
+        "Psychology",
+        "Tourism",
+        "Nutrition",
+        "International Relations",
+        "Criminology"
+      ],
+      "address": "Estrada da Correia 53, 1500-210 Lisboa (Carnide)",
+      "municipality": "Lisboa",
+      "parish_id": "carnide",
+      "lat": 38.76,
+      "lon": -9.186,
+      "nearest_transit": [
+        "Metro Colégio Militar/Luz or Carnide (Blue)"
+      ],
+      "metro_lines": [
+        "blue"
+      ],
+      "metro_stations": [
+        "Carnide",
+        "Colégio Militar/Luz"
+      ],
+      "bus_lines": [
+        "55B",
+        "703",
+        "726",
+        "764",
+        "767",
+        "768"
+      ]
+    },
+    {
+      "id": "europeia-oriente-green",
+      "institution": "Universidade Europeia / IADE / IPAM",
+      "name": "Oriente Green Campus",
+      "schools": [
+        "IADE (design, tech, communication, games)",
+        "Europeia Management & Data Science",
+        "IPAM"
+      ],
+      "address": "Oriente Green Campus, Moscavide (next to Parque das Nações)",
+      "municipality": "Loures",
+      "parish_id": null,
+      "lat": 38.778,
+      "lon": -9.102,
+      "nearest_transit": [
+        "Metro Oriente or Moscavide (Red)",
+        "CP Oriente"
+      ],
+      "metro_lines": [
+        "red"
+      ],
+      "metro_stations": [
+        "Oriente",
+        "Moscavide"
+      ],
+      "bus_lines": []
+    },
+    {
+      "id": "ipl-benfica",
+      "institution": "Politécnico de Lisboa (IPL)",
+      "name": "Campus de Benfica",
+      "schools": [
+        "ESCS (communication)",
+        "ESELx (education)",
+        "ESML (music)"
+      ],
+      "address": "Campus de Benfica do IPL, Estrada de Benfica 529, 1549-020 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "benfica",
+      "lat": 38.747,
+      "lon": -9.199,
+      "nearest_transit": [
+        "CP Benfica (Sintra line)",
+        "Metro Colégio Militar/Luz or Alto dos Moinhos (Blue) + bus"
+      ],
+      "metro_lines": [
+        "blue"
+      ],
+      "metro_stations": [
+        "Colégio Militar/Luz",
+        "Alto dos Moinhos"
+      ],
+      "bus_lines": [
+        "703",
+        "71B",
+        "724",
+        "729",
+        "72B",
+        "750",
+        "754",
+        "764",
+        "799"
+      ]
+    },
+    {
+      "id": "ipl-isel",
+      "institution": "Politécnico de Lisboa (IPL)",
+      "name": "ISEL — Chelas",
+      "schools": [
+        "ISEL (engineering)",
+        "ESD (dance, temporarily hosted here)"
+      ],
+      "address": "Rua Conselheiro Emídio Navarro 1, 1959-007 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "marvila",
+      "lat": 38.7565,
+      "lon": -9.1165,
+      "nearest_transit": [
+        "Metro Chelas or Bela Vista (Red)"
+      ],
+      "metro_lines": [
+        "red"
+      ],
+      "metro_stations": [
+        "Bela Vista",
+        "Chelas"
+      ],
+      "bus_lines": [
+        "31B",
+        "32B",
+        "708",
+        "718",
+        "749",
+        "750",
+        "755",
+        "759",
+        "794"
+      ]
+    },
+    {
+      "id": "ipl-estesl",
+      "institution": "Politécnico de Lisboa (IPL)",
+      "name": "ESTeSL — Parque das Nações",
+      "schools": [
+        "ESTeSL (health technology)"
+      ],
+      "address": "Av. D. João II, Lote 4.69.01, 1990-096 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "parque-das-nacoes",
+      "lat": 38.7756,
+      "lon": -9.0981,
+      "nearest_transit": [
+        "Metro Oriente or Moscavide (Red)",
+        "CP Oriente"
+      ],
+      "metro_lines": [
+        "red"
+      ],
+      "metro_stations": [
+        "Oriente",
+        "Moscavide"
+      ],
+      "bus_lines": [
+        "26B",
+        "705",
+        "708",
+        "725",
+        "728",
+        "731",
+        "744",
+        "759",
+        "782"
+      ]
+    },
+    {
+      "id": "ipl-iscal",
+      "institution": "Politécnico de Lisboa (IPL)",
+      "name": "ISCAL",
+      "schools": [
+        "ISCAL (accounting & administration)"
+      ],
+      "address": "Av. Miguel Bombarda 20, 1069-035 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "avenidas-novas",
+      "lat": 38.738,
+      "lon": -9.147,
+      "nearest_transit": [
+        "Metro Saldanha (Yellow/Red)",
+        "Metro Campo Pequeno (Yellow)"
+      ],
+      "metro_lines": [
+        "yellow",
+        "red"
+      ],
+      "metro_stations": [
+        "Campo Pequeno",
+        "Saldanha"
+      ],
+      "bus_lines": [
+        "52B",
+        "713",
+        "716",
+        "722",
+        "726",
+        "727",
+        "732",
+        "736",
+        "738",
+        "742",
+        "744",
+        "756",
+        "783",
+        "798"
+      ]
+    },
+    {
+      "id": "ipl-estc",
+      "institution": "Politécnico de Lisboa (IPL)",
+      "name": "ESTC — Amadora",
+      "schools": [
+        "ESTC (theatre & film)"
+      ],
+      "address": "Av. Marquês de Pombal 22-B, Amadora",
+      "municipality": "Amadora",
+      "parish_id": null,
+      "lat": 38.757,
+      "lon": -9.23,
+      "nearest_transit": [
+        "CP Amadora (Sintra line)"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "bus_lines": []
+    },
+    {
+      "id": "ulisboa-esel-parque-nacoes",
+      "institution": "Universidade de Lisboa (ULisboa)",
+      "name": "Escola Superior de Enfermagem — Polo Artur Ravara",
+      "schools": [
+        "ESEL (nursing)"
+      ],
+      "address": "Av. D. João II, Lote 4.69.01, 1990-096 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "parque-das-nacoes",
+      "lat": 38.7756,
+      "lon": -9.0981,
+      "nearest_transit": [
+        "Metro Oriente or Moscavide (Red)",
+        "CP Oriente"
+      ],
+      "metro_lines": [
+        "red"
+      ],
+      "metro_stations": [
+        "Oriente",
+        "Moscavide"
+      ],
+      "bus_lines": [
+        "26B",
+        "705",
+        "708",
+        "725",
+        "728",
+        "731",
+        "744",
+        "759",
+        "782"
+      ]
+    },
+    {
+      "id": "ispa",
+      "institution": "ISPA — Instituto Universitário",
+      "name": "ISPA",
+      "schools": [
+        "Psychology, biology, education"
+      ],
+      "address": "Rua Jardim do Tabaco 34, 1149-041 Lisboa (lower Alfama)",
+      "municipality": "Lisboa",
+      "parish_id": "santa-maria-maior",
+      "lat": 38.712,
+      "lon": -9.125,
+      "nearest_transit": [
+        "Metro Santa Apolónia (Blue)",
+        "Riverside buses (Av. Infante D. Henrique)"
+      ],
+      "metro_lines": [
+        "blue"
+      ],
+      "metro_stations": [
+        "Santa Apolónia"
+      ],
+      "bus_lines": [
+        "10B",
+        "12E",
+        "13B",
+        "28E",
+        "706",
+        "712",
+        "728",
+        "734",
+        "735",
+        "759",
+        "781",
+        "782",
+        "794",
+        "797"
+      ]
+    }
+  ]
+}
