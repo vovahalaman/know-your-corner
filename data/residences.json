@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "description": "Student residences with published monthly prices. Public residences give priority to their own students and to scholarship holders (bolseiros DGES pay a fixed EUR 161.14 in 2026/27).",
+    "not_included": "ULisboa's individual residence sites (one shared price table), IPL residences in Marvila (no published price found), and most private operators (their sites block automated reading)."
+  },
+  "residences": [
+    {
+      "name": "ULisboa residences (several sites)",
+      "operator": "SASULisboa",
+      "kind": "public",
+      "neighborhood": null,
+      "price_min_eur": 175,
+      "price_max_eur": 440,
+      "price_note": "Single room EUR 280 for ULisboa students, EUR 440 for other students; shared room EUR 175-230 per bed (ULisboa, by family income) or EUR 370 (others). Usually gets booked very fast.",
+      "bills_included": true,
+      "who_can_apply": "ULisboa students first; others if places remain",
+      "price_date": "2026-10",
+      "source": {
+        "name": "SASULisboa, accommodation prices 2026/2027 (from 1 Oct 2026)",
+        "url": "https://www.sas.ulisboa.pt/_archive/_sas_documento/9546ab0e32af1dca2.44718162.pdf"
+      }
+    },
+    {
+      "name": "Residência Alfredo de Sousa",
+      "operator": "SASNOVA",
+      "kind": "public",
+      "neighborhood": "Campolide",
+      "price_min_eur": 250,
+      "price_max_eur": 900,
+      "price_note": "Students: double room EUR 250-300, single room EUR 350-450; studio apartments EUR 700-850. Usually gets booked very fast.",
+      "bills_included": true,
+      "who_can_apply": "NOVA students first; others if places remain",
+      "price_date": "2026-09",
+      "source": {
+        "name": "SASNOVA, price list 2026/27",
+        "url": "https://sas.unl.pt/wp-content/uploads/2026/08/Precario-RAS-2026_2027_V2.pdf"
+      }
+    },
+    {
+      "name": "Residência do Lumiar",
+      "operator": "SASNOVA",
+      "kind": "public",
+      "neighborhood": "Lumiar / Telheiras",
+      "price_min_eur": 250,
+      "price_max_eur": 600,
+      "price_note": "Students: double room EUR 250, single room EUR 320-450. Usually gets booked very fast.",
+      "bills_included": true,
+      "who_can_apply": "NOVA students first; others if places remain",
+      "price_date": "2026-09",
+      "source": {
+        "name": "SASNOVA, price list 2026/27",
+        "url": "https://sas.unl.pt/wp-content/uploads/2026/08/Precario-LUMIAR-2026_2027_V2.pdf"
+      }
+    },
+    {
+      "name": "Residência Fraústo da Silva",
+      "operator": "SASNOVA",
+      "kind": "public",
+      "neighborhood": "Caparica (Monte and Costa da Caparica)",
+      "price_min_eur": 225,
+      "price_max_eur": 900,
+      "price_note": "Students: double room EUR 225-275, single room EUR 300-400; studio apartments EUR 650-900. Next to NOVA FCT. Usually gets booked very fast.",
+      "bills_included": true,
+      "who_can_apply": "NOVA students first; others if places remain",
+      "price_date": "2026-09",
+      "source": {
+        "name": "SASNOVA, price list 2026/27",
+        "url": "https://sas.unl.pt/wp-content/uploads/2026/08/Precario-RFS-2026_2027_V2.pdf"
+      }
+    },
+    {
+      "name": "Xior Campo Pequeno",
+      "operator": "Xior",
+      "kind": "private",
+      "neighborhood": "Alameda",
+      "price_min_eur": 970,
+      "price_max_eur": 1210,
+      "price_note": "Studios and suites, all-inclusive. Has its own gym which is included in the price.",
+      "bills_included": true,
+      "who_can_apply": "Everyone can apply",
+      "price_date": "2026-12",
+      "source": {
+        "name": "Xior, Campo Pequeno student residence",
+        "url": "https://xior.pt/en/building/campo-pequeno-lisbon/"
+      }
+    },
+    {
+      "name": "Xior Alameda",
+      "operator": "Xior",
+      "kind": "private",
+      "neighborhood": "Alameda",
+      "price_min_eur": 640,
+      "price_max_eur": 990,
+      "price_note": "Studios and suites, all-inclusive.",
+      "bills_included": true,
+      "who_can_apply": "Everyone can apply",
+      "price_date": "2026-12",
+      "source": {
+        "name": "Xior, Alameda student residence",
+        "url": "https://xior.pt/en/building/alameda-lisbon/"
+      }
+    },
+    {
+      "name": "Xior Benfica",
+      "operator": "Xior",
+      "kind": "private",
+      "neighborhood": "Benfica",
+      "price_min_eur": 700,
+      "price_max_eur": 1050,
+      "price_note": "Studios and suites, all-inclusive.",
+      "bills_included": true,
+      "who_can_apply": "Everyone can apply",
+      "price_date": "2026-12",
+      "source": {
+        "name": "Xior, Benfica student residence",
+        "url": "https://xior.pt/en/building/benfica-lisbon/"
+      }
+    },
+    {
+      "name": "Xior Lumiar",
+      "operator": "Xior",
+      "kind": "private",
+      "neighborhood": "Lumiar / Telheiras",
+      "price_min_eur": 610,
+      "price_max_eur": 860,
+      "price_note": "Rooms from EUR 610, studios up to EUR 860.",
+      "bills_included": true,
+      "who_can_apply": "Everyone can apply",
+      "price_date": "2026-12",
+      "source": {
+        "name": "Xior, Lumiar student residence",
+        "url": "https://xior.pt/en/building/lumiar-lisbon/"
+      }
+    },
+    {
+      "name": "Livensa Living Lisboa Cidade Universitária",
+      "operator": "Livensa Living",
+      "kind": "private",
+      "neighborhood": "Alvalade",
+      "price_min_eur": 591,
+      "price_max_eur": 1583,
+      "price_note": "Studios with kitchen, twin rooms separated by gender (from 591 euros), or studios where you live alone from 899 euros full-year bookings. Bills included.",
+      "bills_included": true,
+      "who_can_apply": "Everyone can apply",
+      "price_date": "2026-12",
+      "source": {
+        "name": "Livensa Living, rooms and prices",
+        "url": "https://livensaliving.com/en/student-accommodation-lisboa/student-accommodation-lisboa-cidade-universitaria/rooms-prices/"
+      }
+    }
+  ]
+}

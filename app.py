@@ -7,6 +7,7 @@ from know_your_corner import agent
 st.set_page_config(page_title="Know Your Corner", layout="centered")
 st.title("Know Your Corner")
 st.caption("Your AI guide to finding the perfect neighborhood in Lisbon")
+st.caption("Journey times: [Transitous](https://transitous.org/sources/) · map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

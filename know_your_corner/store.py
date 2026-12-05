@@ -1,7 +1,6 @@
 """Reads and writes the app's data; the tools go through it."""
 
 import json
-import math
 import re
 import unicodedata
 from functools import cache
@@ -64,12 +63,27 @@ def find_campuses(query: str) -> list[Campus]:
     ]
 
 
-def metro() -> dict[str, Any]:
-    return _load("metro.json")
+@cache
+def _commutes() -> tuple[dict[str, Any], dict[tuple[str, str], dict[str, Any]]]:
+    data = _load("commutes.json")
+    return data["_meta"], {(r["neighborhood_id"], r["campus_id"]): r for r in data["commutes"]}
 
 
-def distance_m(a: tuple[float, float], b: tuple[float, float]) -> float:
-    """Straight-line metres between two (lat, lon) points; fine at city scale."""
-    dy = (a[0] - b[0]) * 111_320
-    dx = (a[1] - b[1]) * 111_320 * math.cos(math.radians(a[0]))
-    return math.hypot(dx, dy)
+def commute(neighborhood_id: str, campus_id: str) -> dict[str, Any] | None:
+    """Door-to-door time from data/commutes.json (built by data/build_commute_matrix.py), or None."""
+    if not (DATA_DIR / "commutes.json").exists():
+        return None
+    meta, rows = _commutes()
+    row = rows.get((neighborhood_id, campus_id))
+    if row is None:
+        return None
+    return {"minutes": row["minutes"], "departure": meta["departure"],
+            "method": meta["method"], "source": meta["attribution"]}
+
+
+def residences() -> dict[str, Any]:
+    return _load("residences.json")
+
+
+def costs() -> dict[str, Any]:
+    return _load("costs.json")

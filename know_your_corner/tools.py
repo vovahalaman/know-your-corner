@@ -4,22 +4,23 @@ Every tool returns a dict. Failures come back as {"error": ...} that say what
 is allowed; run_tool() never raises.
 """
 
-import heapq
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import cache
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
 from know_your_corner import store
-from know_your_corner.schemas import Campus, DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, Neighborhood
+from know_your_corner.schemas import (
+    DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+)
 
 MAX_RENT = 5000
 
 
 def _summary(n: Neighborhood) -> dict[str, Any]:
-    return {"name": n.name, "rent_room": n.rent_room and n.rent_room.model_dump(),
+    return {"name": n.name, "rent_room": n.rent_room and n.rent_room.model_dump(), "rent_room_avg": n.rent_room_avg,
+            "rent_sources": [store.sources()[s]["name"] for s in n.sources],
             "price_date": n.price_date, "metro_lines": n.metro_lines,
             "tags": n.lifestyle.tags if n.lifestyle else []}
 
@@ -36,8 +37,9 @@ def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
         rows = [n for n in rows if n.lifestyle and set(args.tags) <= set(n.lifestyle.tags)]
     no_rent_data: list[str] = []
     if args.max_room_rent is not None:
-        no_rent_data = [n.name for n in rows if n.rent_room is None]
-        rows = [n for n in rows if n.rent_room is not None and n.rent_room.min <= args.max_room_rent]
+        no_rent_data = [n.name for n in rows if n.rent_room is None and n.rent_room_avg is None]
+        rows = [n for n in rows if (n.rent_room is not None and n.rent_room.min <= args.max_room_rent)
+                or (n.rent_room_avg is not None and n.rent_room_avg <= args.max_room_rent)]
     result: dict[str, Any] = {"neighborhoods": [_summary(n) for n in rows]}
     if args.tags:
         result["tags_note"] = "A missing tag means no data, not 'no'. Details and sources are in get_neighborhood."
@@ -54,6 +56,12 @@ def get_neighborhood(args: GetNeighborhoodArgs) -> dict[str, Any]:
         return {"error": f"No data on '{args.name}'. Known neighborhoods: {', '.join(_names())}."}
     row = n.model_dump(mode="json")
     row["sources"] = [store.sources()[k] for k in n.sources]
+    stations = set(n.nearest_stations + n.train_stations)
+    row["campuses_nearby"] = [
+        c.name for c in store.campuses()
+        if stations & set(c.metro_stations + c.train_stations) or (n.parish_id and c.parish_id == n.parish_id)
+    ]
+    row["campuses_nearby_basis"] = "Campuses that share a station or the parish with this neighborhood."
     return row
 
 
@@ -63,74 +71,6 @@ def find_campus(args: FindCampusArgs) -> dict[str, Any]:
         institutions = sorted({c.institution for c in store.campuses()})
         return {"error": f"No campus matches '{args.query}'. Known institutions: {'; '.join(institutions)}."}
     return {"campuses": [c.model_dump(mode="json") for c in found]}
-
-
-@cache
-def _metro_graph() -> dict[tuple[str, str], list[tuple[tuple[str, str], int, str]]]:
-    """(station, line) -> [(next state, minutes, "ride" or "change")]."""
-    m = store.metro()
-    stop_min, change_min = m["_meta"]["assumptions"]["minutes_per_stop"], m["_meta"]["assumptions"]["transfer_minutes"]
-    graph: dict[tuple[str, str], list] = {}
-    lines_at: dict[str, list[str]] = {}
-    for line, stops in m["lines"].items():
-        for st in stops:
-            lines_at.setdefault(st, []).append(line)
-            graph.setdefault((st, line), [])
-        for a, b in zip(stops, stops[1:]):
-            graph[a, line].append(((b, line), stop_min, "ride"))
-            graph[b, line].append(((a, line), stop_min, "ride"))
-    for st, lines in lines_at.items():
-        for l1 in lines:
-            graph[st, l1] += [((st, l2), change_min, "change") for l2 in lines if l2 != l1]
-    return graph
-
-
-def metro_estimate(starts: list[str], c: Campus) -> dict[str, Any] | None:
-    """Fastest metro trip from any start station to any of the campus's stations, plus the walk."""
-    m, graph = store.metro(), _metro_graph()
-    a = m["_meta"]["assumptions"]
-    targets = [t for t in c.metro_stations if t in m["stations"]]
-    states = [s for s in graph if s[0] in starts]
-    if not states or not targets or c.lat is None or c.lon is None:
-        return None
-    # Dijkstra from all start states at once
-    best = {s: 0 for s in states}
-    prev: dict[tuple[str, str], tuple[tuple[str, str], str]] = {}
-    queue = [(0, s) for s in states]
-    while queue:
-        d, s = heapq.heappop(queue)
-        if d > best[s]:
-            continue
-        for nxt, cost, kind in graph[s]:
-            if d + cost < best.get(nxt, 10**9):
-                best[nxt], prev[nxt] = d + cost, (s, kind)
-                heapq.heappush(queue, (d + cost, nxt))
-
-    def walk(station: str) -> int:
-        p = m["stations"][station]
-        return round(store.distance_m((c.lat, c.lon), (p["lat"], p["lon"])) * a["walk_detour"] / a["walk_m_per_min"])
-
-    end = min((s for s in best if s[0] in targets), key=lambda s: best[s] + walk(s[0]), default=None)
-    if end is None:
-        return None
-    stops = changes = 0
-    lines = [end[1]]
-    s = end
-    while s in prev:
-        s, kind = prev[s]
-        if kind == "ride":
-            stops += 1
-        else:
-            changes += 1
-            lines.insert(0, s[1])
-    return {
-        "from_station": s[0], "to_station": end[0], "lines_used": lines, "changes": changes, "stops": stops,
-        "ride_minutes": best[end], "walk_station_to_campus_minutes": walk(end[0]),
-        "total_minutes_estimate": best[end] + walk(end[0]),
-        "basis": f"Estimate, not a timetable: {a['minutes_per_stop']} min per stop, {a['transfer_minutes']} min per "
-                 f"line change, straight-line walk x{a['walk_detour']} at {a['walk_m_per_min']} m/min. Waiting time "
-                 "and the walk from home to the first station are not included.",
-    }
 
 
 def direct_routes(args: DirectRoutesArgs) -> dict[str, Any]:
@@ -146,24 +86,37 @@ def direct_routes(args: DirectRoutesArgs) -> dict[str, Any]:
         "neighborhood": n.name,
         "campus": c.name,
         "shared_metro_lines": sorted(set(n.metro_lines) & set(c.metro_lines)),
-        "shared_bus_lines": sorted(set(n.bus_lines) & set(c.bus_lines)),
-        "note": "A shared line serves both places; travel time is only in metro_estimate.",
-        "metro_estimate": metro_estimate(n.nearest_stations, c),
+        "commute": store.commute(n.id, c.id),
     }
-    if result["metro_estimate"] is None:
-        result["metro_estimate_missing"] = "No metro station on record for one of the two places."
-    if not n.bus_lines or not c.bus_lines:
-        result["bus_data_missing"] = True
-    elif not result["shared_bus_lines"]:
-        # an empty list alone was read by the model as "no data"
-        result["bus_answer"] = "We have bus data for both places, and no Carris line connects them directly."
+    if result["commute"] is None:
+        result["commute_missing"] = "No computed commute time for this pair."
     return result
+
+
+def list_residences(args: ListResidencesArgs) -> dict[str, Any]:
+    data = store.residences()
+    rows = data["residences"]
+    if args.neighborhood:
+        n = store.find_neighborhood(args.neighborhood)
+        if n is None:
+            return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
+        rows = [r for r in rows if r["neighborhood"] == n.name]
+    if args.max_price is not None:
+        rows = [r for r in rows if r["price_min_eur"] <= args.max_price]
+    return {"residences": rows, "note": data["_meta"]["description"], "not_included": data["_meta"]["not_included"]}
+
+
+def get_living_costs(args: NoArgs) -> dict[str, Any]:
+    return store.costs()
 
 
 def check(name: str, args: BaseModel) -> str | None:
     if isinstance(args, ListNeighborhoodsArgs) and args.max_room_rent is not None:
         if not 0 < args.max_room_rent <= MAX_RENT:
             return f"max_room_rent must be between 1 and {MAX_RENT} EUR per month."
+    if isinstance(args, ListResidencesArgs) and args.max_price is not None:
+        if not 0 < args.max_price <= MAX_RENT:
+            return f"max_price must be between 1 and {MAX_RENT} EUR per month."
     return None
 
 
@@ -176,12 +129,12 @@ class Tool:
 
 TOOLS: dict[str, Tool] = {
     "list_neighborhoods": Tool(
-        "List Lisbon neighborhoods we have data on, optionally filtered by room rent or metro line.",
+        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags.",
         ListNeighborhoodsArgs,
         list_neighborhoods,
     ),
     "get_neighborhood": Tool(
-        "Get all stored facts about one Lisbon neighborhood, with sources and dates.",
+        "Get all stored facts about one Lisbon-area neighborhood, with sources, dates and the campuses nearby.",
         GetNeighborhoodArgs,
         get_neighborhood,
     ),
@@ -191,9 +144,19 @@ TOOLS: dict[str, Tool] = {
         find_campus,
     ),
     "direct_routes": Tool(
-        "Check which metro and bus lines directly connect a neighborhood and a campus, with no change.",
+        "Get the door-to-door public transport commute time from a neighborhood to a campus, and any metro line serving both.",
         DirectRoutesArgs,
         direct_routes,
+    ),
+    "list_residences": Tool(
+        "List student residences (public and private) with monthly prices, optionally by neighborhood or maximum price.",
+        ListResidencesArgs,
+        list_residences,
+    ),
+    "get_living_costs": Tool(
+        "Get monthly transport pass prices (including the free Sub23 pass) and typical utility bills, with sources.",
+        NoArgs,
+        get_living_costs,
     ),
 }
 

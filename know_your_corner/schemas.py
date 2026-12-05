@@ -12,8 +12,6 @@ LifestyleTag = Literal[
 
 
 class Lifestyle(BaseModel):
-    """Character of a neighborhood, from the guides in `sources` (reports/Lisbon neighborhood lifestyle notes.md)."""
-
     note: str
     tags: list[LifestyleTag]
     sources: list[str]
@@ -26,13 +24,15 @@ class RentRange(BaseModel):
 
 
 class Neighborhood(BaseModel):
-    """One row of data/neighborhoods.json. Rents are monthly EUR ranges, bills not included."""
-
     id: str
     name: str
     aliases: list[str] = []
+    municipality: str = "Lisboa"
     parish_id: str | None = None
+    lat: float | None = None
+    lon: float | None = None
     rent_room: RentRange | None = None
+    rent_room_avg: int | None = Field(None, description="Single published average (EUR/month), when no range exists")
     rent_studio: RentRange | None = None
     rent_t1: RentRange | None = None
     rent_t2: RentRange | None = None
@@ -40,15 +40,13 @@ class Neighborhood(BaseModel):
     price_date: str | None = Field(None, description="YYYY-MM")
     metro_lines: list[MetroLine] = []
     nearest_stations: list[str] = []
-    bus_lines: list[str] = Field([], description="Carris bus line numbers serving the neighborhood")
+    train_stations: list[str] = Field([], description="Train, light-rail and ferry stations, names as in data/trains.json")
     train_or_bus_notes: str | None = None
     student_notes: str | None = None
     lifestyle: Lifestyle | None = None
 
 
 class Campus(BaseModel):
-    """One row of data/campuses.json: one physical site, not one faculty."""
-
     id: str
     institution: str
     name: str
@@ -61,7 +59,7 @@ class Campus(BaseModel):
     nearest_transit: list[str] = []
     metro_lines: list[MetroLine] = Field([], description="Metro lines at the campus's nearest stations")
     metro_stations: list[str] = Field([], description="Nearest metro stations, names as in data/metro.json")
-    bus_lines: list[str] = Field([], description="Carris bus line numbers stopping at the campus")
+    train_stations: list[str] = Field([], description="Train, light-rail and ferry stations, names as in data/trains.json")
 
 
 class ListNeighborhoodsArgs(BaseModel):
@@ -82,3 +80,12 @@ class FindCampusArgs(BaseModel):
 class DirectRoutesArgs(BaseModel):
     neighborhood: str = Field(description="Neighborhood name, e.g. 'Benfica'")
     campus: str = Field(description="University, school or campus, e.g. 'NOVA IMS'")
+
+
+class ListResidencesArgs(BaseModel):
+    max_price: int | None = Field(None, description="Only residences whose cheapest option is at or below this many EUR per month")
+    neighborhood: str | None = Field(None, description="Only residences in this neighborhood, e.g. 'Benfica'")
+
+
+class NoArgs(BaseModel):
+    pass

@@ -3,17 +3,14 @@
     "description": "Higher-education campuses in the Lisbon area for the 'know your corner' agent. One entry per physical site, not per faculty.",
     "as_of": "2026-11-26",
     "coords_note": "lat/lon are APPROXIMATE (about 100-300 m). Geocode the address field before computing commute times.",
-    "parish_note": "parish_id matches neighborhoods_transport.json; null = campus outside Lisbon municipality. Best-effort for campuses near parish borders: derive it by point-in-polygon against the official CML parish boundaries once coords are geocoded.",
-    "not_included": "Small private schools (e.g. ISEC, ISCE, Egas Moniz, Atlântica, ESHTE) and secondary nursing/polytechnic sites. Add if your users need them.",
-    "bus_lines_source": {
-      "name": "Carris line pages (carris.pt/viaje/carreiras), stop lists with coordinates, read 2026-11-26",
-      "url": "https://www.carris.pt/viaje/carreiras/",
-      "method": "Day bus and tram lines with a stop within 400 m of the campus coordinates. Night lines 201-210 excluded."
-    }
+    "parish_note": "parish_id is the civil parish (freguesia) slug and matches neighborhoods.parish_id; for campuses near parish borders it is best-effort.",
+    "not_included": "Secondary nursing and polytechnic sites. ISEC Lisboa, ISCE, Egas Moniz, Atlântica and ESHTE were added on 2026-12-04.",
+    "train_stations_note": "train_stations name CP, Fertagus, MTS light rail and ferry stations within about 1 km of the campus (1.5 km when the campus has no metro station).",
+    "new_rows_source": "2026-12-04 additions: coordinates from OpenStreetMap Nominatim; addresses from OSM or the school's own site (ESHTE: eshte.pt; ISCE: isce.pt regulations)."
   },
   "campuses": [
     {
-      "id": "ulisboa-cidade-universitaria",
+      "id": "ulisboa-lisboa-cidade-universitaria",
       "institution": "Universidade de Lisboa (ULisboa)",
       "name": "Cidade Universitária",
       "schools": [
@@ -48,17 +45,7 @@
         "Cidade Universitária",
         "Entre Campos"
       ],
-      "bus_lines": [
-        "701",
-        "731",
-        "732",
-        "735",
-        "738",
-        "749",
-        "755",
-        "764",
-        "768"
-      ]
+      "train_stations": []
     },
     {
       "id": "ulisboa-ist-alameda",
@@ -85,24 +72,7 @@
         "Saldanha",
         "Alameda"
       ],
-      "bus_lines": [
-        "17B",
-        "49B",
-        "706",
-        "708",
-        "713",
-        "716",
-        "717",
-        "718",
-        "720",
-        "722",
-        "726",
-        "735",
-        "736",
-        "742",
-        "767",
-        "797"
-      ]
+      "train_stations": []
     },
     {
       "id": "ulisboa-ist-taguspark",
@@ -113,7 +83,7 @@
       ],
       "address": "Av. Prof. Cavaco Silva, Taguspark, Porto Salvo",
       "municipality": "Oeiras",
-      "parish_id": null,
+      "parish_id": "porto-salvo",
       "lat": 38.737,
       "lon": -9.303,
       "nearest_transit": [
@@ -122,7 +92,7 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": []
+      "train_stations": []
     },
     {
       "id": "ulisboa-ajuda",
@@ -144,13 +114,8 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": [
-        "18E",
-        "729",
-        "742",
-        "760",
-        "76B",
-        "771"
+      "train_stations": [
+        "Belém"
       ]
     },
     {
@@ -171,12 +136,8 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": [
-        "18E",
-        "73B",
-        "742",
-        "760",
-        "76B"
+      "train_stations": [
+        "Alcântara-Mar"
       ]
     },
     {
@@ -198,16 +159,9 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": [
-        "22B",
-        "25E",
-        "28E",
-        "67B",
-        "706",
-        "713",
-        "727",
-        "773",
-        "774"
+      "train_stations": [
+        "Santos",
+        "Cais do Sodré"
       ]
     },
     {
@@ -233,28 +187,9 @@
       "metro_stations": [
         "Baixa-Chiado"
       ],
-      "bus_lines": [
-        "12E",
-        "15E",
-        "22B",
-        "24E",
-        "25E",
-        "28E",
-        "51E",
-        "706",
-        "711",
-        "728",
-        "732",
-        "735",
-        "736",
-        "746",
-        "758",
-        "759",
-        "760",
-        "774",
-        "781",
-        "782",
-        "783"
+      "train_stations": [
+        "Cais do Sodré",
+        "Rossio"
       ]
     },
     {
@@ -266,7 +201,7 @@
       ],
       "address": "Estrada da Costa, Cruz Quebrada",
       "municipality": "Oeiras",
-      "parish_id": null,
+      "parish_id": "alges-linda-a-velha-e-cruz-quebrada-dafundo",
       "lat": 38.703,
       "lon": -9.256,
       "nearest_transit": [
@@ -274,7 +209,9 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": []
+      "train_stations": [
+        "Cruz Quebrada"
+      ]
     },
     {
       "id": "nova-campolide",
@@ -304,14 +241,8 @@
         "Praça de Espanha",
         "São Sebastião"
       ],
-      "bus_lines": [
-        "61B",
-        "701",
-        "713",
-        "742",
-        "756",
-        "758",
-        "771"
+      "train_stations": [
+        "Campolide"
       ]
     },
     {
@@ -342,22 +273,8 @@
         "São Sebastião",
         "Campo Pequeno"
       ],
-      "bus_lines": [
-        "52B",
-        "713",
-        "716",
-        "726",
-        "727",
-        "732",
-        "736",
-        "738",
-        "742",
-        "744",
-        "749",
-        "754",
-        "756",
-        "783",
-        "798"
+      "train_stations": [
+        "Entre Campos"
       ]
     },
     {
@@ -385,18 +302,8 @@
         "Avenida",
         "Intendente"
       ],
-      "bus_lines": [
-        "12E",
-        "17B",
-        "19B",
-        "28E",
-        "708",
-        "723",
-        "730",
-        "734",
-        "736",
-        "760",
-        "767"
+      "train_stations": [
+        "Rossio"
       ]
     },
     {
@@ -424,13 +331,7 @@
         "Quinta das Conchas",
         "Telheiras"
       ],
-      "bus_lines": [
-        "40B",
-        "45B",
-        "703",
-        "747",
-        "778"
-      ]
+      "train_stations": []
     },
     {
       "id": "nova-ihmt",
@@ -450,14 +351,8 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": [
-        "15E",
-        "714",
-        "727",
-        "728",
-        "732",
-        "73B",
-        "751"
+      "train_stations": [
+        "Belém"
       ]
     },
     {
@@ -469,7 +364,7 @@
       ],
       "address": "Rua da Holanda 1, 2775-405 Carcavelos",
       "municipality": "Cascais",
-      "parish_id": null,
+      "parish_id": "carcavelos-e-parede",
       "lat": 38.678,
       "lon": -9.327,
       "nearest_transit": [
@@ -477,7 +372,9 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": []
+      "train_stations": [
+        "Carcavelos"
+      ]
     },
     {
       "id": "nova-fct",
@@ -488,7 +385,7 @@
       ],
       "address": "Campus de Caparica, 2829-516 Caparica",
       "municipality": "Almada",
-      "parish_id": null,
+      "parish_id": "caparica-e-trafaria",
       "lat": 38.6606,
       "lon": -9.2035,
       "nearest_transit": [
@@ -498,7 +395,10 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": []
+      "train_stations": [
+        "Universidade",
+        "Monte de Caparica"
+      ]
     },
     {
       "id": "iscte",
@@ -526,18 +426,8 @@
         "Cidade Universitária",
         "Entre Campos"
       ],
-      "bus_lines": [
-        "46B",
-        "52B",
-        "701",
-        "731",
-        "732",
-        "736",
-        "738",
-        "749",
-        "754",
-        "783",
-        "798"
+      "train_stations": [
+        "Entre Campos"
       ]
     },
     {
@@ -569,15 +459,8 @@
         "Jardim Zoológico",
         "Cidade Universitária"
       ],
-      "bus_lines": [
-        "58B",
-        "701",
-        "726",
-        "731",
-        "738",
-        "755",
-        "764",
-        "768"
+      "train_stations": [
+        "Sete Rios"
       ]
     },
     {
@@ -606,25 +489,7 @@
         "Avenida",
         "Picoas"
       ],
-      "bus_lines": [
-        "19B",
-        "706",
-        "709",
-        "711",
-        "712",
-        "720",
-        "722",
-        "723",
-        "730",
-        "732",
-        "736",
-        "744",
-        "746",
-        "748",
-        "753",
-        "774",
-        "783"
-      ]
+      "train_stations": []
     },
     {
       "id": "autonoma-arquitetura",
@@ -648,14 +513,7 @@
       "metro_stations": [
         "Rato"
       ],
-      "bus_lines": [
-        "25E",
-        "28E",
-        "64B",
-        "65B",
-        "709",
-        "774"
-      ]
+      "train_stations": []
     },
     {
       "id": "lusofona-campo-grande",
@@ -680,21 +538,7 @@
       "metro_stations": [
         "Campo Grande"
       ],
-      "bus_lines": [
-        "45B",
-        "46B",
-        "701",
-        "717",
-        "731",
-        "735",
-        "736",
-        "738",
-        "750",
-        "755",
-        "767",
-        "783",
-        "798"
-      ]
+      "train_stations": []
     },
     {
       "id": "europeia-quinta-bom-nome",
@@ -723,14 +567,7 @@
         "Carnide",
         "Colégio Militar/Luz"
       ],
-      "bus_lines": [
-        "55B",
-        "703",
-        "726",
-        "764",
-        "767",
-        "768"
-      ]
+      "train_stations": []
     },
     {
       "id": "europeia-oriente-green",
@@ -743,7 +580,7 @@
       ],
       "address": "Oriente Green Campus, Moscavide (next to Parque das Nações)",
       "municipality": "Loures",
-      "parish_id": null,
+      "parish_id": "moscavide-e-portela",
       "lat": 38.778,
       "lon": -9.102,
       "nearest_transit": [
@@ -757,7 +594,9 @@
         "Oriente",
         "Moscavide"
       ],
-      "bus_lines": []
+      "train_stations": [
+        "Moscavide"
+      ]
     },
     {
       "id": "ipl-benfica",
@@ -784,16 +623,8 @@
         "Colégio Militar/Luz",
         "Alto dos Moinhos"
       ],
-      "bus_lines": [
-        "703",
-        "71B",
-        "724",
-        "729",
-        "72B",
-        "750",
-        "754",
-        "764",
-        "799"
+      "train_stations": [
+        "Benfica"
       ]
     },
     {
@@ -819,17 +650,7 @@
         "Bela Vista",
         "Chelas"
       ],
-      "bus_lines": [
-        "31B",
-        "32B",
-        "708",
-        "718",
-        "749",
-        "750",
-        "755",
-        "759",
-        "794"
-      ]
+      "train_stations": []
     },
     {
       "id": "ipl-estesl",
@@ -854,16 +675,9 @@
         "Oriente",
         "Moscavide"
       ],
-      "bus_lines": [
-        "26B",
-        "705",
-        "708",
-        "725",
-        "728",
-        "731",
-        "744",
-        "759",
-        "782"
+      "train_stations": [
+        "Moscavide",
+        "Oriente"
       ]
     },
     {
@@ -890,21 +704,8 @@
         "Campo Pequeno",
         "Saldanha"
       ],
-      "bus_lines": [
-        "52B",
-        "713",
-        "716",
-        "722",
-        "726",
-        "727",
-        "732",
-        "736",
-        "738",
-        "742",
-        "744",
-        "756",
-        "783",
-        "798"
+      "train_stations": [
+        "Entre Campos"
       ]
     },
     {
@@ -924,7 +725,10 @@
       ],
       "metro_lines": [],
       "metro_stations": [],
-      "bus_lines": []
+      "train_stations": [
+        "Amadora",
+        "Reboleira"
+      ]
     },
     {
       "id": "ulisboa-esel-parque-nacoes",
@@ -949,16 +753,9 @@
         "Oriente",
         "Moscavide"
       ],
-      "bus_lines": [
-        "26B",
-        "705",
-        "708",
-        "725",
-        "728",
-        "731",
-        "744",
-        "759",
-        "782"
+      "train_stations": [
+        "Moscavide",
+        "Oriente"
       ]
     },
     {
@@ -983,22 +780,120 @@
       "metro_stations": [
         "Santa Apolónia"
       ],
-      "bus_lines": [
-        "10B",
-        "12E",
-        "13B",
-        "28E",
-        "706",
-        "712",
-        "728",
-        "734",
-        "735",
-        "759",
-        "781",
-        "782",
-        "794",
-        "797"
+      "train_stations": [
+        "Santa Apolónia",
+        "Terreiro do Paço"
       ]
+    },
+    {
+      "id": "isec-lisboa",
+      "institution": "ISEC Lisboa — Instituto Superior de Educação e Ciências",
+      "name": "ISEC Lisboa — Lumiar",
+      "schools": [
+        "ISEC Lisboa"
+      ],
+      "address": "Azinhaga do Frade, 1750-142 Lisboa",
+      "municipality": "Lisboa",
+      "parish_id": "lumiar",
+      "lat": 38.7684,
+      "lon": -9.1606,
+      "nearest_transit": [
+        "Metro Quinta das Conchas / Lumiar (Yellow), about 500 m"
+      ],
+      "metro_lines": [
+        "yellow"
+      ],
+      "metro_stations": [
+        "Quinta das Conchas",
+        "Lumiar"
+      ],
+      "train_stations": []
+    },
+    {
+      "id": "egas-moniz",
+      "institution": "Egas Moniz School of Health & Science",
+      "name": "Egas Moniz — Monte de Caparica",
+      "schools": [
+        "Egas Moniz"
+      ],
+      "address": "Rua Bairro da Figueira, 2825-047 Caparica",
+      "municipality": "Almada",
+      "parish_id": "caparica-e-trafaria",
+      "lat": 38.6679,
+      "lon": -9.2004,
+      "nearest_transit": [
+        "MTS light rail (Monte de Caparica stop), about 400 m"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "train_stations": [
+        "Monte de Caparica",
+        "Universidade"
+      ]
+    },
+    {
+      "id": "atlantica",
+      "institution": "Universidade Atlântica",
+      "name": "Atlântica — Barcarena",
+      "schools": [
+        "Universidade Atlântica"
+      ],
+      "address": "Estrada do Cacém, 2730-173 Barcarena",
+      "municipality": "Oeiras",
+      "parish_id": "barcarena",
+      "lat": 38.7417,
+      "lon": -9.2849,
+      "nearest_transit": [
+        "CP Massamá-Barcarena (Sintra line), about 1.1 km"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "train_stations": [
+        "Massamá-Barcarena"
+      ]
+    },
+    {
+      "id": "eshte",
+      "institution": "Escola Superior de Hotelaria e Turismo do Estoril",
+      "name": "ESHTE — Estoril",
+      "schools": [
+        "ESHTE",
+        "Estoril Higher Institute for Tourism and Hotel Studies"
+      ],
+      "address": "Av. Condes de Barcelona 808, 2769-510 Estoril",
+      "municipality": "Cascais",
+      "parish_id": "cascais-e-estoril",
+      "lat": 38.717,
+      "lon": -9.3919,
+      "nearest_transit": [
+        "CP São João do Estoril or CP Estoril (Cascais line), about 1.8 km, and then connection with a bus 6 or 29 by MobiCascais."
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "train_stations": [
+        "São João do Estoril",
+        "Estoril"
+      ]
+    },
+    {
+      "id": "isce",
+      "institution": "ISCE — Instituto Superior de Lisboa e Vale do Tejo",
+      "name": "ISCE — Ramada (Odivelas)",
+      "schools": [
+        "ISCE",
+        "Instituto Superior de Ciências Educativas"
+      ],
+      "address": "Rua Bento de Jesus Caraça 12, 2620-379 Ramada",
+      "municipality": "Odivelas",
+      "parish_id": "ramada-e-canecas",
+      "lat": 38.8062,
+      "lon": -9.1925,
+      "nearest_transit": [
+        "Metro Odivelas (Yellow), about 2.2 km"
+      ],
+      "metro_lines": [],
+      "metro_stations": [],
+      "train_stations": []
     }
   ]
 }

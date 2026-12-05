@@ -1,0 +1,6313 @@
+{
+  "_meta": {
+    "computed_on": "2026-12-04",
+    "departure": "2026-12-09 08:00 + 60 min window (median)",
+    "router": "r5py 1.1.7",
+    "feeds": [
+      "pt_Barreiro.gtfs.zip",
+      "pt_Carris-Metropolitana.gtfs.zip",
+      "pt_Carris.gtfs.zip",
+      "pt_Cascais-Próxima.gtfs.zip",
+      "pt_Comboios-de-Portugal(CP).gtfs.zip",
+      "pt_Fergatus.gtfs.zip",
+      "pt_Metro-Lisboa.gtfs.zip",
+      "pt_Metro-Transportes-do-Sul.gtfs.zip",
+      "pt_Transtejo-Soflusa.gtfs.zip"
+    ],
+    "method": "Door-to-door public transport + walking, including waiting at stops. Neighbourhood point = neighborhoods.json lat/lon.",
+    "unreachable_within_limit": [],
+    "attribution": "Timetables via Transitous"
+  },
+  "commutes": [
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 14
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-ihmt",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ipl-benfica",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ispa",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-medical",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-campolide",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ipl-estc",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ipl-iscal",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-fct",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "iscte",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-sbe",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ipl-isel",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "egas-moniz",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "atlantica",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "isec-lisboa",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ipl-estesl",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "nova-ensp",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "eshte",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "ajuda",
+      "campus_id": "isce",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 11
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ipl-iscal",
+      "minutes": 16
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ipl-isel",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-medical",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "iscte",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ispa",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "isec-lisboa",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ipl-estesl",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-campolide",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ipl-benfica",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-ensp",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-ihmt",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ipl-estc",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "isce",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-fct",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "egas-moniz",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "nova-sbe",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "atlantica",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "alameda",
+      "campus_id": "eshte",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-ihmt",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-campolide",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ispa",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-medical",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ipl-iscal",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ipl-benfica",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-fct",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "iscte",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ipl-isel",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "egas-moniz",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ipl-estc",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "isec-lisboa",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-sbe",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ipl-estesl",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "atlantica",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "nova-ensp",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "isce",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "alcantara",
+      "campus_id": "eshte",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ispa",
+      "minutes": 6
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-medical",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ipl-iscal",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "iscte",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ipl-isel",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-ihmt",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "isec-lisboa",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-campolide",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ipl-estesl",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ipl-benfica",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ipl-estc",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-ensp",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-fct",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "nova-sbe",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "isce",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "egas-moniz",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "atlantica",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "eshte",
+      "minutes": 83
+    },
+    {
+      "neighborhood_id": "alfama",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-fct",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "egas-moniz",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-medical",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ispa",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-ihmt",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ipl-iscal",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-campolide",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "iscte",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ipl-benfica",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ipl-isel",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ipl-estc",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "isec-lisboa",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ipl-estesl",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-sbe",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "nova-ensp",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "atlantica",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "isce",
+      "minutes": 87
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 88
+    },
+    {
+      "neighborhood_id": "almada",
+      "campus_id": "eshte",
+      "minutes": 94
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ipl-iscal",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "iscte",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-medical",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ipl-isel",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "isec-lisboa",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ispa",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ipl-benfica",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-ensp",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ipl-estesl",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-campolide",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ipl-estc",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "isce",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-ihmt",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-fct",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "egas-moniz",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "atlantica",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "nova-sbe",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "alvalade",
+      "campus_id": "eshte",
+      "minutes": 85
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ipl-estc",
+      "minutes": 11
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ipl-benfica",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "atlantica",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "iscte",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ipl-iscal",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-campolide",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-medical",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-ihmt",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ipl-isel",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ispa",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ipl-estesl",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-fct",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "isec-lisboa",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-ensp",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "egas-moniz",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "isce",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "nova-sbe",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "amadora",
+      "campus_id": "eshte",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-medical",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ipl-iscal",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ispa",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ipl-isel",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "iscte",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "isec-lisboa",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ipl-estesl",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-ihmt",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-campolide",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-ensp",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ipl-benfica",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ipl-estc",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "isce",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-fct",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "nova-sbe",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "egas-moniz",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "eshte",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "anjos-intendente",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ipl-iscal",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ipl-isel",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-medical",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "iscte",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "isec-lisboa",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ispa",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ipl-estesl",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-ensp",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-campolide",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ipl-benfica",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-ihmt",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "isce",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ipl-estc",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-fct",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "egas-moniz",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "nova-sbe",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "areeiro",
+      "campus_id": "eshte",
+      "minutes": 86
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 16
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ipl-iscal",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-medical",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "iscte",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ipl-isel",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ispa",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "isec-lisboa",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-campolide",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ipl-estesl",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ipl-benfica",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-ensp",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-ihmt",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ipl-estc",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "isce",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-fct",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "egas-moniz",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "nova-sbe",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "atlantica",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "arroios",
+      "campus_id": "eshte",
+      "minutes": 87
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ipl-iscal",
+      "minutes": 7
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 10
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "iscte",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ipl-isel",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-medical",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-campolide",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ispa",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "isec-lisboa",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ipl-estesl",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ipl-benfica",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-ihmt",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-ensp",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ipl-estc",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "isce",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-fct",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "egas-moniz",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "atlantica",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "nova-sbe",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "avenidas-novas",
+      "campus_id": "eshte",
+      "minutes": 87
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 12
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-medical",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ispa",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ipl-iscal",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "iscte",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-campolide",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ipl-isel",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "isec-lisboa",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-ihmt",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ipl-benfica",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ipl-estesl",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ipl-estc",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-ensp",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-fct",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "isce",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "nova-sbe",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "egas-moniz",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "atlantica",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "bairro-alto",
+      "campus_id": "eshte",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 11
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ispa",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-medical",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ipl-iscal",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "iscte",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ipl-isel",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-ihmt",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "isec-lisboa",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-campolide",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ipl-benfica",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ipl-estesl",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ipl-estc",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-ensp",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-fct",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "nova-sbe",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "isce",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "egas-moniz",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "atlantica",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "eshte",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "baixa",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-ihmt",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ipl-benfica",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ispa",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ipl-estc",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-medical",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ipl-iscal",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-campolide",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-sbe",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "iscte",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ipl-isel",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-fct",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "isec-lisboa",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "egas-moniz",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ipl-estesl",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "nova-ensp",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "eshte",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "belem",
+      "campus_id": "isce",
+      "minutes": 90
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ipl-benfica",
+      "minutes": 2
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ipl-estc",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ipl-iscal",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "iscte",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-campolide",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "atlantica",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-medical",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-ensp",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ispa",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-ihmt",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ipl-isel",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "isec-lisboa",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ipl-estesl",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-fct",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "egas-moniz",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "isce",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "nova-sbe",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "benfica",
+      "campus_id": "eshte",
+      "minutes": 92
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 14
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 16
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-medical",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ispa",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ipl-iscal",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-ihmt",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ipl-isel",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "iscte",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "isec-lisboa",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-campolide",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ipl-benfica",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ipl-estesl",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-sbe",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-ensp",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ipl-estc",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "nova-fct",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "egas-moniz",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "isce",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "atlantica",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "eshte",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "cais-do-sodre",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 8
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-campolide",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-ihmt",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ipl-iscal",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-medical",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "iscte",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ispa",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ipl-benfica",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ipl-isel",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "isec-lisboa",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-fct",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "egas-moniz",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ipl-estc",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ipl-estesl",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-ensp",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "nova-sbe",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "isce",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "campo-de-ourique",
+      "campus_id": "eshte",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-campolide",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ipl-iscal",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "iscte",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-medical",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ipl-benfica",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-ihmt",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ispa",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ipl-isel",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-fct",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "isec-lisboa",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ipl-estc",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "egas-moniz",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ipl-estesl",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-ensp",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "atlantica",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "isce",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "nova-sbe",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "campolide",
+      "campus_id": "eshte",
+      "minutes": 89
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-fct",
+      "minutes": 11
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "egas-moniz",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ipl-iscal",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "iscte",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ipl-benfica",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-campolide",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-ihmt",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-medical",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ispa",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ipl-estc",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ipl-isel",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "isec-lisboa",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ipl-estesl",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "atlantica",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-ensp",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 83
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "isce",
+      "minutes": 83
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "nova-sbe",
+      "minutes": 86
+    },
+    {
+      "neighborhood_id": "caparica",
+      "campus_id": "eshte",
+      "minutes": 103
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-sbe",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "eshte",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-ihmt",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-medical",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ispa",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ipl-benfica",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "atlantica",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ipl-iscal",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ipl-isel",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "iscte",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-campolide",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ipl-estc",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "isec-lisboa",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-fct",
+      "minutes": 82
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ipl-estesl",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "nova-ensp",
+      "minutes": 87
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "egas-moniz",
+      "minutes": 89
+    },
+    {
+      "neighborhood_id": "carcavelos-parede",
+      "campus_id": "isce",
+      "minutes": 99
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 5
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ispa",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-medical",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ipl-iscal",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "iscte",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ipl-isel",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "isec-lisboa",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-ihmt",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-campolide",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ipl-benfica",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ipl-estesl",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ipl-estc",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-ensp",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-fct",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "nova-sbe",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "isce",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "egas-moniz",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "atlantica",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "eshte",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "chiado",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ispa",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-medical",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ipl-iscal",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ipl-isel",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "iscte",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "isec-lisboa",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ipl-estesl",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-ihmt",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-campolide",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-ensp",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ipl-benfica",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ipl-estc",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "isce",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-fct",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "nova-sbe",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "egas-moniz",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "atlantica",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 86
+    },
+    {
+      "neighborhood_id": "graca",
+      "campus_id": "eshte",
+      "minutes": 86
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 14
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ipl-iscal",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-medical",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-ihmt",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "iscte",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ispa",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-campolide",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ipl-isel",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "isec-lisboa",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-fct",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ipl-benfica",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ipl-estesl",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-ensp",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ipl-estc",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "egas-moniz",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "isce",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "nova-sbe",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "atlantica",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 82
+    },
+    {
+      "neighborhood_id": "lapa",
+      "campus_id": "eshte",
+      "minutes": 85
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "isec-lisboa",
+      "minutes": 5
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-ensp",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "iscte",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ipl-iscal",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-medical",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ipl-isel",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "isce",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ipl-benfica",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ispa",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-campolide",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ipl-estesl",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-ihmt",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ipl-estc",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-fct",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "egas-moniz",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "atlantica",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "nova-sbe",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 88
+    },
+    {
+      "neighborhood_id": "lumiar",
+      "campus_id": "eshte",
+      "minutes": 101
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ipl-isel",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ispa",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ipl-estesl",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ipl-iscal",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ipl-benfica",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "iscte",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-medical",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ipl-estc",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-campolide",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "isec-lisboa",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-ihmt",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "atlantica",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-ensp",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-fct",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "egas-moniz",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "isce",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "nova-sbe",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "marvila",
+      "campus_id": "eshte",
+      "minutes": 101
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 9
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ipl-estesl",
+      "minutes": 13
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 13
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ipl-isel",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ipl-iscal",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "iscte",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-medical",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ispa",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "isec-lisboa",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ipl-benfica",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-campolide",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ipl-estc",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-ensp",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-ihmt",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "isce",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-fct",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "egas-moniz",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "nova-sbe",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "moscavide",
+      "campus_id": "eshte",
+      "minutes": 98
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-medical",
+      "minutes": 13
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 17
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ispa",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 22
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ipl-iscal",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ipl-isel",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "iscte",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "isec-lisboa",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-ihmt",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ipl-estesl",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-campolide",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-ensp",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ipl-benfica",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ipl-estc",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "isce",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-sbe",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "nova-fct",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "egas-moniz",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "atlantica",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "eshte",
+      "minutes": 76
+    },
+    {
+      "neighborhood_id": "mouraria",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "isce",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "isec-lisboa",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "iscte",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ipl-iscal",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-ensp",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-medical",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ipl-isel",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ispa",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ipl-benfica",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-campolide",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ipl-estc",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ipl-estesl",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-ihmt",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-fct",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "egas-moniz",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "atlantica",
+      "minutes": 84
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "nova-sbe",
+      "minutes": 88
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 91
+    },
+    {
+      "neighborhood_id": "odivelas",
+      "campus_id": "eshte",
+      "minutes": 106
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-sbe",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-ihmt",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "atlantica",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-medical",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ispa",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "eshte",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ipl-benfica",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ipl-iscal",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ipl-isel",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "iscte",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-campolide",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ipl-estc",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "isec-lisboa",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-fct",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ipl-estesl",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "nova-ensp",
+      "minutes": 83
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "egas-moniz",
+      "minutes": 85
+    },
+    {
+      "neighborhood_id": "oeiras-paco-de-arcos",
+      "campus_id": "isce",
+      "minutes": 95
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ipl-isel",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ipl-estesl",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ipl-iscal",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "iscte",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "isec-lisboa",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-medical",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ispa",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ipl-benfica",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-campolide",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-ensp",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ipl-estc",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-ihmt",
+      "minutes": 67
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "isce",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-fct",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "egas-moniz",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "atlantica",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 88
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "nova-sbe",
+      "minutes": 88
+    },
+    {
+      "neighborhood_id": "olivais",
+      "campus_id": "eshte",
+      "minutes": 106
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ipl-isel",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ipl-estesl",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ipl-iscal",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ispa",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "iscte",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-medical",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ipl-benfica",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "isec-lisboa",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-campolide",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ipl-estc",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-ensp",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-ihmt",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-fct",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "isce",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "atlantica",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "egas-moniz",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 78
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 82
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "nova-sbe",
+      "minutes": 87
+    },
+    {
+      "neighborhood_id": "parque-das-nacoes",
+      "campus_id": "eshte",
+      "minutes": 104
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ispa",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-medical",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ipl-iscal",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ipl-isel",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "iscte",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "isec-lisboa",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ipl-estesl",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 52
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-campolide",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-ihmt",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-ensp",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ipl-benfica",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ipl-estc",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "isce",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-fct",
+      "minutes": 70
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "nova-sbe",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "egas-moniz",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "atlantica",
+      "minutes": 80
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 90
+    },
+    {
+      "neighborhood_id": "penha-de-franca",
+      "campus_id": "eshte",
+      "minutes": 91
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 15
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-medical",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ipl-iscal",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "iscte",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ispa",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-campolide",
+      "minutes": 29
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ipl-isel",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "isec-lisboa",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 36
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-ihmt",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ipl-benfica",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ipl-estesl",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ipl-estc",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-ensp",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-fct",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "isce",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "egas-moniz",
+      "minutes": 61
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "nova-sbe",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "atlantica",
+      "minutes": 69
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 77
+    },
+    {
+      "neighborhood_id": "principe-real",
+      "campus_id": "eshte",
+      "minutes": 81
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ipl-estesl",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ipl-isel",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ispa",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ipl-iscal",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "iscte",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ipl-benfica",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 43
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-campolide",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-medical",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ipl-estc",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 54
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "isec-lisboa",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 58
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-ihmt",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "atlantica",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-fct",
+      "minutes": 65
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-ensp",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "egas-moniz",
+      "minutes": 68
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "isce",
+      "minutes": 72
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 75
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "nova-sbe",
+      "minutes": 90
+    },
+    {
+      "neighborhood_id": "sacavem",
+      "campus_id": "eshte",
+      "minutes": 106
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ipl-iscal",
+      "minutes": 8
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 9
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 11
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 14
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "iscte",
+      "minutes": 16
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 16
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ipl-isel",
+      "minutes": 18
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 20
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 21
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-medical",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 23
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "isec-lisboa",
+      "minutes": 24
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ispa",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 28
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-campolide",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ipl-estesl",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ipl-benfica",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-ensp",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ipl-estc",
+      "minutes": 41
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-ihmt",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "isce",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-fct",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "egas-moniz",
+      "minutes": 55
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "atlantica",
+      "minutes": 60
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "nova-sbe",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "saldanha",
+      "campus_id": "eshte",
+      "minutes": 82
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 13
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 19
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ispa",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-medical",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-ihmt",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 27
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 30
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ipl-iscal",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ipl-isel",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "iscte",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-campolide",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "isec-lisboa",
+      "minutes": 45
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-fct",
+      "minutes": 49
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ipl-benfica",
+      "minutes": 50
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ipl-estesl",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-sbe",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "nova-ensp",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ipl-estc",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "egas-moniz",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "atlantica",
+      "minutes": 62
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "isce",
+      "minutes": 66
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "santos",
+      "campus_id": "eshte",
+      "minutes": 73
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "catolica-palma-de-cima",
+      "minutes": 25
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "europeia-quinta-bom-nome",
+      "minutes": 26
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ipl-benfica",
+      "minutes": 31
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "autonoma-santa-marta",
+      "minutes": 32
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-fcsh-berna",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ipl-iscal",
+      "minutes": 33
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-lisboa-cidade-universitaria",
+      "minutes": 34
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-fbaul",
+      "minutes": 35
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-ist-alameda",
+      "minutes": 37
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-medical",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "iscte",
+      "minutes": 38
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-campolide",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ispa",
+      "minutes": 39
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ipl-isel",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ipl-estc",
+      "minutes": 40
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "lusofona-campo-grande",
+      "minutes": 42
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-iseg",
+      "minutes": 44
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "autonoma-arquitetura",
+      "minutes": 46
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "europeia-oriente-green",
+      "minutes": 47
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-ensp",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "isec-lisboa",
+      "minutes": 48
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-ihmt",
+      "minutes": 51
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ipl-estesl",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-esel-parque-nacoes",
+      "minutes": 53
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-ajuda",
+      "minutes": 56
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-isa-tapada",
+      "minutes": 57
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-fct",
+      "minutes": 59
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "atlantica",
+      "minutes": 63
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "egas-moniz",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "isce",
+      "minutes": 64
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-fmh",
+      "minutes": 71
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "ulisboa-ist-taguspark",
+      "minutes": 74
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "nova-sbe",
+      "minutes": 79
+    },
+    {
+      "neighborhood_id": "sao-domingos-de-benfica",
+      "campus_id": "eshte",
+      "minutes": 97
+    }
+  ]
+}
