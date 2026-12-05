@@ -1,0 +1,170 @@
+{
+  "_meta": {
+    "description": "Sourced safety information for the Know Your Corner agent. City and country level facts, typical risks by type of area, rental scams, and where to get help. Deliberately contains NO neighbourhood safety ranking or safe/unsafe labels.",
+    "compiled_on": "2026-12-05",
+    "why_no_neighbourhood_ranking": "The PSP does not publish crime data by parish, and the annual internal security report (RASI) does not break it down by parish either. The few parish figures that reach the press are raw counts dominated by tourist crime, so they would mislead students. The agent must say this instead of ranking areas.",
+    "why_no_neighbourhood_ranking_sources": [
+      {
+        "name": "Diário de Notícias: PSP declined to release municipality and parish data",
+        "url": "https://www.dn.pt/sociedade/descida-da-criminalidade-geral-e-da-violenta-em-lisboa-confirmada-em-relat%C3%B3rio-do-governo"
+      },
+      {
+        "name": "Diário de Notícias: RASI statistics are not presented by parish",
+        "url": "https://www.dn.pt/sociedade/violaes-em-lisboa-pj-confirma-aumento-sem-relao-com-zonas-de-imigrantes"
+      }
+    ],
+    "agent_rules": [
+      "Never rank neighbourhoods by safety or call one safe or unsafe.",
+      "Give city/country facts with their source and period.",
+      "Describe risks by type of area (e.g. tourist crowds) as things to watch for, not as a verdict on the neighbourhood or the people who live there.",
+      "Never link crime to nationality, ethnicity or immigrant communities.",
+      "Suggest visiting the area in the evening before signing a lease.",
+      "For anything about a specific listing or landlord, point to the rental_scams section."
+    ],
+    "review_by": "2027-04-30",
+    "review_note": "RASI 2026 is normally presented around the end of March 2027; update city_and_country then."
+  },
+
+  "city_and_country": [
+    {
+      "id": "portugal_gpi_2026",
+      "fact": "Portugal ranks 7th of 163 countries in the Global Peace Index 2026, a position it has held since 2023.",
+      "period": "2026",
+      "source": {
+        "name": "AICEP Portugal Global, on the Global Peace Index 2026 (Institute for Economics and Peace)",
+        "url": "https://www.portugalglobal.pt/en/news/2026/junho/portugal-retains-spot-as-world-s-7th-safest-country/"
+      }
+    },
+    {
+      "id": "rasi_2025_national",
+      "fact": "In 2025, reported violent and serious crime in Portugal fell 1.6%, while total reported crime rose 3.1%. The national security system described the country as remaining globally safe, with some indicators needing attention.",
+      "period": "2025 (RASI presented 31 March 2026)",
+      "source": {
+        "name": "RTP / Government of Portugal, RASI 2025",
+        "url": "https://www.rtp.pt/noticias/pais/2025-trouxe-aumento-da-criminalidade-geral-participada-e-diminuicao-da-grave-e-violenta_n1730513"
+      }
+    },
+    {
+      "id": "rasi_2025_lisbon_violent",
+      "fact": "Violent and serious crime fell in the Lisbon district in 2025 (-3.4%).",
+      "period": "2025",
+      "source": {
+        "name": "DNoticias / Lusa, RASI 2025",
+        "url": "https://www.dnoticias.pt/2026/3/31/486805-violacao-extorsao-sexual-e-homicidios-foram-os-crimes-violentos-que-mais-subiram-em-2025/"
+      }
+    },
+    {
+      "id": "rasi_2025_pickpocketing",
+      "fact": "Pickpocketing rose in 2025 (7,443 cases nationally). 46% happened in the Lisbon district, and three in four of those in the city of Lisbon itself. It is the most common risk a student is likely to meet.",
+      "period": "2025",
+      "source": {
+        "name": "Correio da Manhã, RASI 2025",
+        "url": "https://www.cmjornal.pt/sociedade/amp/furtos-por-carteiristas-aumentaram-em-2025"
+      }
+    }
+  ],
+
+  "risks_by_area_type": [
+    {
+      "id": "tourist_centre",
+      "area_type": "Busy tourist centre (crowds, trams, viewpoints, main squares)",
+      "applies_to_parish_ids": ["santa-maria-maior"],
+      "applies_note": "Sourced for the Santa Maria Maior parish (Baixa, Alfama, Castelo, Mouraria). The same kinds of risk apply wherever tourist crowds gather; this is about crowds, not about residents.",
+      "risks": [
+        "Pickpocketing in crowds and on busy trams",
+        "Opportunistic and snatch thefts",
+        "Street sellers offering fake drugs to tourists"
+      ],
+      "what_to_do": [
+        "Keep your phone and wallet in a front or zipped pocket in crowds and on trams",
+        "Ignore street sellers and keep walking",
+        "When visiting a flat, check how the street feels in the evening"
+      ],
+      "sources": [
+        {
+          "name": "Observador: Santa Maria Maior flagged for property crime, pickpocketing, robberies and fake-drug street sales",
+          "url": "https://observador.pt/especiais/droga-violencia-e-uma-bala-perdida-juntas-de-lisboa-pedem-mais-seguranca-na-cidade/"
+        },
+        {
+          "name": "Diário de Notícias: fake-drug sellers in the Baixa target tourists",
+          "url": "https://www.dn.pt/sociedade/mais-de-700-detidos-por-trfico-de-droga-no-centro-de-lisboa-desde-2024"
+        }
+      ]
+    },
+    {
+      "id": "nightlife",
+      "area_type": "Nightlife streets",
+      "applies_via_lifestyle_tag": "nightlife",
+      "applies_note": "Use the neighbourhood's own lifestyle tags (neighborhoods.json); no separate crime source.",
+      "risks": [
+        "Noise and crowds late at night, especially Thursday to Saturday",
+        "Higher chance of petty theft around crowded bars"
+      ],
+      "what_to_do": [
+        "If you are a light sleeper, avoid flats facing the main bar streets",
+        "Visit the street on a Friday night before signing"
+      ],
+      "sources": []
+    }
+  ],
+
+  "rental_scams": {
+    "fact": "The PSP received 1,461 complaints of rental scams from January to October 2026, about 16% more than in the same period of 2025.",
+    "period": "January-October 2026",
+    "how_it_works": "A fake listing is posted online, often with attractive photos and a below-market price. After first contact by e-mail or phone, the 'landlord' pushes for a bank transfer as a deposit or reservation before any visit, then stops answering.",
+    "warning_signs": [
+      "Price well below similar listings in the same area",
+      "Pressure to pay now because 'other people are interested'",
+      "Landlord cannot show the flat or asks to pay before a visit",
+      "The name on the IBAN does not match the owner, agency or advertiser"
+    ],
+    "what_to_do": [
+      "Prefer platforms that verify listings and advertisers",
+      "Do not pay anything before a visit; if you cannot visit, ask someone you trust in Lisbon to go",
+      "Check that the IBAN holder's name matches the owner or agency",
+      "If you already paid: contact your bank immediately to try to cancel the transfer, keep all messages and receipts, and report it to the police"
+    ],
+    "sources": [
+      {
+        "name": "Diário de Notícias: PSP warning on fake rental listings, 2 December 2026",
+        "url": "https://www.dn.pt/sociedade/psp-alerta-para-falsos-anncios-de-arrendamento-na-poca-festiva-denncias-de-burlas-aumentam-16"
+      },
+      {
+        "name": "DNoticias / Lusa: how the scam works and PSP recommendations",
+        "url": "https://www.dnoticias.pt/2026/12/2/514938-psp-registou-ate-outubro-1461-denuncias-sobre-falso-arrendamento-de-imoveis/"
+      },
+      {
+        "name": "idealista / Lusa: PSP advice to check the IBAN holder",
+        "url": "https://www.idealista.pt/news/node/75125"
+      }
+    ]
+  },
+
+  "get_help": {
+    "emergency_number": {
+      "value": "112",
+      "note": "EU-wide emergency number: police, ambulance, fire."
+    },
+    "tourism_police_lisbon": {
+      "name": "PSP Esquadra de Turismo de Lisboa (multilingual police station for visitors)",
+      "address": "Doca Jardim do Tabaco, Terminal de Cruzeiros de Lisboa",
+      "phone": "+351 219 021 950",
+      "email": "lsbetur@psp.pt",
+      "verified": false,
+      "verify_note": "Taken from a Visit Portugal page snippet with no date; older press puts this station at Restauradores. Confirm on psp.pt before showing it to users.",
+      "source": {
+        "name": "Visit Portugal, PSP tourism police stations",
+        "url": "https://www.visitportugal.com/en/content/psp-tourism-police-stations"
+      }
+    }
+  },
+
+  "general_guidance": {
+    "label": "General advice, not from a specific source",
+    "tips": [
+      "Visit a neighbourhood in the evening as well as the daytime before choosing a flat",
+      "Ask current residents or students from your faculty how the street feels",
+      "Keep valuables out of back pockets on public transport"
+    ]
+  }
+}

@@ -87,5 +87,9 @@ class ListResidencesArgs(BaseModel):
     neighborhood: str | None = Field(None, description="Only residences in this neighborhood, e.g. 'Benfica'")
 
 
+class SafetyArgs(BaseModel):
+    neighborhood: str | None = Field(None, description="Neighborhood the user asks about, e.g. 'Alfama'; omit for general questions")
+
+
 class NoArgs(BaseModel):
     pass

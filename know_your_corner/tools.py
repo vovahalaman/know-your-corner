@@ -12,7 +12,7 @@ from pydantic import BaseModel, ValidationError
 
 from know_your_corner import store
 from know_your_corner.schemas import (
-    DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+    DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs, SafetyArgs,
 )
 
 MAX_RENT = 5000
@@ -110,6 +110,35 @@ def get_living_costs(args: NoArgs) -> dict[str, Any]:
     return store.costs()
 
 
+def _verified(node: Any) -> Any:
+    """Drop every entry marked "verified": false, so the model never shows it."""
+    if isinstance(node, dict):
+        return {k: _verified(v) for k, v in node.items() if not (isinstance(v, dict) and v.get("verified") is False)}
+    if isinstance(node, list):
+        return [_verified(x) for x in node if not (isinstance(x, dict) and x.get("verified") is False)]
+    return node
+
+
+def get_safety_info(args: SafetyArgs) -> dict[str, Any]:
+    data = _verified(store.safety())
+    result: dict[str, Any] = {
+        "why_no_neighborhood_ranking": data["_meta"]["why_no_neighbourhood_ranking"],
+        "city_and_country": data["city_and_country"],
+        "rental_scams": data["rental_scams"],
+        "get_help": data["get_help"],
+        "general_guidance": data["general_guidance"],
+    }
+    if args.neighborhood:
+        n = store.find_neighborhood(args.neighborhood)
+        if n is None:
+            return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
+        result["neighborhood"] = n.name
+        result["area_risks"] = [r for r in data["risks_by_area_type"] if n.parish_id in r.get("applies_to_parish_ids", [])]
+        if not result["area_risks"]:
+            result["area_risks_note"] = "No area-type risks on record for this neighborhood. This is not a safety verdict."
+    return result
+
+
 def check(name: str, args: BaseModel) -> str | None:
     if isinstance(args, ListNeighborhoodsArgs) and args.max_room_rent is not None:
         if not 0 < args.max_room_rent <= MAX_RENT:
@@ -157,6 +186,11 @@ TOOLS: dict[str, Tool] = {
         "Get monthly transport pass prices (including the free Sub23 pass) and typical utility bills, with sources.",
         NoArgs,
         get_living_costs,
+    ),
+    "get_safety_info": Tool(
+        "Sourced safety facts for Lisbon and Portugal, common risks by type of area, rental scams and where to get help. Never ranks neighborhoods.",
+        SafetyArgs,
+        get_safety_info,
     ),
 }
 

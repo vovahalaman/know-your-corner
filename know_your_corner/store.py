@@ -87,3 +87,7 @@ def residences() -> dict[str, Any]:
 
 def costs() -> dict[str, Any]:
     return _load("costs.json")
+
+
+def safety() -> dict[str, Any]:
+    return _load("safety.json")
