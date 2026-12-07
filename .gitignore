@@ -9,3 +9,8 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+.carris_cache/
+
+# Commute-matrix inputs (large, re-downloadable)
+data/gtfs_pt/
+*.osm.pbf

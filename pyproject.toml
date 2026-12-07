@@ -8,10 +8,14 @@ authors = [
     { name = "Martin Rodriguez", email = "20261178@novaims.unl.pt" },
     { name = "Nick Hülsmeyer", email = "20261067@novaims.unl.pt" }
 ]
+license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "dotenv>=0.9.9",
+    "geopandas>=1.2.1",
     "google-genai>=2.34.0",
+    "pydantic>=2.14.2",
+    "r5py>=1.1.7",
     "streamlit>=1.45.0",
 ]
 

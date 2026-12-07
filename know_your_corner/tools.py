@@ -1,1 +1,227 @@
-"""The functions the agent may call, and run_tool() (issues #10, #11)."""
+"""The functions the agent may call, and run_tool() (issues #10, #11).
+
+Every tool returns a dict. Failures come back as {"error": ...} that say what
+is allowed; run_tool() never raises.
+"""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from pydantic import BaseModel, ValidationError
+
+from know_your_corner import store
+from know_your_corner.schemas import (
+    DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs, SafetyArgs,
+)
+
+MAX_RENT = 5000
+
+
+def _summary(n: Neighborhood) -> dict[str, Any]:
+    return {"name": n.name, "rent_room": n.rent_room and n.rent_room.model_dump(), "rent_room_avg": n.rent_room_avg,
+            "rent_sources": [store.sources()[s]["name"] for s in n.sources],
+            "price_date": n.price_date, "metro_lines": n.metro_lines,
+            "tags": n.lifestyle.tags if n.lifestyle else []}
+
+
+def _names() -> list[str]:
+    return [n.name for n in store.neighborhoods()]
+
+# lists all neighborhoods from data/neighborhoods.json
+def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
+    rows = list(store.neighborhoods())
+    if args.metro_line:
+        rows = [n for n in rows if args.metro_line in n.metro_lines]
+    if args.tags:
+        rows = [n for n in rows if n.lifestyle and set(args.tags) <= set(n.lifestyle.tags)]
+    no_rent_data: list[str] = []
+    if args.max_room_rent is not None:
+        no_rent_data = [n.name for n in rows if n.rent_room is None and n.rent_room_avg is None]
+        rows = [n for n in rows if (n.rent_room is not None and n.rent_room.min <= args.max_room_rent)
+                or (n.rent_room_avg is not None and n.rent_room_avg <= args.max_room_rent)]
+    result: dict[str, Any] = {"neighborhoods": [_summary(n) for n in rows]}
+    if args.tags:
+        result["tags_note"] = "A missing tag means no data, not 'no'. Details and sources are in get_neighborhood."
+    if no_rent_data:
+        result["no_rent_data"] = no_rent_data
+        ref = store.city_reference()
+        result["city_average_room"] = {**ref, "source": store.sources()[ref["source"]]}
+    return result
+
+# returns a specific neighborhood data or error if the neighborhood wasn't found
+def get_neighborhood(args: GetNeighborhoodArgs) -> dict[str, Any]:
+    n = store.find_neighborhood(args.name)
+    if n is None:
+        return {"error": f"No data on '{args.name}'. Known neighborhoods: {', '.join(_names())}."}
+    row = n.model_dump(mode="json")
+    row["sources"] = [store.sources()[k] for k in n.sources]
+    stations = set(n.nearest_stations + n.train_stations)
+    row["campuses_nearby"] = [
+        c.name for c in store.campuses()
+        if stations & set(c.metro_stations + c.train_stations) or (n.parish_id and c.parish_id == n.parish_id)
+    ]
+    row["campuses_nearby_basis"] = "Campuses that share a station or the parish with this neighborhood."
+    return row
+
+
+def find_campus(args: FindCampusArgs) -> dict[str, Any]:
+    found = store.find_campuses(args.query)
+    if not found:
+        institutions = sorted({c.institution for c in store.campuses()})
+        return {"error": f"No campus matches '{args.query}'. Known institutions: {'; '.join(institutions)}."}
+    return {"campuses": [c.model_dump(mode="json") for c in found]}
+
+
+def direct_routes(args: DirectRoutesArgs) -> dict[str, Any]:
+    n = store.find_neighborhood(args.neighborhood)
+    if n is None:
+        return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
+    found = store.find_campuses(args.campus)
+    if len(found) != 1:
+        options = ", ".join(f"{c.name} ({c.institution})" for c in (found or store.campuses()))
+        return {"error": f"'{args.campus}' matches {len(found)} campuses; ask the user which one: {options}."}
+    c = found[0]
+    result: dict[str, Any] = {
+        "neighborhood": n.name,
+        "campus": c.name,
+        "shared_metro_lines": sorted(set(n.metro_lines) & set(c.metro_lines)),
+        "commute": store.commute(n.id, c.id),
+    }
+    if result["commute"] is None:
+        result["commute_missing"] = "No computed commute time for this pair."
+    return result
+
+
+def list_residences(args: ListResidencesArgs) -> dict[str, Any]:
+    data = store.residences()
+    rows = data["residences"]
+    if args.neighborhood:
+        n = store.find_neighborhood(args.neighborhood)
+        if n is None:
+            return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
+        rows = [r for r in rows if r["neighborhood"] == n.name]
+    if args.max_price is not None:
+        rows = [r for r in rows if r["price_min_eur"] <= args.max_price]
+    return {"residences": rows, "note": data["_meta"]["description"], "not_included": data["_meta"]["not_included"]}
+
+
+def get_living_costs(args: NoArgs) -> dict[str, Any]:
+    return store.costs()
+
+
+def _verified(node: Any) -> Any:
+    """Drop every entry marked "verified": false, so the model never shows it."""
+    if isinstance(node, dict):
+        return {k: _verified(v) for k, v in node.items() if not (isinstance(v, dict) and v.get("verified") is False)}
+    if isinstance(node, list):
+        return [_verified(x) for x in node if not (isinstance(x, dict) and x.get("verified") is False)]
+    return node
+
+
+def get_safety_info(args: SafetyArgs) -> dict[str, Any]:
+    data = _verified(store.safety())
+    result: dict[str, Any] = {
+        "why_no_neighborhood_ranking": data["_meta"]["why_no_neighbourhood_ranking"],
+        "city_and_country": data["city_and_country"],
+        "rental_scams": data["rental_scams"],
+        "get_help": data["get_help"],
+        "general_guidance": data["general_guidance"],
+    }
+    if args.neighborhood:
+        n = store.find_neighborhood(args.neighborhood)
+        if n is None:
+            return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
+        result["neighborhood"] = n.name
+        result["area_risks"] = [r for r in data["risks_by_area_type"] if n.parish_id in r.get("applies_to_parish_ids", [])]
+        if not result["area_risks"]:
+            result["area_risks_note"] = "No area-type risks on record for this neighborhood. This is not a safety verdict."
+    return result
+
+
+def check(name: str, args: BaseModel) -> str | None:
+    if isinstance(args, ListNeighborhoodsArgs) and args.max_room_rent is not None:
+        if not 0 < args.max_room_rent <= MAX_RENT:
+            return f"max_room_rent must be between 1 and {MAX_RENT} EUR per month."
+    if isinstance(args, ListResidencesArgs) and args.max_price is not None:
+        if not 0 < args.max_price <= MAX_RENT:
+            return f"max_price must be between 1 and {MAX_RENT} EUR per month."
+    return None
+
+
+@dataclass(frozen=True)
+class Tool:
+    description: str
+    args: type[BaseModel]
+    fn: Callable[[Any], dict[str, Any]]
+
+
+TOOLS: dict[str, Tool] = {
+    "list_neighborhoods": Tool(
+        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags.",
+        ListNeighborhoodsArgs,
+        list_neighborhoods,
+    ),
+    "get_neighborhood": Tool(
+        "Get all stored facts about one Lisbon-area neighborhood, with sources, dates and the campuses nearby.",
+        GetNeighborhoodArgs,
+        get_neighborhood,
+    ),
+    "find_campus": Tool(
+        "Find a university campus in the Lisbon area by university, school or campus name; returns its parish and nearest transit.",
+        FindCampusArgs,
+        find_campus,
+    ),
+    "direct_routes": Tool(
+        "Get the door-to-door public transport commute time from a neighborhood to a campus, and any metro line serving both.",
+        DirectRoutesArgs,
+        direct_routes,
+    ),
+    "list_residences": Tool(
+        "List student residences (public and private) with monthly prices, optionally by neighborhood or maximum price.",
+        ListResidencesArgs,
+        list_residences,
+    ),
+    "get_living_costs": Tool(
+        "Get monthly transport pass prices (including the free Sub23 pass) and typical utility bills, with sources.",
+        NoArgs,
+        get_living_costs,
+    ),
+    "get_safety_info": Tool(
+        "Sourced safety facts for Lisbon and Portugal, common risks by type of area, rental scams and where to get help. Never ranks neighborhoods.",
+        SafetyArgs,
+        get_safety_info,
+    ),
+}
+
+
+def _parameters(model: type[BaseModel]) -> dict[str, Any]:
+    schema = model.model_json_schema()
+    schema.pop("title", None)
+    for prop in schema.get("properties", {}).values():
+        prop.pop("title", None)
+        prop.pop("default", None)
+    return schema
+
+
+DECLARATIONS: list[dict[str, Any]] = [
+    {"type": "function", "name": name, "description": t.description, "parameters": _parameters(t.args)}
+    for name, t in TOOLS.items()
+]
+
+
+def run_tool(name: str, raw_args: dict[str, Any] | None) -> dict[str, Any]:
+    tool = TOOLS.get(name)
+    if tool is None:
+        return {"error": f"Unknown tool '{name}'. Available: {', '.join(TOOLS)}."}
+    try:
+        args = tool.args.model_validate(raw_args or {})
+    except ValidationError as e:
+        problems = "; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors())
+        return {"error": f"Invalid arguments for {name}: {problems}"}
+    if problem := check(name, args):
+        return {"error": problem}
+    try:
+        return tool.fn(args)
+    except Exception as e:  # a bug in a tool must not crash the turn
+        return {"error": f"{name} failed: {type(e).__name__}"}

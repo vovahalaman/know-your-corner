@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "description": "Monthly costs besides rent, for budgeting. Read 2026-12-04.",
+    "valid_note": "2026 prices. The AML approved a 2.66% increase for 2027; the new prices are due by 15 Dec 2026."
+  },
+  "transport_passes": [
+    {
+      "name": "Navegante Metropolitano",
+      "price_eur": 40,
+      "covers": "All public transport in the 18 Lisbon-area municipalities (metro, Carris, Carris Metropolitana, CP, Fertagus, MTS, ferries).",
+      "source": {
+        "name": "TML, Passe Navegante prices 2026",
+        "url": "https://www.tmlmobilidade.pt/wp-content/uploads/2026/05/passesNavegante_pvp_2026_site.pdf"
+      },
+      "price_date": "2026"
+    },
+    {
+      "name": "Navegante Municipal (e.g. Navegante Lisboa)",
+      "price_eur": 30,
+      "covers": "All public transport inside one municipality.",
+      "source": {
+        "name": "TML, Passe Navegante prices 2026",
+        "url": "https://www.tmlmobilidade.pt/wp-content/uploads/2026/05/passesNavegante_pvp_2026_site.pdf"
+      },
+      "price_date": "2026"
+    },
+    {
+      "name": "Navegante Metropolitano Sub23",
+      "price_eur": 0,
+      "covers": "Same network as Navegante Metropolitano.",
+      "eligibility": "Young people up to and including 23. Foreign citizens without a Portuguese tax number (NIF) must request one from the tax authority, or the card can't be issued. That matters for Erasmus students; confirm current rules on navegante.pt.",
+      "source": {
+        "name": "TML, Passe Navegante prices 2026 (Sub23+TP row); Carris Metropolitana pass page",
+        "url": "https://www.tmlmobilidade.pt/wp-content/uploads/2026/05/passesNavegante_pvp_2026_site.pdf"
+      },
+      "price_date": "2026"
+    }
+  ],
+  "bills": {
+    "utilities_eur": {
+      "min": 80,
+      "max": 130
+    },
+    "electricity_and_gas_per_person_eur": {
+      "min": 30,
+      "max": 60
+    },
+    "note": "Utilities (electricity, gas, water, internet) for a student in a shared flat, per month. Old buildings can push winter heating higher. Rooms advertised without bills cost about EUR 70-120 more in practice.",
+    "source": {
+      "name": "Uniplaces, Cost of Living in Lisbon 2026",
+      "url": "https://www.uniplaces.com/city-explorer/cost-of-living-in-lisbon-2026/"
+    },
+    "price_date": "2026"
+  }
+}
