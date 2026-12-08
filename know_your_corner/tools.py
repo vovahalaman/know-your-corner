@@ -10,9 +10,10 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from know_your_corner import store
+from know_your_corner import db, store
 from know_your_corner.schemas import (
-    DirectRoutesArgs, FindCampusArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs, SafetyArgs,
+    DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+    RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, UpdateProfileArgs,
 )
 
 MAX_RENT = 5000
@@ -139,7 +140,61 @@ def get_safety_info(args: SafetyArgs) -> dict[str, Any]:
     return result
 
 
+# The shortlist functions also get the logged-in user's id, from the app and never from the model.
+def save_to_shortlist(args: SaveToShortlistArgs, user_id: str) -> dict[str, Any]:
+    n = store.find_neighborhood(args.neighborhood)
+    db.save_to_shortlist(user_id, n.id, n.name, args.note)
+    return {"saved": n.name}
+
+
+def get_shortlist(args: NoArgs, user_id: str) -> dict[str, Any]:
+    known = {n.id: n for n in store.neighborhoods()}
+    items = db.get_shortlist(user_id)
+    return {"shortlist": [
+        {**(_summary(known[k]) if k in known else {"name": item["name"]}), "note": item.get("note")}
+        for k, item in items.items()
+    ]}
+
+
+def remove_from_shortlist(args: RemoveFromShortlistArgs, user_id: str) -> dict[str, Any]:
+    n = store.find_neighborhood(args.neighborhood)
+    if not db.remove_from_shortlist(user_id, n.id):
+        return {"error": f"{n.name} is not on the shortlist."}
+    return {"removed": n.name}
+
+
+def update_profile(args: UpdateProfileArgs, user_id: str) -> dict[str, Any]:
+    fields = args.model_dump(exclude_none=True)
+    if args.campus:
+        found = store.find_campuses(args.campus)
+        if len(found) != 1:
+            options = ", ".join(f"{c.name} ({c.institution})" for c in (found or store.campuses()))
+            return {"error": f"Nothing saved. '{args.campus}' matches {len(found)} campuses; ask the user which one: {options}."}
+        fields["campus"] = f"{found[0].name} ({found[0].institution})"
+    db.update_profile(user_id, fields)
+    return {"remembered": fields}
+
+
+def forget_profile(args: ForgetProfileArgs, user_id: str) -> dict[str, Any]:
+    db.forget_profile(user_id, args.fields)
+    return {"forgotten": args.fields}
+
+
+# Tools that delete something -> the question the app asks the user first. run_tool() enforces it.
+ASK_FIRST: dict[str, Callable[[Any], str]] = {
+    "remove_from_shortlist": lambda args: f"Remove {store.find_neighborhood(args.neighborhood).name} from your shortlist?",
+    "forget_profile": lambda args: f"Forget your saved {' and '.join(args.fields)}?",
+}
+
+
 def check(name: str, args: BaseModel) -> str | None:
+    if isinstance(args, SaveToShortlistArgs | RemoveFromShortlistArgs) and store.find_neighborhood(args.neighborhood) is None:
+        return f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."
+    if isinstance(args, UpdateProfileArgs):
+        if not args.model_dump(exclude_none=True):
+            return "Give at least one of campus, budget or lifestyle."
+        if args.budget is not None and not 0 < args.budget <= MAX_RENT:
+            return f"budget must be between 1 and {MAX_RENT} EUR per month."
     if isinstance(args, ListNeighborhoodsArgs) and args.max_room_rent is not None:
         if not 0 < args.max_room_rent <= MAX_RENT:
             return f"max_room_rent must be between 1 and {MAX_RENT} EUR per month."
@@ -153,7 +208,8 @@ def check(name: str, args: BaseModel) -> str | None:
 class Tool:
     description: str
     args: type[BaseModel]
-    fn: Callable[[Any], dict[str, Any]]
+    fn: Callable[..., dict[str, Any]]
+    needs_user: bool = False
 
 
 TOOLS: dict[str, Tool] = {
@@ -192,6 +248,36 @@ TOOLS: dict[str, Tool] = {
         SafetyArgs,
         get_safety_info,
     ),
+    "save_to_shortlist": Tool(
+        "Save a neighborhood to the user's shortlist, or update its note.",
+        SaveToShortlistArgs,
+        save_to_shortlist,
+        needs_user=True,
+    ),
+    "get_shortlist": Tool(
+        "List the neighborhoods on the user's shortlist, with their notes, rents and metro lines.",
+        NoArgs,
+        get_shortlist,
+        needs_user=True,
+    ),
+    "remove_from_shortlist": Tool(
+        "Remove a neighborhood from the user's shortlist. The app asks the user to confirm.",
+        RemoveFromShortlistArgs,
+        remove_from_shortlist,
+        needs_user=True,
+    ),
+    "update_profile": Tool(
+        "Remember the user's own campus, rent budget or lifestyle for future chats. Overwrites the old value.",
+        UpdateProfileArgs,
+        update_profile,
+        needs_user=True,
+    ),
+    "forget_profile": Tool(
+        "Forget the user's saved campus, budget or lifestyle. The app asks the user to confirm.",
+        ForgetProfileArgs,
+        forget_profile,
+        needs_user=True,
+    ),
 }
 
 
@@ -210,7 +296,15 @@ DECLARATIONS: list[dict[str, Any]] = [
 ]
 
 
-def run_tool(name: str, raw_args: dict[str, Any] | None) -> dict[str, Any]:
+def declarations(user_id: str | None) -> list[dict[str, Any]]:
+    """Guests don't get the memory tools, so mentioning a budget doesn't turn into a request to log in."""
+    return [d for d in DECLARATIONS if user_id or d["name"] not in ("update_profile", "forget_profile")]
+
+
+def run_tool(
+    name: str, raw_args: dict[str, Any] | None, user_id: str | None = None, confirmed: bool = False
+) -> dict[str, Any]:
+    """A tool in ASK_FIRST returns {"needs_confirmation": question} and does nothing until confirmed=True."""
     tool = TOOLS.get(name)
     if tool is None:
         return {"error": f"Unknown tool '{name}'. Available: {', '.join(TOOLS)}."}
@@ -219,9 +313,13 @@ def run_tool(name: str, raw_args: dict[str, Any] | None) -> dict[str, Any]:
     except ValidationError as e:
         problems = "; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors())
         return {"error": f"Invalid arguments for {name}: {problems}"}
+    if tool.needs_user and user_id is None:
+        return {"error": "The user is not logged in. Tell them to log in with Google in the sidebar to use this."}
     if problem := check(name, args):
         return {"error": problem}
+    if name in ASK_FIRST and not confirmed:
+        return {"needs_confirmation": ASK_FIRST[name](args)}
     try:
-        return tool.fn(args)
+        return tool.fn(args, user_id) if tool.needs_user else tool.fn(args)
     except Exception as e:  # a bug in a tool must not crash the turn
         return {"error": f"{name} failed: {type(e).__name__}"}

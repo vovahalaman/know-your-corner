@@ -10,6 +10,8 @@ LifestyleTag = Literal[
     "student-heavy", "family", "green", "nature", "sporty", "riverside", "beach-access", "hilly", "flat",
 ]
 
+ProfileField = Literal["campus", "budget", "lifestyle"]
+
 
 class Lifestyle(BaseModel):
     note: str
@@ -89,6 +91,25 @@ class ListResidencesArgs(BaseModel):
 
 class SafetyArgs(BaseModel):
     neighborhood: str | None = Field(None, description="Neighborhood the user asks about, e.g. 'Alfama'; omit for general questions")
+
+
+class SaveToShortlistArgs(BaseModel):
+    neighborhood: str = Field(description="Neighborhood to save, e.g. 'Benfica'")
+    note: str | None = Field(None, max_length=200, description="Short reason in the user's words, e.g. 'cheap, close to IMS'")
+
+
+class RemoveFromShortlistArgs(BaseModel):
+    neighborhood: str = Field(description="Neighborhood to remove, e.g. 'Benfica'")
+
+
+class UpdateProfileArgs(BaseModel):
+    campus: str | None = Field(None, description="Where the user studies, as they wrote it, e.g. 'NOVA IMS'")
+    budget: int | None = Field(None, description="The most the user wants to pay for rent, in EUR per month")
+    lifestyle: list[LifestyleTag] | None = Field(None, description="Every lifestyle tag the user wants; replaces the old ones")
+
+
+class ForgetProfileArgs(BaseModel):
+    fields: list[ProfileField] = Field(min_length=1, description="What to forget")
 
 
 class NoArgs(BaseModel):
