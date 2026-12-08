@@ -120,5 +120,8 @@ if prompt := st.chat_input("Ask me about living in Lisbon...", disabled=bool(st.
 
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            turn = agent.handle(prompt, st.session_state.interaction_id, history=history, user_id=user_id)
+            turn = agent.handle(
+                prompt, st.session_state.interaction_id,
+                history=history, user_id=user_id, session_id=st.session_state.chat_id,
+            )
         finish(prompt, turn)

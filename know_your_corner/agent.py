@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from know_your_corner import db, llm, prompts, tools
+from know_your_corner import db, llm, prompts, tools, tracing
 
 log = logging.getLogger(__name__)
 
@@ -49,17 +49,28 @@ def _function_result(call: llm.ToolCall, result: dict[str, Any]) -> dict[str, An
     }
 
 
+@tracing.observe(name="chat-turn", as_type="agent", capture_input=False, capture_output=False)
 def handle(
     user_text: str,
     previous_interaction_id: str | None,
     history: Sequence[dict[str, str]] = (),
     user_id: str | None = None,
+    session_id: str | None = None,
 ) -> Turn:
     """history: earlier messages the model doesn't have, for a chat reopened without an interaction id.
 
     user_id: the logged-in user, or None for a guest. It never reaches the model.
+    session_id: groups a conversation's turns in Langfuse. It never reaches the model.
     """
-    return _run(prompts.wrap_message(user_text, history), previous_interaction_id, previous_interaction_id, user_id)
+    with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
+        turn = _run(prompts.wrap_message(user_text, history), previous_interaction_id, previous_interaction_id, user_id)
+    tracing.langfuse.update_current_span(
+        input=user_text,
+        output=turn.text,
+        metadata={"ok": turn.ok, "interaction_id": turn.interaction_id},
+        level=None if turn.ok else "WARNING",
+    )
+    return turn
 
 
 def confirm(pending: Pending, approved: bool, user_id: str | None) -> Turn:
@@ -104,7 +115,9 @@ def _run(
         if reply.calls:
             input, waiting, questions = [], [], []
             for call in reply.calls:
-                result = tools.run_tool(call.name, call.arguments, user_id)
+                with tracing.langfuse.start_as_current_observation(as_type="tool", name=call.name, input=call.arguments) as obs:
+                    result = tools.run_tool(call.name, call.arguments, user_id)
+                    obs.update(output=result, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
                 if "needs_confirmation" in result:
                     waiting.append(call)
                     questions.append(result["needs_confirmation"])
