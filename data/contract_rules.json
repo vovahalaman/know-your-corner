@@ -1,0 +1,371 @@
+{
+  "_meta": {
+    "version": 2,
+    "checked_on": "2026-12-09",
+    "checked_by": "Volodymyr",
+    "review_by": "2027-04-30",
+    "scope": "Residential leases (arrendamento urbano para habitação) in Portugal. Not legal advice.",
+    "sources": {
+      "codigo_civil": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
+      "lei_56_2023": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "lei_31_2012": "https://diariodarepublica.pt/dr/detalhe/lei/31-2012-175305"
+    },
+    "severities": {
+      "over_limit": "Above a mandatory legal limit (only used where the norm is confirmed imperative).",
+      "ask": "Not necessarily illegal, but different from what the law gives you. Ask before signing.",
+      "unchecked": "Data missing or rule not covered for this date. Never treat as OK.",
+      "ok": "Within the rule."
+    },
+    "to_verify": [
+      "Codigo Civil consolidated link opens the right articles.",
+      "Whether clauses demanding longer tenant notice / longer lock-in than art. 1098 are void. Until confirmed they stay 'ask', not 'over_limit'."
+    ],
+    "reform_note": "A government reform proposal would raise the advance-rent limit to three months and remove the deposit limit; it is not law yet."
+  },
+  "facts": {
+    "rent_update_coefficients": {
+      "2027": {
+        "value": 1.0256,
+        "source": "Aviso n.º 24199/2026/2, DR 2.ª série n.º 191, 2026-10-01"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "deposit_cap",
+      "label": "deposit",
+      "kind": "limit",
+      "field": "deposit_months",
+      "op": "<=",
+      "value": 2,
+      "severity_if_failed": "over_limit",
+      "status": "in_force",
+      "source": "Código Civil art. 1076.º n.º 2 (Lei 56/2023)",
+      "text": {
+        "en": {
+          "problem": "The deposit is {actual} months of rent; the legal maximum is {limit}.",
+          "why": "Since the 2023 housing law, a deposit (caução) can be at most two months of rent. The rule is mandatory: a contract cannot agree to more.",
+          "what_to_do": "Ask the landlord to lower the deposit to two months' rent before signing."
+        },
+        "pt": {
+          "problem": "A caução corresponde a {actual} meses de renda; o máximo legal é {limit}.",
+          "why": "Desde a lei de 2023, a caução não pode exceder duas rendas. A norma é imperativa.",
+          "what_to_do": "Peça ao senhorio que reduza a caução para duas rendas antes de assinar."
+        }
+      }
+    },
+    {
+      "id": "advance_rent_cap",
+      "label": "rent paid in advance",
+      "kind": "limit",
+      "field": "advance_rent_months",
+      "op": "<=",
+      "value": 2,
+      "severity_if_failed": "over_limit",
+      "status": "in_force",
+      "source": "Código Civil art. 1076.º n.º 1 (Lei 56/2023)",
+      "text": {
+        "en": {
+          "problem": "The contract asks for {actual} months of rent in advance; the legal maximum is {limit}.",
+          "why": "Rent can be paid in advance only by written agreement and for at most two months. The deposit is a separate limit.",
+          "what_to_do": "Ask to reduce the advance payment to two months at most."
+        },
+        "pt": {
+          "problem": "O contrato exige {actual} meses de renda antecipada; o máximo legal é {limit}.",
+          "why": "A antecipação de rendas exige acordo escrito e não pode exceder dois meses. A caução é um limite separado.",
+          "what_to_do": "Peça para reduzir a antecipação para no máximo dois meses."
+        }
+      }
+    },
+    {
+      "id": "late_payment_percent",
+      "label": "late-payment fee",
+      "kind": "limit",
+      "field": "late_fee_percent",
+      "op": "<=",
+      "value": 20,
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1041.º n.º 1",
+      "text": {
+        "en": {
+          "problem": "The late-payment penalty is {actual}% of the amount owed; the law sets {limit}%.",
+          "why": "If you pay late, the law lets the landlord demand 20% of what is owed on top of the rent. A higher contractual penalty may not hold up.",
+          "what_to_do": "Ask for the penalty to be set at the legal 20%."
+        },
+        "pt": {
+          "problem": "A penalização por atraso é {actual}% do valor em dívida; a lei prevê {limit}%.",
+          "why": "Em caso de mora, a lei dá ao senhorio direito a 20% do que for devido. Uma penalização superior pode não ser válida.",
+          "what_to_do": "Peça que a penalização seja a legal de 20%."
+        }
+      }
+    },
+    {
+      "id": "late_payment_grace",
+      "label": "days before a late fee applies",
+      "kind": "limit",
+      "field": "late_fee_grace_days",
+      "op": ">=",
+      "value": 8,
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1041.º n.º 2",
+      "text": {
+        "en": {
+          "problem": "The contract charges a penalty after {actual} days of delay; the law gives you {limit} days.",
+          "why": "If you pay within 8 days of the due date, the landlord loses the right to the 20% penalty and cannot end the contract for that delay.",
+          "what_to_do": "Know that paying within 8 days protects you, whatever this clause says. Ask to align the clause with the law."
+        },
+        "pt": {
+          "problem": "O contrato aplica penalização após {actual} dias de atraso; a lei dá-lhe {limit} dias.",
+          "why": "Se pagar nos 8 dias seguintes ao vencimento, o senhorio perde o direito à indemnização e à resolução por esse atraso.",
+          "what_to_do": "Pagar dentro de 8 dias protege-o. Peça para alinhar a cláusula com a lei."
+        }
+      }
+    },
+    {
+      "id": "short_term_purpose",
+      "label": "temporary reason for a short contract",
+      "kind": "limit",
+      "field": "transitory_purpose_stated",
+      "op": "==",
+      "value": true,
+      "when": [
+        {
+          "field": "term_months",
+          "op": "<",
+          "value": 12
+        }
+      ],
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1095.º n.os 2 e 3",
+      "text": {
+        "en": {
+          "problem": "The contract runs for less than a year but does not state a temporary purpose (e.g. studies).",
+          "why": "Residential leases must last at least one year, unless the contract expressly states a temporary purpose such as education. Without that clause the contract may count as a one-year lease, for both you and the landlord.",
+          "what_to_do": "If you only need it for your semester, ask to add a clause stating the stay is for studies (e.g. Erasmus at your university)."
+        },
+        "pt": {
+          "problem": "O contrato tem menos de um ano mas não indica um fim transitório (ex.: estudos).",
+          "why": "O prazo mínimo é de um ano, salvo contratos para fins especiais transitórios expressamente indicados no contrato, como educação e formação. Sem essa cláusula, o contrato pode considerar-se celebrado por um ano.",
+          "what_to_do": "Peça para incluir uma cláusula que indique que o arrendamento se destina a estudos."
+        }
+      }
+    },
+    {
+      "id": "tenant_lock_in",
+      "label": "minimum stay before you can leave",
+      "kind": "limit",
+      "field": "tenant_min_stay_months",
+      "op": "<=",
+      "value": {
+        "term_fraction": [
+          1,
+          3
+        ],
+        "unit": "months"
+      },
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1098.º n.º 3",
+      "text": {
+        "en": {
+          "problem": "The contract says you cannot leave during the first {actual} months; the law lets you give notice after one third of the term ({limit} months).",
+          "why": "After one third of the initial term has passed, the tenant may end the contract at any time with notice.",
+          "what_to_do": "Ask why the lock-in is longer than the law's. Don't rely on leaving earlier than this clause allows without advice."
+        },
+        "pt": {
+          "problem": "O contrato impede-o de sair nos primeiros {actual} meses; a lei permite denunciar após um terço do prazo ({limit} meses).",
+          "why": "Decorrido um terço do prazo inicial, o arrendatário pode denunciar o contrato a todo o tempo, com pré-aviso.",
+          "what_to_do": "Pergunte porque o período mínimo é superior ao da lei."
+        }
+      }
+    },
+    {
+      "id": "tenant_exit_notice",
+      "label": "notice to leave early",
+      "kind": "limit",
+      "field": "tenant_exit_notice_days",
+      "op": "<=",
+      "value": {
+        "by_term": [
+          {
+            "min_months": 12,
+            "days": 120
+          },
+          {
+            "min_months": 0,
+            "days": 60
+          }
+        ]
+      },
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1098.º n.º 3",
+      "text": {
+        "en": {
+          "problem": "To leave early, the contract requires {actual} days' notice; the law requires {limit}.",
+          "why": "After one third of the term, the tenant can leave with 120 days' notice (contracts of a year or more) or 60 days (shorter contracts).",
+          "what_to_do": "Ask to match the legal notice period."
+        },
+        "pt": {
+          "problem": "Para sair antes do fim, o contrato exige {actual} dias de pré-aviso; a lei exige {limit}.",
+          "why": "Após um terço do prazo, o arrendatário pode denunciar com 120 dias (contratos de um ano ou mais) ou 60 dias (inferiores).",
+          "what_to_do": "Peça para alinhar o pré-aviso com a lei."
+        }
+      }
+    },
+    {
+      "id": "tenant_nonrenewal_notice",
+      "label": "your notice to stop renewal",
+      "kind": "limit",
+      "field": "tenant_nonrenewal_notice_days",
+      "op": "<=",
+      "value": {
+        "by_term": [
+          {
+            "min_months": 72,
+            "days": 120
+          },
+          {
+            "min_months": 12,
+            "days": 90
+          },
+          {
+            "min_months": 6,
+            "days": 60
+          },
+          {
+            "min_months": 0,
+            "term_fraction": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1098.º n.º 1",
+      "text": {
+        "en": {
+          "problem": "To stop the contract renewing, it requires {actual} days' notice from you; the law requires {limit}.",
+          "why": "The tenant's notice to block automatic renewal depends on the term: 120, 90, 60 days, or one third of the term for contracts under 6 months.",
+          "what_to_do": "Put the legal deadline in your calendar now, and ask to align the clause."
+        },
+        "pt": {
+          "problem": "Para impedir a renovação, o contrato exige {actual} dias de pré-aviso; a lei exige {limit}.",
+          "why": "O pré-aviso do arrendatário depende do prazo: 120, 90, 60 dias ou um terço do prazo (contratos inferiores a 6 meses).",
+          "what_to_do": "Anote a data-limite e peça para alinhar a cláusula."
+        }
+      }
+    },
+    {
+      "id": "landlord_nonrenewal_notice",
+      "label": "landlord's notice to stop renewal",
+      "kind": "limit",
+      "field": "landlord_nonrenewal_notice_days",
+      "op": ">=",
+      "value": {
+        "by_term": [
+          {
+            "min_months": 72,
+            "days": 240
+          },
+          {
+            "min_months": 12,
+            "days": 120
+          },
+          {
+            "min_months": 6,
+            "days": 60
+          },
+          {
+            "min_months": 0,
+            "term_fraction": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1097.º n.º 1",
+      "text": {
+        "en": {
+          "problem": "The landlord can stop renewal with {actual} days' notice; the law gives you at least {limit}.",
+          "why": "To block automatic renewal, the landlord must warn you 240, 120, 60 days ahead, or one third of the term for contracts under 6 months.",
+          "what_to_do": "Ask to change the clause to the legal minimum, so you aren't left searching for a room at short notice."
+        },
+        "pt": {
+          "problem": "O senhorio pode opor-se à renovação com {actual} dias; a lei garante-lhe pelo menos {limit}.",
+          "why": "O senhorio tem de avisar com 240, 120, 60 dias ou um terço do prazo (contratos inferiores a 6 meses).",
+          "what_to_do": "Peça para alinhar a cláusula com o mínimo legal."
+        }
+      }
+    },
+    {
+      "id": "rent_update",
+      "label": "yearly rent increase",
+      "kind": "limit",
+      "field": "rent_increase_percent_per_year",
+      "op": "<=",
+      "value": {
+        "rent_coefficient": "latest"
+      },
+      "when": [
+        {
+          "field": "rent_increase_percent_per_year",
+          "op": "exists"
+        }
+      ],
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1077.º; Aviso n.º 24199/2026/2",
+      "text": {
+        "en": {
+          "problem": "The contract allows a yearly rent increase of {actual}%; the legal coefficient for {year} is {limit}%.",
+          "why": "Parties may agree their own update rule, so this is not illegal. Without one, the landlord can raise rent only by the official coefficient, after the first year, with at least 30 days' written notice.",
+          "what_to_do": "Ask whether the increase can follow the official coefficient instead."
+        },
+        "pt": {
+          "problem": "O contrato permite um aumento anual de {actual}%; o coeficiente legal para {year} é {limit}%.",
+          "why": "As partes podem acordar outro critério. Na falta dele, a renda só sobe pelo coeficiente oficial, após o primeiro ano e com aviso escrito de 30 dias.",
+          "what_to_do": "Pergunte se o aumento pode seguir o coeficiente oficial."
+        }
+      }
+    },
+    {
+      "id": "sublet_authorization",
+      "label": "owner's permission to sublet",
+      "kind": "limit",
+      "field": "sublet_written_authorization",
+      "op": "==",
+      "value": true,
+      "when": [
+        {
+          "field": "landlord_is_owner",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "severity_if_failed": "ask",
+      "status": "in_force",
+      "source": "Código Civil art. 1088.º",
+      "text": {
+        "en": {
+          "problem": "The person renting to you is not the owner, and the contract shows no written authorization from the owner to sublet.",
+          "why": "A tenant may sublet only with the owner's written authorization. Without it, the owner may not recognise your contract.",
+          "what_to_do": "Ask for a copy of the owner's written authorization before paying anything."
+        },
+        "pt": {
+          "problem": "Quem lhe arrenda não é o proprietário e o contrato não mostra autorização escrita para subarrendar.",
+          "why": "O subarrendamento depende de autorização escrita do senhorio. Sem ela, o proprietário pode não reconhecer o seu contrato.",
+          "what_to_do": "Peça cópia da autorização escrita antes de pagar."
+        }
+      }
+    }
+  ]
+}
