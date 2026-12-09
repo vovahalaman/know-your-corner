@@ -29,9 +29,22 @@ def _summary(n: Neighborhood) -> dict[str, Any]:
 def _names() -> list[str]:
     return [n.name for n in store.neighborhoods()]
 
+
+def _budget_fit(n: Neighborhood, budget: int) -> str:
+    """Compared here, because the model gets it wrong."""
+    if n.rent_room is None:
+        return "average rent is within budget"
+    return "all rooms fit" if n.rent_room.max <= budget else "only the cheaper rooms fit"
+
+
 # lists all neighborhoods from data/neighborhoods.json
 def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
     rows = list(store.neighborhoods())
+    if args.campus:
+        found = store.find_campuses(args.campus)
+        if len(found) != 1:
+            options = ", ".join(f"{c.name} ({c.institution})" for c in (found or store.campuses()))
+            return {"error": f"'{args.campus}' matches {len(found)} campuses; ask the user which one, unless they already said: {options}."}
     if args.metro_line:
         rows = [n for n in rows if args.metro_line in n.metro_lines]
     if args.tags:
@@ -42,6 +55,16 @@ def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
         rows = [n for n in rows if (n.rent_room is not None and n.rent_room.min <= args.max_room_rent)
                 or (n.rent_room_avg is not None and n.rent_room_avg <= args.max_room_rent)]
     result: dict[str, Any] = {"neighborhoods": [_summary(n) for n in rows]}
+    if args.max_room_rent is not None:
+        for row, n in zip(result["neighborhoods"], rows):
+            row["budget_fit"] = _budget_fit(n, args.max_room_rent)
+    if args.campus:
+        times = [store.commute(n.id, found[0].id) for n in rows]
+        for row, time in zip(result["neighborhoods"], times):
+            row["commute_minutes"] = time and time["minutes"]
+        result["neighborhoods"].sort(key=lambda r: (r["commute_minutes"] is None, r["commute_minutes"]))
+        result["campus"] = found[0].name
+        result["commute_source"] = next(({k: v for k, v in t.items() if k != "minutes"} for t in times if t), None)
     if args.tags:
         result["tags_note"] = "A missing tag means no data, not 'no'. Details and sources are in get_neighborhood."
     if no_rent_data:
@@ -188,6 +211,10 @@ ASK_FIRST: dict[str, Callable[[Any], str]] = {
 
 
 def check(name: str, args: BaseModel) -> str | None:
+    # recommending by commute without a budget would mean guessing what the user can pay
+    if isinstance(args, ListNeighborhoodsArgs) and args.campus and args.max_room_rent is None and not args.no_budget:
+        return ("Ask the user for their monthly rent budget first, and name no neighborhoods until they answer. "
+                "If they already said money isn't a problem or they don't know, call again with no_budget=true.")
     if isinstance(args, SaveToShortlistArgs | RemoveFromShortlistArgs) and store.find_neighborhood(args.neighborhood) is None:
         return f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."
     if isinstance(args, UpdateProfileArgs):
@@ -214,7 +241,7 @@ class Tool:
 
 TOOLS: dict[str, Tool] = {
     "list_neighborhoods": Tool(
-        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags.",
+        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags. With a campus, sorted by commute time.",
         ListNeighborhoodsArgs,
         list_neighborhoods,
     ),
