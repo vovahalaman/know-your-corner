@@ -39,9 +39,16 @@ def _client() -> genai.Client:
     global _shared
     with _lock:
         if _shared is None:
-            if not config.GOOGLE_API_KEY:
-                raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
-            _shared = genai.Client(api_key=config.GOOGLE_API_KEY)
+            if config.USE_VERTEXAI:
+                if not config.GOOGLE_CLOUD_PROJECT:
+                    raise RuntimeError("GOOGLE_CLOUD_PROJECT is not set. Add it to .env, or turn off GOOGLE_GENAI_USE_VERTEXAI.")
+                _shared = genai.Client(vertexai=True, project=config.GOOGLE_CLOUD_PROJECT,
+                                       location=config.GOOGLE_CLOUD_LOCATION)
+            else:
+                if not config.GOOGLE_API_KEY:
+                    raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
+                # vertexai=False: the SDK would otherwise switch on its own when GOOGLE_GENAI_USE_VERTEXAI is set
+                _shared = genai.Client(vertexai=False, api_key=config.GOOGLE_API_KEY)
         return _shared
 
 
