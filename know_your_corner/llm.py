@@ -2,7 +2,6 @@
 
 import base64
 import json
-import re
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -27,6 +26,8 @@ class ModelReply:
     text: str
     calls: list[ToolCall]
 
+
+PRIVATE_TOOLS = {"analyse_contract"}  # their results describe the user's own contract: kept out of Langfuse
 
 _lock = threading.Lock()
 _shared: genai.Client | None = None
@@ -154,9 +155,9 @@ def send(
 def _as_messages(input: str | list[dict[str, Any]]) -> list[dict[str, Any]]:
     # OpenAI chat format, so Langfuse renders role-labeled messages and links tool calls to results.
     if isinstance(input, str):
-        # the contract report describes the user's own contract: keep it out of Langfuse
-        return [{"role": "user", "content": re.sub(r"<contract>.*?</contract>", "<contract>[not logged]</contract>", input, flags=re.S)}]
-    return [{"role": "tool", "tool_call_id": r["call_id"], "name": r["name"], "content": r["result"]} for r in input]
+        return [{"role": "user", "content": input}]
+    return [{"role": "tool", "tool_call_id": r["call_id"], "name": r["name"],
+             "content": "[not logged]" if r["name"] in PRIVATE_TOOLS and not r["is_error"] else r["result"]} for r in input]
 
 
 def _usage(usage: Any) -> dict[str, int]:

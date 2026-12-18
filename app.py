@@ -21,8 +21,9 @@ def show_chat(chat_id: str, messages: list[dict[str, str]]) -> None:
     st.session_state.interaction_id = None
     st.session_state.pending = None  # (prompt, turn) while waiting for a yes or no
     st.session_state.pdf = None  # a contract waiting for the user's permission
-    st.session_state.pdf_question = None  # text typed together with the PDF, answered after the report
-    st.session_state.read = None  # what Gemini read, waiting for the user to correct it
+    st.session_state.pdf_question = None  # text typed together with the PDF, answered once it's read
+    st.session_state.contract = None  # what Gemini read from the contract, for the analyse_contract tool
+    st.session_state.next_prompt = None  # sent to the agent on the next run, as if the user typed it
 
 
 def new_chat() -> None:
@@ -71,6 +72,7 @@ STEPS = {  # what the student sees while a tool runs
     "remove_from_shortlist": "⭐ Updating your shortlist…",
     "update_profile": "📝 Remembering that…",
     "forget_profile": "📝 Updating what I remember…",
+    "analyse_contract": "⚖️ Checking your contract against the law…",
 }
 
 
@@ -131,56 +133,6 @@ with st.sidebar:
     else:
         st.button("Log in with Google", on_click=st.login)
 
-def latest_report() -> str | None:
-    """The report of this chat's contract check. Messages marked "contract" are never saved or sent as history."""
-    return next((m["content"] for m in reversed(st.session_state.messages)
-                 if m.get("contract") and m["role"] == "assistant"), None)
-
-
-def correct(read: contract.Contract) -> None:
-    """Let the user fix what Gemini read, so a misread number can't cause a wrong warning."""
-    st.markdown("**Is this what your contract says?** Correct anything I misread; leave a field empty if it isn't stated.")
-    with st.form("contract-facts"):
-        euros = dict(min_value=0.0, step=10.0, format="%.2f")
-        read = read.model_copy(update={  # a negative value from the PDF would crash number_input
-            k: max(v, 0) for k, v in read.model_dump().items() if isinstance(v, int | float) and not isinstance(v, bool)
-        })
-        days = dict(min_value=0, step=1)
-        rent = st.number_input("Monthly rent (€)", value=read.monthly_rent, **euros)
-        deposit = st.number_input("Deposit (€)", value=read.deposit, **euros)
-        advance = st.number_input("Months of rent paid in advance", value=read.advance_rent_months, **days)
-        start = st.date_input("Start date", value=contract.to_date(read.start_date), format="DD/MM/YYYY")
-        end = st.date_input("End date", value=contract.to_date(read.end_date), format="DD/MM/YYYY")
-        notice = st.number_input("Days of notice to leave early", value=read.tenant_notice_days, **days)
-        late_fee = st.number_input("Late-payment fee (%)", value=read.late_fee_percent, min_value=0.0, step=1.0)
-        with st.expander("More details"):
-            grace = st.number_input("Days of delay before the late fee applies", value=read.late_fee_grace_days, **days)
-            min_stay = st.number_input("Months before you're allowed to leave", value=read.tenant_min_stay_months, **days)
-            your_renewal = st.number_input("Your notice to stop renewal (days)", value=read.tenant_nonrenewal_notice_days, **days)
-            their_renewal = st.number_input("Landlord's notice to stop renewal (days)",
-                                            value=read.landlord_nonrenewal_notice_days, **days)
-            increase = st.number_input("Yearly rent increase (%)", value=read.rent_increase_percent_per_year,
-                                       min_value=0.0, step=0.5)
-            yes_no = {None: "Not stated", True: "Yes", False: "No"}
-            owner = st.radio("Is the landlord the owner?", list(yes_no), format_func=yes_no.get,
-                             index=list(yes_no).index(read.landlord_is_owner), horizontal=True)
-            permission = st.radio("Owner's written permission to sublet?", list(yes_no), format_func=yes_no.get,
-                                  index=list(yes_no).index(read.sublet_written_authorization), horizontal=True)
-        if not st.form_submit_button("Check my contract", type="primary"):
-            return
-    st.status("⚖️ Checking it against the law…")
-    fixed = read.model_copy(update={
-        "monthly_rent": rent, "deposit": deposit, "advance_rent_months": advance, "tenant_notice_days": notice,
-        "late_fee_percent": late_fee, "start_date": start and start.isoformat(), "end_date": end and end.isoformat(),
-        "late_fee_grace_days": grace, "tenant_min_stay_months": min_stay, "tenant_nonrenewal_notice_days": your_renewal,
-        "landlord_nonrenewal_notice_days": their_renewal, "rent_increase_percent_per_year": increase,
-        "landlord_is_owner": owner, "sublet_written_authorization": permission,
-    })
-    st.session_state.messages.append({"role": "assistant", "content": contract.report(fixed), "contract": True})
-    st.session_state.read = None
-    st.rerun()
-
-
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
@@ -194,7 +146,8 @@ if st.session_state.pending:
         if yes or no:
             st.session_state.pending = None
             live = Live()
-            turn = agent.confirm(turn.pending, approved=yes, user_id=user_id, on_tool=live.on_tool, on_text=live.on_text)
+            turn = agent.confirm(turn.pending, approved=yes, user_id=user_id, contract=st.session_state.contract,
+                                 on_tool=live.on_tool, on_text=live.on_text)
             finish(prompt, turn, live)
             st.rerun()  # finish() doesn't when the turn failed: drop the buttons
 
@@ -209,13 +162,12 @@ if submitted and submitted.files:
         st.session_state.messages.append({"role": "user", "content": f"📎 {pdf.name}", "contract": True})
         st.session_state.pdf = pdf.getvalue()
         st.session_state.pdf_question = submitted.text or None
-        st.session_state.read = None
         st.rerun()  # show the file in the chat
     st.error("That file isn't a valid PDF.")
 elif submitted:
     prompt = submitted.text
-elif st.session_state.pdf_question and latest_report() and not (st.session_state.pdf or st.session_state.read):
-    prompt, st.session_state.pdf_question = st.session_state.pdf_question, None
+elif st.session_state.next_prompt:
+    prompt, st.session_state.next_prompt = st.session_state.next_prompt, None
 
 if prompt:
     with st.chat_message("user"):
@@ -227,7 +179,7 @@ if prompt:
         live = Live()
         turn = agent.handle(
             prompt, st.session_state.interaction_id, history=history, user_id=user_id,
-            session_id=st.session_state.chat_id, contract=latest_report(),
+            session_id=st.session_state.chat_id, contract=st.session_state.contract,
             on_tool=live.on_tool, on_text=live.on_text,
         )
         finish(prompt, turn, live)
@@ -246,18 +198,16 @@ if st.session_state.pdf:
             if no:
                 st.session_state.pdf_question = None
                 st.rerun()
+            question, st.session_state.pdf_question = st.session_state.pdf_question, None
             with st.status("📄 Reading your contract…") as status:
-                result = contract.read(pdf)
+                result = contract.read(pdf, session_id=st.session_state.chat_id)
                 status.update(label="✅ Contract read" if result else "⚠️ Couldn't read it", state="complete" if result else "error")
+            st.session_state.contract = None  # a new file replaces the old one, even if it can't be read
             if result is None:
                 st.error("I couldn't read that contract. Please try again.")
             elif not result.is_rental_contract:
                 st.warning("That doesn't look like a rental contract.")
             else:
-                st.session_state.read = result
-                st.rerun()
-            st.session_state.pdf_question = None
-
-if st.session_state.read:
-    with st.chat_message("assistant"):
-        correct(st.session_state.read)
+                st.session_state.contract = result
+                st.session_state.next_prompt = question or "Check my contract."
+                st.rerun()  # drop the consent message, then ask the agent like a typed message

@@ -164,6 +164,18 @@
           1,
           3
         ],
+        "plus_notice": {
+          "by_term": [
+            {
+              "min_months": 12,
+              "days": 120
+            },
+            {
+              "min_months": 0,
+              "days": 60
+            }
+          ]
+        },
         "unit": "months"
       },
       "severity_if_failed": "ask",
@@ -171,13 +183,13 @@
       "source": "Código Civil art. 1098.º n.º 3",
       "text": {
         "en": {
-          "problem": "The contract says you cannot leave during the first {actual} months; the law lets you give notice after one third of the term ({limit} months).",
-          "why": "After one third of the initial term has passed, the tenant may end the contract at any time with notice.",
+          "problem": "The contract says you cannot leave during the first {actual} months; the law lets you leave after one third of the term plus the notice period (about {limit} months).",
+          "why": "After one third of the initial term has passed, the tenant may end the contract at any time with notice (120 days for a lease of a year or more, 60 days for a shorter one).",
           "what_to_do": "Ask why the lock-in is longer than the law's. Don't rely on leaving earlier than this clause allows without advice."
         },
         "pt": {
-          "problem": "O contrato impede-o de sair nos primeiros {actual} meses; a lei permite denunciar após um terço do prazo ({limit} meses).",
-          "why": "Decorrido um terço do prazo inicial, o arrendatário pode denunciar o contrato a todo o tempo, com pré-aviso.",
+          "problem": "O contrato impede-o de sair nos primeiros {actual} meses; a lei permite sair após um terço do prazo mais o pré-aviso (cerca de {limit} meses).",
+          "why": "Decorrido um terço do prazo inicial, o arrendatário pode denunciar o contrato a todo o tempo, com pré-aviso (120 dias se o contrato durar um ano ou mais, 60 dias se durar menos).",
           "what_to_do": "Pergunte porque o período mínimo é superior ao da lei."
         }
       }

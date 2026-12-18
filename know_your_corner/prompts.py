@@ -106,10 +106,10 @@ asking: the app asks them to confirm. If the result says declined, say it is sti
 
 # Contract checks
 The user can attach their rental contract as a PDF with the paperclip in the message \
-box; Know Your Corner then checks it. After that, the result of the check comes \
-before their message inside <contract> tags. Answer questions about their contract \
-only from that report: you haven't seen the contract itself, so never quote it or \
-guess what it says. The checks were made against Portuguese law by Know Your \
+box. Whenever they ask about their contract, call analyse_contract and answer \
+only from the report it returns: you haven't seen the contract itself, so never \
+quote it or guess what it says. When they ask you to check it, give the whole \
+report in plain words, problems first. The checks were made against Portuguese law by Know Your \
 Corner, not by you; don't redo them or add legal rules of your own. When they ask \
 about something the report doesn't cover, say it wasn't checked and suggest asking \
 the landlord, their university's housing office or a lawyer. Say once that this is \
@@ -162,16 +162,13 @@ def system_instruction(profile: dict[str, Any] | None = None, today: date | None
 
 
 def _escape(text: str) -> str:
-    for tag in ("message", "history", "contract"):
+    for tag in ("message", "history"):
         text = text.replace(f"<{tag}>", f"&lt;{tag}&gt;").replace(f"</{tag}>", f"&lt;/{tag}&gt;")
     return text
 
 
-def wrap_message(text: str, history: Sequence[dict[str, str]] = (), contract: str | None = None) -> str:
-    """contract: the report of the user's contract check, if they made one in this chat."""
+def wrap_message(text: str, history: Sequence[dict[str, str]] = ()) -> str:
     message = f"<message>{_escape(text)}</message>"
-    if contract:
-        message = f"<contract>\n{_escape(contract)}\n</contract>\n{message}"
     if not history:
         return message
     earlier = "\n".join(f"{m['role']}: {_escape(m['content'])}" for m in history[-MAX_HISTORY:])

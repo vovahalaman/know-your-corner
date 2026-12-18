@@ -10,9 +10,9 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from know_your_corner import db, store
+from know_your_corner import contract, db, store
 from know_your_corner.schemas import (
-    DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+    Contract, DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
     RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, UpdateProfileArgs,
 )
 
@@ -203,6 +203,10 @@ def forget_profile(args: ForgetProfileArgs, user_id: str) -> dict[str, Any]:
     return {"forgotten": args.fields}
 
 
+def analyse_contract(args: NoArgs, c: Contract) -> dict[str, Any]:
+    return {"report": contract.report(c)}
+
+
 # Tools that delete something -> the question the app asks the user first. run_tool() enforces it.
 ASK_FIRST: dict[str, Callable[[Any], str]] = {
     "remove_from_shortlist": lambda args: f"Remove {store.find_neighborhood(args.neighborhood).name} from your shortlist?",
@@ -237,6 +241,7 @@ class Tool:
     args: type[BaseModel]
     fn: Callable[..., dict[str, Any]]
     needs_user: bool = False
+    needs_contract: bool = False  # gets the contract the user attached to this chat
 
 
 TOOLS: dict[str, Tool] = {
@@ -305,6 +310,12 @@ TOOLS: dict[str, Tool] = {
         forget_profile,
         needs_user=True,
     ),
+    "analyse_contract": Tool(
+        "Check the rental contract the user attached against Portuguese law. Returns the report to answer from.",
+        NoArgs,
+        analyse_contract,
+        needs_contract=True,
+    ),
 }
 
 
@@ -329,7 +340,8 @@ def declarations(user_id: str | None) -> list[dict[str, Any]]:
 
 
 def run_tool(
-    name: str, raw_args: dict[str, Any] | None, user_id: str | None = None, confirmed: bool = False
+    name: str, raw_args: dict[str, Any] | None, user_id: str | None = None, confirmed: bool = False,
+    contract: Contract | None = None,
 ) -> dict[str, Any]:
     """A tool in ASK_FIRST returns {"needs_confirmation": question} and does nothing until confirmed=True."""
     tool = TOOLS.get(name)
@@ -342,11 +354,15 @@ def run_tool(
         return {"error": f"Invalid arguments for {name}: {problems}"}
     if tool.needs_user and user_id is None:
         return {"error": "The user is not logged in. Tell them to log in with Google in the sidebar to use this."}
+    if tool.needs_contract and contract is None:
+        return {"error": "No contract in this chat. Tell the user to attach the PDF with the paperclip in the message box."}
     if problem := check(name, args):
         return {"error": problem}
     if name in ASK_FIRST and not confirmed:
         return {"needs_confirmation": ASK_FIRST[name](args)}
     try:
+        if tool.needs_contract:
+            return tool.fn(args, contract)
         return tool.fn(args, user_id) if tool.needs_user else tool.fn(args)
     except Exception as e:  # a bug in a tool must not crash the turn
         return {"error": f"{name} failed: {type(e).__name__}"}

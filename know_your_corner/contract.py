@@ -1,6 +1,6 @@
 """Rental contracts: Gemini reads the facts, this code checks them against the law and writes the report.
 
-Flow:  read(pdf) -> Contract  ->  student corrects it  ->  report(c)
+Flow:  read(pdf) -> Contract  ->  the analyse_contract tool  ->  report(c)
 Only read() uses AI. Everything below it is deterministic and covered by tests.
 
 Legal limits live in data/contract_rules.json: today's law only, because students
@@ -12,7 +12,7 @@ import logging
 import re
 from datetime import date, timedelta
 
-from know_your_corner import llm, prompts, store
+from know_your_corner import llm, prompts, store, tracing
 from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
@@ -55,9 +55,11 @@ SEVERITY_ORDER = ["over_limit", "ask", "unchecked", "ok"]
 # Reading (the only AI step)
 # ======================================================================
 
-def read(pdf: bytes) -> Contract | None:
+def read(pdf: bytes, session_id: str | None = None) -> Contract | None:
+    """session_id: puts the trace in the chat's Langfuse session."""
     try:
-        answer = llm.read_pdf(pdf, prompts.CONTRACT, Contract.model_json_schema())
+        with tracing.propagate_attributes(session_id=session_id, trace_name="read-contract"):
+            answer = llm.read_pdf(pdf, prompts.CONTRACT, Contract.model_json_schema())
         return Contract.model_validate_json(answer)
     except Exception as e:
         log.error("could not read the contract: %s", type(e).__name__)
@@ -156,7 +158,11 @@ def _resolve_limit(value, f: dict, facts: dict):
                 return round(f["term_days"] * num / den), {}
     if "term_fraction" in value:
         num, den = value["term_fraction"]
-        return round(f["term_months"] * num / den, 2), {}
+        months = f["term_months"] * num / den
+        if "plus_notice" in value:  # e.g. leaving after a third of the term, plus the notice period
+            days, _ = _resolve_limit(value["plus_notice"], f, facts)
+            months += days / (365 / 12)
+        return round(months, 1), {}
     raise ValueError(f"Unknown limit spec: {value}")
 
 
@@ -236,8 +242,8 @@ def check_rules(facts: dict, rules_doc: dict, lang: str = "en") -> list[dict]:
 # ======================================================================
 
 def facts_from(c: Contract) -> dict:
-    """Map the Pydantic model to the engine's field names."""
-    return {
+    """Map the Pydantic model to the engine's field names. A negative number is a misreading: not stated."""
+    facts = {
         "start_date": c.start_date,
         "end_date": c.end_date,
         "rent_eur": c.monthly_rent if c.monthly_rent and c.monthly_rent > 0 else None,
@@ -254,6 +260,7 @@ def facts_from(c: Contract) -> dict:
         "landlord_is_owner": c.landlord_is_owner,
         "sublet_written_authorization": c.sublet_written_authorization,
     }
+    return {k: None if type(v) in (int, float) and v < 0 else v for k, v in facts.items()}
 
 
 # ======================================================================

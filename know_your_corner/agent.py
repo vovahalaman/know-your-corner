@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from know_your_corner import db, llm, prompts, tools, tracing
+from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
 
@@ -59,7 +60,7 @@ def handle(
     history: Sequence[dict[str, str]] = (),
     user_id: str | None = None,
     session_id: str | None = None,
-    contract: str | None = None,
+    contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
 ) -> Turn:
@@ -67,11 +68,11 @@ def handle(
 
     user_id: the logged-in user, or None for a guest. It never reaches the model.
     session_id: groups a conversation's turns in Langfuse. It never reaches the model.
-    contract: the report of the user's contract check. It reaches the model, but not Langfuse.
+    contract: what Gemini read from the contract the user attached; analyse_contract checks it. Not sent to Langfuse.
     """
     with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
-        turn = _run(prompts.wrap_message(user_text, history, contract), previous_interaction_id, previous_interaction_id, user_id,
-                    on_tool, on_text)
+        turn = _run(prompts.wrap_message(user_text, history), previous_interaction_id, previous_interaction_id, user_id,
+                    contract, on_tool, on_text)
     tracing.langfuse.update_current_span(
         input=user_text,
         output=turn.text,
@@ -82,7 +83,8 @@ def handle(
 
 
 def confirm(
-    pending: Pending, approved: bool, user_id: str | None, on_tool: OnTool = None, on_text: OnText = None,
+    pending: Pending, approved: bool, user_id: str | None, contract: Contract | None = None,
+    on_tool: OnTool = None, on_text: OnText = None,
 ) -> Turn:
     """Continue a paused turn after the user answered yes or no."""
     declined = {"declined": "The user said no. Nothing was changed."}
@@ -90,7 +92,7 @@ def confirm(
         _function_result(c, tools.run_tool(c.name, c.arguments, user_id, confirmed=True) if approved else declined)
         for c in pending.calls
     ]
-    return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, on_tool, on_text)
+    return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text)
 
 
 def _profile(user_id: str | None) -> dict[str, Any] | None:
@@ -108,6 +110,7 @@ def _run(
     interaction_id: str | None,
     previous_interaction_id: str | None,  # where the conversation goes back to if this turn fails
     user_id: str | None,
+    contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
 ) -> Turn:
@@ -131,8 +134,9 @@ def _run(
                 if on_tool:
                     on_tool(call.name)
                 with tracing.langfuse.start_as_current_observation(as_type="tool", name=call.name, input=call.arguments) as obs:
-                    result = tools.run_tool(call.name, call.arguments, user_id)
-                    obs.update(output=result, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
+                    result = tools.run_tool(call.name, call.arguments, user_id, contract=contract)
+                    logged = "[not logged]" if call.name in llm.PRIVATE_TOOLS and "error" not in result else result
+                    obs.update(output=logged, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
                 if "needs_confirmation" in result:
                     waiting.append(call)
                     questions.append(result["needs_confirmation"])
