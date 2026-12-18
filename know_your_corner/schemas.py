@@ -83,6 +83,14 @@ class RedFlag(BaseModel):
     clause: str | None = Field(description="The clause number as written, e.g. '7' or '5.2'; null if there is none")
 
 
+class Clause(BaseModel):
+    number: str | None = Field(description="The clause number as written, e.g. '9' or '5.2'; null if there is none")
+    title: str = Field(description="A few words on what it is about, e.g. 'Guests' or 'Deposit return'")
+    summary: str = Field(description=(
+        "What the clause says, in plain English, keeping every amount, deadline, condition, permission and ban"
+    ))
+
+
 class VersionDifference(BaseModel):
     topic: VersionTopic
     clause: str | None = Field(description="The clause number as written, e.g. '7'; null if there is none")
@@ -122,6 +130,7 @@ class Contract(BaseModel):
     version_differences: list[VersionDifference] = Field(
         description="Clauses where the two language versions say different things; empty if they match or there is one language"
     )
+    clauses: list[Clause] = Field(description="Every clause, annex and house rule, in order")
 
 
 class ListNeighborhoodsArgs(BaseModel):

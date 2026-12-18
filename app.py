@@ -73,6 +73,7 @@ STEPS = {  # what the student sees while a tool runs
     "update_profile": "📝 Remembering that…",
     "forget_profile": "📝 Updating what I remember…",
     "analyse_contract": "⚖️ Checking your contract against the law…",
+    "get_contract_clauses": "📄 Looking through your contract…",
 }
 
 
@@ -189,7 +190,8 @@ if st.session_state.pdf:
         st.markdown(
             "To read your contract, I need to send it to Google Gemini. It may contain names, ID numbers and "
             "addresses, so black those out first if you can. Know Your Corner won't save the file. The results "
-            "(rent, dates and any problems, without names) stay in this chat for your questions. Continue?"
+            "(rent, dates, any problems and a short summary of each clause, without names) stay in this chat "
+            "for your questions. Continue?"
         )
         yes = st.button("Yes, read it", type="primary")
         no = st.button("No, remove it")

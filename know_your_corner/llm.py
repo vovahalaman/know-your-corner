@@ -27,7 +27,7 @@ class ModelReply:
     calls: list[ToolCall]
 
 
-PRIVATE_TOOLS = {"analyse_contract"}  # their results describe the user's own contract: kept out of Langfuse
+PRIVATE_TOOLS = {"analyse_contract", "get_contract_clauses"}  # their results describe the user's own contract: kept out of Langfuse
 
 _lock = threading.Lock()
 _shared: genai.Client | None = None

@@ -314,6 +314,10 @@ def report(c: Contract, lang: str = "en") -> str:
     start, end = to_date(c.start_date), to_date(c.end_date)
     if start and end:
         facts.append(f"{start.day} {start:%b %Y} to {end.day} {end:%b %Y}")
+    if c.bills_included is not None:
+        facts.append("bills included" if c.bills_included else "bills not included")
+    if c.tenant_notice_days is not None:
+        facts.append(f"{c.tenant_notice_days} days' notice to leave early")
 
     lines = [f"**Your contract:** {' · '.join(facts) or 'the main facts are not stated'}", ""]
     sections = [
