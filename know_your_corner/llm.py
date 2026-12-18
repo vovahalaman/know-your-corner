@@ -1,7 +1,9 @@
 """AI access: the only module that imports the Gemini SDK."""
 
+import base64
 import json
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -25,6 +27,8 @@ class ModelReply:
     calls: list[ToolCall]
 
 
+PRIVATE_TOOLS = {"analyse_contract", "get_contract_clauses"}  # their results describe the user's own contract: kept out of Langfuse
+
 _lock = threading.Lock()
 _shared: genai.Client | None = None
 
@@ -35,10 +39,48 @@ def _client() -> genai.Client:
     global _shared
     with _lock:
         if _shared is None:
-            if not config.GOOGLE_API_KEY:
-                raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
-            _shared = genai.Client(api_key=config.GOOGLE_API_KEY)
+            if config.USE_VERTEXAI:
+                if not config.GOOGLE_CLOUD_PROJECT:
+                    raise RuntimeError("GOOGLE_CLOUD_PROJECT is not set. Add it to .env, or turn off GOOGLE_GENAI_USE_VERTEXAI.")
+                _shared = genai.Client(vertexai=True, project=config.GOOGLE_CLOUD_PROJECT,
+                                       location=config.GOOGLE_CLOUD_LOCATION)
+            else:
+                if not config.GOOGLE_API_KEY:
+                    raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your key.")
+                # vertexai=False: the SDK would otherwise switch on its own when GOOGLE_GENAI_USE_VERTEXAI is set
+                _shared = genai.Client(vertexai=False, api_key=config.GOOGLE_API_KEY)
         return _shared
+
+
+def read_pdf(
+        pdf: bytes,
+        system_instruction: str,
+        schema: dict[str, Any],
+) -> str:
+    with tracing.langfuse.start_as_current_observation(
+        as_type="generation",
+        name="read_contract",
+        model=config.MODEL,
+        # no input since we don't want to store sensitive data from the pdf in langfuse
+        metadata={"pdf_kb": len(pdf) // 1024},
+    ) as generation:
+        interaction = _client().interactions.create(
+            model=config.MODEL,
+            system_instruction=system_instruction,
+            input=[
+                {"type": "document", "mime_type": "application/pdf", "data": base64.b64encode(pdf).decode()},
+                {"type": "text", "text": "Extract the contract's details."},
+            ],
+            response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+            store=False,
+        )
+        # no output either: the answer comes from the contract
+        generation.update(
+            usage_details=_usage(interaction.usage),
+            metadata={"status": interaction.status},
+            level=None if interaction.status == "completed" else "WARNING",
+        )
+        return interaction.output_text or ""
 
 
 def send(
@@ -46,7 +88,9 @@ def send(
     system_instruction: str,
     tools: list[dict[str, Any]],
     previous_interaction_id: str | None,
+    on_text: Callable[[str], None] | None = None,
 ) -> ModelReply:
+    """on_text: called with the reply's text so far, each time a piece of it arrives."""
     with tracing.langfuse.start_as_current_observation(
         as_type="generation",
         name="generate-reply",
@@ -54,21 +98,46 @@ def send(
         input=[{"role": "system", "content": system_instruction}, *_as_messages(input)],
         metadata={"previous_interaction_id": previous_interaction_id, "tools": [t.get("name") for t in tools]},
     ) as generation:
-        interaction = _client().interactions.create(
+        stream = _client().interactions.create(
             model=config.MODEL,
             input=input,
             system_instruction=system_instruction,
             tools=tools,
             previous_interaction_id=previous_interaction_id,
+            stream=True,
         )
-        steps = interaction.steps or []
-        calls = [ToolCall(id=s.id, name=s.name, arguments=s.arguments or {}) for s in steps if s.type == "function_call"]
+        # The final event has no steps, so the text and tool calls are collected from the pieces.
+        interaction_id, status, usage, text, thoughts = "", None, None, "", []
+        calls: dict[int, dict[str, Any]] = {}  # step index -> id, name, arguments, argument pieces
+        for event in stream:
+            kind = getattr(event, "event_type", None)
+            if kind == "interaction.created":
+                interaction_id = event.interaction.id
+            elif kind == "interaction.completed":
+                interaction_id, status, usage = event.interaction.id, event.interaction.status, event.interaction.usage
+            elif kind == "error":
+                raise RuntimeError(f"model stream failed: {event.error}")
+            elif kind == "step.start" and event.step.type == "function_call":
+                calls[event.index] = {"id": event.step.id, "name": event.step.name,
+                                      "arguments": event.step.arguments or {}, "pieces": []}
+            elif kind == "step.delta":
+                delta = event.delta
+                if delta.type == "text":
+                    text += delta.text
+                    if on_text:
+                        on_text(text)
+                elif delta.type == "arguments_delta" and event.index in calls:
+                    calls[event.index]["pieces"].append(delta.arguments or "")
+                elif delta.type == "thought_summary" and getattr(delta.content, "text", None):
+                    thoughts.append(delta.content.text)
         reply = ModelReply(
-            interaction_id=interaction.id,
-            status=interaction.status,
-            text=interaction.output_text or "",
-            calls=calls,
+            interaction_id=interaction_id,
+            status=status or "incomplete",
+            text=text,
+            calls=[ToolCall(c["id"], c["name"], json.loads("".join(c["pieces"])) if c["pieces"] else c["arguments"])
+                   for c in calls.values()],
         )
+        calls = reply.calls
         output: dict[str, Any] = {
             "role": "assistant",
             "content": reply.text,
@@ -78,12 +147,11 @@ def send(
             ],
         }
         # Thought summaries only arrive if the model returns them; keep them next to the decision they explain.
-        thoughts = [t.text for s in steps if s.type == "thought" for t in s.summary or [] if getattr(t, "text", None)]
         if thoughts:
             output["thoughts"] = thoughts
         generation.update(
             output=output,
-            usage_details=_usage(interaction.usage),
+            usage_details=_usage(usage),
             metadata={"interaction_id": reply.interaction_id, "status": reply.status},
             # requires_action is a normal tool-call round, not a problem.
             level=None if reply.status in ("completed", "requires_action") else "WARNING",
@@ -95,7 +163,8 @@ def _as_messages(input: str | list[dict[str, Any]]) -> list[dict[str, Any]]:
     # OpenAI chat format, so Langfuse renders role-labeled messages and links tool calls to results.
     if isinstance(input, str):
         return [{"role": "user", "content": input}]
-    return [{"role": "tool", "tool_call_id": r["call_id"], "name": r["name"], "content": r["result"]} for r in input]
+    return [{"role": "tool", "tool_call_id": r["call_id"], "name": r["name"],
+             "content": "[not logged]" if r["name"] in PRIVATE_TOOLS and not r["is_error"] else r["result"]} for r in input]
 
 
 def _usage(usage: Any) -> dict[str, int]:

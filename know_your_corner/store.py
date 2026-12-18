@@ -91,3 +91,7 @@ def costs() -> dict[str, Any]:
 
 def safety() -> dict[str, Any]:
     return _load("safety.json")
+
+
+def contract_rules() -> dict[str, Any]:
+    return _load("contract_rules.json")

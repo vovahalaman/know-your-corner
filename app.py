@@ -4,7 +4,7 @@ import uuid
 
 import streamlit as st
 
-from know_your_corner import agent, db
+from know_your_corner import agent, contract, db
 
 st.set_page_config(page_title="Know Your Corner", layout="centered")
 st.title("Know Your Corner")
@@ -20,6 +20,10 @@ def show_chat(chat_id: str, messages: list[dict[str, str]]) -> None:
     # Gemini forgets old conversations, so a reopened chat starts a new one and sends its history as text.
     st.session_state.interaction_id = None
     st.session_state.pending = None  # (prompt, turn) while waiting for a yes or no
+    st.session_state.pdf = None  # a contract waiting for the user's permission
+    st.session_state.pdf_question = None  # text typed together with the PDF, answered once it's read
+    st.session_state.contract = None  # what Gemini read from the contract, for the analyse_contract tool
+    st.session_state.next_prompt = None  # sent to the agent on the next run, as if the user typed it
 
 
 def new_chat() -> None:
@@ -55,11 +59,46 @@ def confirm_delete(chat: dict[str, str]) -> None:
         delete_chat(chat["_id"])
 
 
-def finish(prompt: str, turn: agent.Turn) -> None:
+STEPS = {  # what the student sees while a tool runs
+    "find_campus": "🎓 Finding your campus…",
+    "list_neighborhoods": "🏘️ Looking through neighborhoods…",
+    "get_neighborhood": "🏘️ Reading about the neighborhood…",
+    "direct_routes": "🚇 Checking commute times…",
+    "list_residences": "🏠 Looking up student residences…",
+    "get_living_costs": "💶 Checking living costs…",
+    "get_safety_info": "🛡️ Checking safety information…",
+    "save_to_shortlist": "⭐ Saving to your shortlist…",
+    "get_shortlist": "⭐ Opening your shortlist…",
+    "remove_from_shortlist": "⭐ Updating your shortlist…",
+    "update_profile": "📝 Remembering that…",
+    "forget_profile": "📝 Updating what I remember…",
+    "analyse_contract": "⚖️ Checking your contract against the law…",
+    "get_contract_clauses": "📄 Looking through your contract…",
+}
+
+
+class Live:
+    """Inside an assistant bubble: a status line while the agent works, then the answer as it arrives."""
+
+    def __init__(self) -> None:
+        self.box = st.empty()
+        self.status = self.box.status("💭 Thinking…")
+        self.place = st.empty()
+
+    def on_tool(self, name: str) -> None:
+        self.status.update(label=STEPS.get(name, "🔍 Looking things up…"))
+
+    def on_text(self, text: str) -> None:
+        self.box.empty()
+        self.place.markdown(text + "▌")
+
+
+def finish(prompt: str, turn: agent.Turn, live: Live) -> None:
+    live.box.empty()
     if turn.pending:
         st.session_state.pending = (prompt, turn)
         st.rerun()
-    st.markdown(turn.text)
+    live.place.markdown(turn.text)  # replaces the streamed text, or a partial one when the turn failed
     st.session_state.interaction_id = turn.interaction_id
     st.session_state.messages.append({"role": "assistant", "content": turn.text})
     if user_id and turn.ok:
@@ -107,21 +146,70 @@ if st.session_state.pending:
         no = st.button("No")
         if yes or no:
             st.session_state.pending = None
-            with st.spinner("Thinking..."):
-                turn = agent.confirm(turn.pending, approved=yes, user_id=user_id)
-            finish(prompt, turn)
+            live = Live()
+            turn = agent.confirm(turn.pending, approved=yes, user_id=user_id, contract=st.session_state.contract,
+                                 on_tool=live.on_tool, on_text=live.on_text)
+            finish(prompt, turn, live)
             st.rerun()  # finish() doesn't when the turn failed: drop the buttons
 
-if prompt := st.chat_input("Ask me about living in Lisbon...", disabled=bool(st.session_state.pending)):
+submitted = st.chat_input(
+    "Ask me about living in Lisbon...", disabled=bool(st.session_state.pending),
+    accept_file=True, file_type="pdf", max_upload_size=10,  # MB
+)
+prompt = None
+if submitted and submitted.files:
+    pdf = submitted.files[0]
+    if pdf.getvalue().startswith(b"%PDF-"):  # the extension alone proves nothing
+        st.session_state.messages.append({"role": "user", "content": f"📎 {pdf.name}", "contract": True})
+        st.session_state.pdf = pdf.getvalue()
+        st.session_state.pdf_question = submitted.text or None
+        st.rerun()  # show the file in the chat
+    st.error("That file isn't a valid PDF.")
+elif submitted:
+    prompt = submitted.text
+elif st.session_state.next_prompt:
+    prompt, st.session_state.next_prompt = st.session_state.next_prompt, None
+
+if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
-    history = [] if st.session_state.interaction_id else list(st.session_state.messages)
+    history = [] if st.session_state.interaction_id else [m for m in st.session_state.messages if not m.get("contract")]
     st.session_state.messages.append({"role": "user", "content": prompt})
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            turn = agent.handle(
-                prompt, st.session_state.interaction_id,
-                history=history, user_id=user_id, session_id=st.session_state.chat_id,
-            )
-        finish(prompt, turn)
+        live = Live()
+        turn = agent.handle(
+            prompt, st.session_state.interaction_id, history=history, user_id=user_id,
+            session_id=st.session_state.chat_id, contract=st.session_state.contract,
+            on_tool=live.on_tool, on_text=live.on_text,
+        )
+        finish(prompt, turn, live)
+
+if st.session_state.pdf:
+    with st.chat_message("assistant"):
+        st.markdown(
+            "To read your contract, I need to send it to Google Gemini. It may contain names, ID numbers and "
+            "addresses, so black those out first if you can. Know Your Corner won't save the file. The results "
+            "(rent, dates, any problems and a short summary of each clause, without names) stay in this chat "
+            "for your questions. Continue?"
+        )
+        yes = st.button("Yes, read it", type="primary")
+        no = st.button("No, remove it")
+        if yes or no:
+            pdf, st.session_state.pdf = st.session_state.pdf, None
+            if no:
+                st.session_state.pdf_question = None
+                st.rerun()
+            question, st.session_state.pdf_question = st.session_state.pdf_question, None
+            with st.status("📄 Reading your contract…") as status:
+                result = contract.read(pdf, session_id=st.session_state.chat_id)
+                status.update(label="✅ Contract read" if result else "⚠️ Couldn't read it", state="complete" if result else "error")
+            st.session_state.contract = None  # a new file replaces the old one, even if it can't be read
+            if result is None:
+                st.error("I couldn't read that contract. Please try again.")
+            elif not result.is_rental_contract:
+                st.warning("That doesn't look like a rental contract.")
+            else:
+                st.session_state.contract = result
+                st.session_state.next_prompt = question or "Check my contract."
+                st.rerun()  # drop the consent message, then ask the agent like a typed message

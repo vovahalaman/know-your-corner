@@ -10,9 +10,9 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from know_your_corner import db, store
+from know_your_corner import contract, db, store
 from know_your_corner.schemas import (
-    DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+    Contract, DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
     RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, UpdateProfileArgs,
 )
 
@@ -29,9 +29,22 @@ def _summary(n: Neighborhood) -> dict[str, Any]:
 def _names() -> list[str]:
     return [n.name for n in store.neighborhoods()]
 
+
+def _budget_fit(n: Neighborhood, budget: int) -> str:
+    """Compared here, because the model gets it wrong."""
+    if n.rent_room is None:
+        return "average rent is within budget"
+    return "all rooms fit" if n.rent_room.max <= budget else "only the cheaper rooms fit"
+
+
 # lists all neighborhoods from data/neighborhoods.json
 def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
     rows = list(store.neighborhoods())
+    if args.campus:
+        found = store.find_campuses(args.campus)
+        if len(found) != 1:
+            options = ", ".join(f"{c.name} ({c.institution})" for c in (found or store.campuses()))
+            return {"error": f"'{args.campus}' matches {len(found)} campuses; ask the user which one, unless they already said: {options}."}
     if args.metro_line:
         rows = [n for n in rows if args.metro_line in n.metro_lines]
     if args.tags:
@@ -42,6 +55,16 @@ def list_neighborhoods(args: ListNeighborhoodsArgs) -> dict[str, Any]:
         rows = [n for n in rows if (n.rent_room is not None and n.rent_room.min <= args.max_room_rent)
                 or (n.rent_room_avg is not None and n.rent_room_avg <= args.max_room_rent)]
     result: dict[str, Any] = {"neighborhoods": [_summary(n) for n in rows]}
+    if args.max_room_rent is not None:
+        for row, n in zip(result["neighborhoods"], rows):
+            row["budget_fit"] = _budget_fit(n, args.max_room_rent)
+    if args.campus:
+        times = [store.commute(n.id, found[0].id) for n in rows]
+        for row, time in zip(result["neighborhoods"], times):
+            row["commute_minutes"] = time and time["minutes"]
+        result["neighborhoods"].sort(key=lambda r: (r["commute_minutes"] is None, r["commute_minutes"]))
+        result["campus"] = found[0].name
+        result["commute_source"] = next(({k: v for k, v in t.items() if k != "minutes"} for t in times if t), None)
     if args.tags:
         result["tags_note"] = "A missing tag means no data, not 'no'. Details and sources are in get_neighborhood."
     if no_rent_data:
@@ -180,6 +203,20 @@ def forget_profile(args: ForgetProfileArgs, user_id: str) -> dict[str, Any]:
     return {"forgotten": args.fields}
 
 
+def analyse_contract(args: NoArgs, c: Contract) -> dict[str, Any]:
+    return {"report": contract.report(c)}
+
+
+MAX_CLAUSE = 500  # characters: one runaway summary can't flood the model
+
+
+def get_contract_clauses(args: NoArgs, c: Contract) -> dict[str, Any]:
+    if not c.clauses:
+        return {"error": "No clauses were read from this contract. Tell the user to check the PDF themselves."}
+    return {"clauses": [{"clause": cl.number, "title": cl.title[:80], "summary": cl.summary[:MAX_CLAUSE]}
+                        for cl in c.clauses]}
+
+
 # Tools that delete something -> the question the app asks the user first. run_tool() enforces it.
 ASK_FIRST: dict[str, Callable[[Any], str]] = {
     "remove_from_shortlist": lambda args: f"Remove {store.find_neighborhood(args.neighborhood).name} from your shortlist?",
@@ -188,6 +225,10 @@ ASK_FIRST: dict[str, Callable[[Any], str]] = {
 
 
 def check(name: str, args: BaseModel) -> str | None:
+    # recommending by commute without a budget would mean guessing what the user can pay
+    if isinstance(args, ListNeighborhoodsArgs) and args.campus and args.max_room_rent is None and not args.no_budget:
+        return ("Ask the user for their monthly rent budget first, and name no neighborhoods until they answer. "
+                "If they already said money isn't a problem or they don't know, call again with no_budget=true.")
     if isinstance(args, SaveToShortlistArgs | RemoveFromShortlistArgs) and store.find_neighborhood(args.neighborhood) is None:
         return f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."
     if isinstance(args, UpdateProfileArgs):
@@ -210,11 +251,12 @@ class Tool:
     args: type[BaseModel]
     fn: Callable[..., dict[str, Any]]
     needs_user: bool = False
+    needs_contract: bool = False  # gets the contract the user attached to this chat
 
 
 TOOLS: dict[str, Tool] = {
     "list_neighborhoods": Tool(
-        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags.",
+        "List Lisbon-area neighborhoods we have data on, optionally filtered by room rent, metro line or lifestyle tags. With a campus, sorted by commute time.",
         ListNeighborhoodsArgs,
         list_neighborhoods,
     ),
@@ -278,6 +320,18 @@ TOOLS: dict[str, Tool] = {
         forget_profile,
         needs_user=True,
     ),
+    "analyse_contract": Tool(
+        "Check the rental contract the user attached against Portuguese law. Returns the report to answer from.",
+        NoArgs,
+        analyse_contract,
+        needs_contract=True,
+    ),
+    "get_contract_clauses": Tool(
+        "Summaries of every clause in the contract the user attached, to answer what it says about something.",
+        NoArgs,
+        get_contract_clauses,
+        needs_contract=True,
+    ),
 }
 
 
@@ -302,7 +356,8 @@ def declarations(user_id: str | None) -> list[dict[str, Any]]:
 
 
 def run_tool(
-    name: str, raw_args: dict[str, Any] | None, user_id: str | None = None, confirmed: bool = False
+    name: str, raw_args: dict[str, Any] | None, user_id: str | None = None, confirmed: bool = False,
+    contract: Contract | None = None,
 ) -> dict[str, Any]:
     """A tool in ASK_FIRST returns {"needs_confirmation": question} and does nothing until confirmed=True."""
     tool = TOOLS.get(name)
@@ -315,11 +370,15 @@ def run_tool(
         return {"error": f"Invalid arguments for {name}: {problems}"}
     if tool.needs_user and user_id is None:
         return {"error": "The user is not logged in. Tell them to log in with Google in the sidebar to use this."}
+    if tool.needs_contract and contract is None:
+        return {"error": "No contract in this chat. Tell the user to attach the PDF with the paperclip in the message box."}
     if problem := check(name, args):
         return {"error": problem}
     if name in ASK_FIRST and not confirmed:
         return {"needs_confirmation": ASK_FIRST[name](args)}
     try:
+        if tool.needs_contract:
+            return tool.fn(args, contract)
         return tool.fn(args, user_id) if tool.needs_user else tool.fn(args)
     except Exception as e:  # a bug in a tool must not crash the turn
         return {"error": f"{name} failed: {type(e).__name__}"}
