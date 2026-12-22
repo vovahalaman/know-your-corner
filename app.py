@@ -1,7 +1,9 @@
 """Streamlit chat frontend for Know Your Corner."""
 
+import base64
 import uuid
 
+import pydeck as pdk
 import streamlit as st
 
 from know_your_corner import agent, contract, db
@@ -93,6 +95,30 @@ class Live:
         self.place.markdown(text + "▌")
 
 
+def _pin(color: str, path: str) -> dict:
+    """A round pin with a white Material icon (Apache 2.0) inside, as an inline SVG: nothing loaded from elsewhere."""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">'
+           f'<circle cx="12" cy="12" r="11" fill="{color}" stroke="white" stroke-width="1.5"/>'
+           f'<path transform="translate(5 5) scale(0.583)" fill="white" d="{path}"/></svg>')
+    return {"url": "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode(), "width": 96, "height": 96}
+
+
+PINS = {
+    "neighborhood": _pin("#d64045", "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"),  # house
+    "campus": _pin("#215291", "M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"),  # cap
+}
+
+
+def draw_map(places: list[dict], key: str) -> None:
+    rows = [p | {"icon": PINS[p["kind"]]} for p in places]
+    st.pydeck_chart(pdk.Deck(
+        layers=[pdk.Layer("IconLayer", rows, get_icon="icon", get_position="[lon, lat]", get_size=34, pickable=True)],
+        initial_view_state=pdk.ViewState(latitude=sum(p["lat"] for p in places) / len(places),
+                                         longitude=sum(p["lon"] for p in places) / len(places), zoom=11),
+        tooltip={"text": "{name}"},
+    ), height=320, key=key, alt="Map of " + ", ".join(p["name"] for p in places))
+
+
 def finish(prompt: str, turn: agent.Turn, live: Live) -> None:
     live.box.empty()
     if turn.pending:
@@ -100,10 +126,12 @@ def finish(prompt: str, turn: agent.Turn, live: Live) -> None:
         st.rerun()
     live.place.markdown(turn.text)  # replaces the streamed text, or a partial one when the turn failed
     st.session_state.interaction_id = turn.interaction_id
-    st.session_state.messages.append({"role": "assistant", "content": turn.text})
+    st.session_state.messages.append({"role": "assistant", "content": turn.text, "places": list(turn.places)})
+    if turn.places:
+        draw_map(st.session_state.messages[-1]["places"], key=f"map-{len(st.session_state.messages) - 1}")
     if user_id and turn.ok:
         try:
-            db.save_turn(user_id, st.session_state.chat_id, prompt, turn.text)
+            db.save_turn(user_id, st.session_state.chat_id, prompt, turn.text, turn.places)
         except db.Error:
             st.warning("Couldn't save this message to your chat history.")
         else:
@@ -134,9 +162,11 @@ with st.sidebar:
     else:
         st.button("Log in with Google", on_click=st.login)
 
-for msg in st.session_state.messages:
+for i, msg in enumerate(st.session_state.messages):
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+        if msg.get("places"):
+            draw_map(msg["places"], key=f"map-{i}")
 
 if st.session_state.pending:
     prompt, turn = st.session_state.pending
