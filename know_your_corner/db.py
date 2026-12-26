@@ -3,6 +3,7 @@
 Test the connection:  uv run python -m know_your_corner.db
 """
 
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from functools import cache
 from typing import Any
@@ -28,11 +29,12 @@ def _chats() -> Collection:
 
 
 # Every query filters on user_id, so a user can only reach their own chats.
-def save_turn(user_id: str, chat_id: str, question: str, answer: str) -> None:
+def save_turn(user_id: str, chat_id: str, question: str, answer: str, places: Sequence[dict[str, Any]] = ()) -> None:
+    reply = {"role": "assistant", "content": answer} | ({"places": list(places)} if places else {})
     _chats().update_one(
         {"_id": chat_id, "user_id": user_id},
         {
-            "$push": {"messages": {"$each": [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]}},
+            "$push": {"messages": {"$each": [{"role": "user", "content": question}, reply]}},
             "$set": {"updated_at": datetime.now(timezone.utc)},
             "$setOnInsert": {"title": " ".join(question.split())[:40]},
         },

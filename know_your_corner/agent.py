@@ -5,11 +5,12 @@ The interface calls only handle(); it never talks to the model directly.
 
 import json
 import logging
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from know_your_corner import db, llm, prompts, tools, tracing
+from know_your_corner import db, llm, prompts, store, tools, tracing
 from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
@@ -39,6 +40,25 @@ class Turn:
     interaction_id: str | None
     ok: bool
     pending: Pending | None = None  # set: text is a yes/no question, nothing has been deleted yet
+    places: tuple[dict[str, Any], ...] = ()  # pins for a map: {"name", "lat", "lon", "kind": "neighborhood" | "campus"}
+
+
+MAX_PLACES = 5
+
+
+def _places(text: str, campus: str | None = None) -> tuple[dict[str, Any], ...]:
+    """The neighborhoods the reply recommends: the prompt makes it write each one as **Name** · rent · minutes."""
+    pins, seen = [], set()
+    for bold in re.findall(r"\*\*(.+?)\*\*", text):
+        n = store.find_neighborhood(bold.split("·")[0].strip())
+        if n and n.lat is not None and n.lon is not None and n.id not in seen:
+            seen.add(n.id)
+            pins.append({"name": n.name, "lat": n.lat, "lon": n.lon, "kind": "neighborhood"})
+    pins = pins[:MAX_PLACES]
+    c = next((c for c in store.campuses() if c.name == campus), None) if pins and campus else None
+    if c and c.lat is not None and c.lon is not None:
+        pins.append({"name": c.name, "lat": c.lat, "lon": c.lon, "kind": "campus"})
+    return tuple(pins)
 
 
 def _function_result(call: llm.ToolCall, result: dict[str, Any]) -> dict[str, Any]:
@@ -114,7 +134,11 @@ def _run(
     on_tool: OnTool = None,
     on_text: OnText = None,
 ) -> Turn:
-    system_instruction = prompts.system_instruction(_profile(user_id))
+    profile = _profile(user_id)
+    system_instruction = prompts.system_instruction(profile)
+    # pinned on the map: the saved campus, unless a tool names another this turn; saved as "Name (Institution)"
+    saved = (profile or {}).get("campus")
+    campus = next((c.name for c in store.campuses() if saved == f"{c.name} ({c.institution})"), None)
     for _ in range(MAX_ROUNDS):
         try:
             reply = llm.send(
@@ -137,6 +161,8 @@ def _run(
                     result = tools.run_tool(call.name, call.arguments, user_id, contract=contract)
                     logged = "[not logged]" if call.name in llm.PRIVATE_TOOLS and "error" not in result else result
                     obs.update(output=logged, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
+                if isinstance(result.get("campus"), str):
+                    campus = result["campus"]
                 if "needs_confirmation" in result:
                     waiting.append(call)
                     questions.append(result["needs_confirmation"])
@@ -152,7 +178,7 @@ def _run(
             log.warning("unusable reply: status=%s, text length=%d", reply.status, len(reply.text))
             return Turn(FALLBACK, previous_interaction_id, ok=False)
 
-        return Turn(reply.text, reply.interaction_id, ok=True)
+        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus))
 
     log.warning("stopped after %d rounds", MAX_ROUNDS)
     return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)
