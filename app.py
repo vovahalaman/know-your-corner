@@ -165,6 +165,8 @@ with st.sidebar:
 for i, msg in enumerate(st.session_state.messages):
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+        if msg["role"] == "assistant":
+            st.empty()  # same slot as Live's status line; otherwise the old text stays visible, greyed out
         if msg.get("places"):
             draw_map(msg["places"], key=f"map-{i}")
 
