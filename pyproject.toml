@@ -1,7 +1,7 @@
 [project]
 name = "know-your-corner"
 version = "0.1.0"
-description = ""
+description = "AI guide to Lisbon neighborhoods, commutes, and Portuguese rental contracts for students."
 readme = "README.md"
 authors = [
     { name = "Volodymyr Khalaman", email = "20261177@novaims.unl.pt" },
@@ -28,3 +28,10 @@ build-backend = "uv_build"
 # The package folder sits at the project root (flat layout), not under src/.
 [tool.uv.build-backend]
 module-root = ""
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 120
+exclude = ["data/scripts"]
