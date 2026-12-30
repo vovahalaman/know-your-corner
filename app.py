@@ -76,6 +76,7 @@ STEPS = {  # what the student sees while a tool runs
     "forget_profile": "📝 Updating what I remember…",
     "analyse_contract": "⚖️ Checking your contract against the law…",
     "get_contract_clauses": "📄 Looking through your contract…",
+    "search_tenant_law": "📄 Looking up Portuguese tenant law…",
 }
 
 
