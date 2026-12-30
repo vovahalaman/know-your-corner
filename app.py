@@ -76,6 +76,7 @@ STEPS = {  # what the student sees while a tool runs
     "forget_profile": "📝 Updating what I remember…",
     "analyse_contract": "⚖️ Checking your contract against the law…",
     "get_contract_clauses": "📄 Looking through your contract…",
+    "search_tenant_law": "📄 Looking up Portuguese tenant law…",
 }
 
 
@@ -179,8 +180,8 @@ if st.session_state.pending:
         if yes or no:
             st.session_state.pending = None
             live = Live()
-            turn = agent.confirm(turn.pending, approved=yes, user_id=user_id, contract=st.session_state.contract,
-                                 on_tool=live.on_tool, on_text=live.on_text)
+            turn = agent.confirm(turn.pending, approved=yes, user_id=user_id, session_id=st.session_state.chat_id,
+                                 contract=st.session_state.contract, on_tool=live.on_tool, on_text=live.on_text)
             finish(prompt, turn, live)
             st.rerun()  # finish() doesn't when the turn failed: drop the buttons
 

@@ -103,16 +103,19 @@ def handle(
 
 
 def confirm(
-    pending: Pending, approved: bool, user_id: str | None, contract: Contract | None = None,
-    on_tool: OnTool = None, on_text: OnText = None,
+    pending: Pending, approved: bool, user_id: str | None, session_id: str | None = None,
+    contract: Contract | None = None, on_tool: OnTool = None, on_text: OnText = None,
 ) -> Turn:
     """Continue a paused turn after the user answered yes or no."""
     declined = {"declined": "The user said no. Nothing was changed."}
     results = pending.results + [
-        _function_result(c, tools.run_tool(c.name, c.arguments, user_id, confirmed=True) if approved else declined)
+        _function_result(
+            c, tools.run_tool(c.name, c.arguments, user_id, confirmed=True, contract=contract) if approved else declined
+        )
         for c in pending.calls
     ]
-    return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text)
+    with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
+        return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text)
 
 
 def _profile(user_id: str | None) -> dict[str, Any] | None:
