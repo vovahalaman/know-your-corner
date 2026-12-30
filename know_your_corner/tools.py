@@ -12,11 +12,12 @@ from pydantic import BaseModel, ValidationError
 
 from know_your_corner import contract, db, store
 from know_your_corner.schemas import (
-    Contract, DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
+    CompareNeighborhoodsArgs, Contract, DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
     RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, UpdateProfileArgs,
 )
 
 MAX_RENT = 5000
+SIMILAR_MINUTES = 5  # commutes this close count as equally short
 
 
 def _summary(n: Neighborhood) -> dict[str, Any]:
@@ -32,6 +33,11 @@ def _names() -> list[str]:
 
 def _budget_fit(n: Neighborhood, budget: int) -> str:
     """Compared here, because the model gets it wrong."""
+    lowest = n.rent_room.min if n.rent_room else n.rent_room_avg
+    if lowest is None:
+        return "no rent data"
+    if lowest > budget:
+        return "above budget"
     if n.rent_room is None:
         return "average rent is within budget"
     return "all rooms fit" if n.rent_room.max <= budget else "only the cheaper rooms fit"
@@ -117,6 +123,46 @@ def direct_routes(args: DirectRoutesArgs) -> dict[str, Any]:
     return result
 
 
+def _cheapest(places: list[Neighborhood]) -> str:
+    """The place with both the lowest minimum and the lowest maximum room rent."""
+    if not all(n.rent_room for n in places):
+        return "unknown, not every place has a rent range"
+    rents = {n.name: (n.rent_room.min, n.rent_room.max) for n in places}
+    lowest = (min(r[0] for r in rents.values()), min(r[1] for r in rents.values()))
+    best = [name for name, rent in rents.items() if rent == lowest]
+    return best[0] if len(best) == 1 else "no clear winner, the rents overlap"
+
+
+def _area_risks(n: Neighborhood) -> list[dict[str, Any]]:
+    return [r for r in _verified(store.safety())["risks_by_area_type"] if n.parish_id in r.get("applies_to_parish_ids", [])]
+
+
+def compare_neighborhoods(args: CompareNeighborhoodsArgs) -> dict[str, Any]:
+    places = [store.find_neighborhood(name) for name in args.neighborhoods]
+    if None in places:
+        return {"error": f"No data on '{args.neighborhoods[places.index(None)]}'. Known neighborhoods: {', '.join(_names())}."}
+    if len({n.id for n in places}) < len(places):
+        return {"error": "Give two or three different neighborhoods."}
+
+    rows = [{**_summary(n), "lifestyle_note": n.lifestyle and n.lifestyle.note, "area_risks": _area_risks(n)} for n in places]
+    result: dict[str, Any] = {"neighborhoods": rows, "cheapest": _cheapest(places)}
+    if args.max_room_rent is not None:
+        for row, n in zip(rows, places):
+            row["budget_fit"] = _budget_fit(n, args.max_room_rent)
+    if args.campus:
+        found = store.find_campuses(args.campus)
+        if len(found) != 1:
+            options = ", ".join(f"{c.name} ({c.institution})" for c in (found or store.campuses()))
+            return {"error": f"'{args.campus}' matches {len(found)} campuses; ask the user which one: {options}."}
+        result["campus"] = found[0].name
+        for row, n in zip(rows, places):
+            row["commute"] = store.commute(n.id, found[0].id)
+        if all(row["commute"] for row in rows):
+            shortest = min(row["commute"]["minutes"] for row in rows)
+            result["closest"] = [row["name"] for row in rows if row["commute"]["minutes"] <= shortest + SIMILAR_MINUTES]
+    return result
+
+
 def list_residences(args: ListResidencesArgs) -> dict[str, Any]:
     data = store.residences()
     rows = data["residences"]
@@ -157,7 +203,7 @@ def get_safety_info(args: SafetyArgs) -> dict[str, Any]:
         if n is None:
             return {"error": f"No data on '{args.neighborhood}'. Known neighborhoods: {', '.join(_names())}."}
         result["neighborhood"] = n.name
-        result["area_risks"] = [r for r in data["risks_by_area_type"] if n.parish_id in r.get("applies_to_parish_ids", [])]
+        result["area_risks"] = _area_risks(n)
         if not result["area_risks"]:
             result["area_risks_note"] = "No area-type risks on record for this neighborhood. This is not a safety verdict."
     return result
@@ -236,7 +282,7 @@ def check(name: str, args: BaseModel) -> str | None:
             return "Give at least one of campus, budget or lifestyle."
         if args.budget is not None and not 0 < args.budget <= MAX_RENT:
             return f"budget must be between 1 and {MAX_RENT} EUR per month."
-    if isinstance(args, ListNeighborhoodsArgs) and args.max_room_rent is not None:
+    if isinstance(args, ListNeighborhoodsArgs | CompareNeighborhoodsArgs) and args.max_room_rent is not None:
         if not 0 < args.max_room_rent <= MAX_RENT:
             return f"max_room_rent must be between 1 and {MAX_RENT} EUR per month."
     if isinstance(args, ListResidencesArgs) and args.max_price is not None:
@@ -274,6 +320,11 @@ TOOLS: dict[str, Tool] = {
         "Get the door-to-door public transport commute time from a neighborhood to a campus, and any metro line serving both.",
         DirectRoutesArgs,
         direct_routes,
+    ),
+    "compare_neighborhoods": Tool(
+        "Compare two or three named neighborhoods side by side: room rent, metro, lifestyle, area risks and, with a campus, commute time. Says which is cheapest and closest. Never ranks safety.",
+        CompareNeighborhoodsArgs,
+        compare_neighborhoods,
     ),
     "list_residences": Tool(
         "List student residences (public and private) with monthly prices, optionally by neighborhood or maximum price.",

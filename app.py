@@ -66,6 +66,7 @@ STEPS = {  # what the student sees while a tool runs
     "list_neighborhoods": "🏘️ Looking through neighborhoods…",
     "get_neighborhood": "🏘️ Reading about the neighborhood…",
     "direct_routes": "🚇 Checking commute times…",
+    "compare_neighborhoods": "📊 Comparing neighborhoods…",
     "list_residences": "🏠 Looking up student residences…",
     "get_living_costs": "💶 Checking living costs…",
     "get_safety_info": "🛡️ Checking safety information…",
