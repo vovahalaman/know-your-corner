@@ -185,5 +185,10 @@ class ForgetProfileArgs(BaseModel):
     fields: list[ProfileField] = Field(min_length=1, description="What to forget")
 
 
+class SearchTenantLawArgs(BaseModel):
+    query: str = Field(min_length=1, max_length=300, description="Tenant-law question or topic, e.g. 'maximum deposit' or 'art. 1098'")
+    limit: int = Field(3, ge=1, le=5, description="Maximum number of passages to return (1 to 5)")
+
+
 class NoArgs(BaseModel):
     pass
