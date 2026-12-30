@@ -13,7 +13,7 @@ from pydantic import BaseModel, ValidationError
 from know_your_corner import contract, db, store
 from know_your_corner.schemas import (
     Contract, DirectRoutesArgs, FindCampusArgs, ForgetProfileArgs, GetNeighborhoodArgs, ListNeighborhoodsArgs, ListResidencesArgs, Neighborhood, NoArgs,
-    RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, UpdateProfileArgs,
+    RemoveFromShortlistArgs, SafetyArgs, SaveToShortlistArgs, SearchTenantLawArgs, UpdateProfileArgs,
 )
 
 MAX_RENT = 5000
@@ -217,6 +217,16 @@ def get_contract_clauses(args: NoArgs, c: Contract) -> dict[str, Any]:
                         for cl in c.clauses]}
 
 
+def search_tenant_law(args: SearchTenantLawArgs) -> dict[str, Any]:
+    meta = store.tenant_law()["_meta"]
+    matches = store.search_tenant_law(args.query, limit=args.limit)
+    passages = [{k: p[k] for k in ("law", "article", "title", "summary", "excerpt", "source_url")} for p in matches]
+    result: dict[str, Any] = {"passages": passages, "checked_on": meta["checked_on"], "disclaimer": meta["disclaimer"]}
+    if not passages:
+        result["note"] = "No matching passage found. Suggest asking the university's housing office or a lawyer."
+    return result
+
+
 # Tools that delete something -> the question the app asks the user first. run_tool() enforces it.
 ASK_FIRST: dict[str, Callable[[Any], str]] = {
     "remove_from_shortlist": lambda args: f"Remove {store.find_neighborhood(args.neighborhood).name} from your shortlist?",
@@ -242,6 +252,8 @@ def check(name: str, args: BaseModel) -> str | None:
     if isinstance(args, ListResidencesArgs) and args.max_price is not None:
         if not 0 < args.max_price <= MAX_RENT:
             return f"max_price must be between 1 and {MAX_RENT} EUR per month."
+    if isinstance(args, SearchTenantLawArgs) and not args.query.strip():
+        return "Give a topic or question to search Portuguese tenant law."
     return None
 
 
@@ -331,6 +343,11 @@ TOOLS: dict[str, Tool] = {
         NoArgs,
         get_contract_clauses,
         needs_contract=True,
+    ),
+    "search_tenant_law": Tool(
+        "Search Portuguese residential lease law (Código Civil and NRAU) for passages with article citations and official sources.",
+        SearchTenantLawArgs,
+        search_tenant_law,
     ),
 }
 
