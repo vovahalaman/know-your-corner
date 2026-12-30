@@ -156,11 +156,14 @@ def _resolve_limit(value, f: dict, facts: dict):
                     return row["days"], {}
                 num, den = row["term_fraction"]
                 return round(f["term_days"] * num / den), {}
+        return None, "contract length outside rule range"
     if "term_fraction" in value:
         num, den = value["term_fraction"]
         months = f["term_months"] * num / den
         if "plus_notice" in value:  # e.g. leaving after a third of the term, plus the notice period
-            days, _ = _resolve_limit(value["plus_notice"], f, facts)
+            days, reason = _resolve_limit(value["plus_notice"], f, facts)
+            if days is None:
+                return None, reason
             months += days / (365 / 12)
         return round(months, 1), {}
     raise ValueError(f"Unknown limit spec: {value}")
