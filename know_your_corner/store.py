@@ -95,3 +95,33 @@ def safety() -> dict[str, Any]:
 
 def contract_rules() -> dict[str, Any]:
     return _load("contract_rules.json")
+
+
+def tenant_law() -> dict[str, Any]:
+    return _load("tenant_law.json")
+
+
+_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how",
+    "i", "if", "in", "is", "it", "me", "my", "of", "on", "or", "the", "to", "what", "when",
+    "o", "os", "um", "uma", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "para", "por", "que", "com",
+}
+
+
+def search_tenant_law(query: str, limit: int = 3) -> list[dict[str, Any]]:
+    """Offline keyword search over data/tenant_law.json, sorted by relevance."""
+    wanted = _words(query) - _STOPWORDS
+    if not wanted:
+        return []
+    article_nums = set(re.findall(r"\b\d{3,4}\b", query))
+    scored: list[tuple[int, str, dict[str, Any]]] = []
+    for p in tenant_law()["passages"]:
+        header = _words(" ".join([p["law"], p["article"], p["title"], *p["topics"]]))
+        body = _words(f"{p['summary']} {p['excerpt']}")
+        score = 3 * len(wanted & header) + len(wanted & body)
+        if article_nums & set(re.findall(r"\b\d{3,4}\b", p["article"])):
+            score += 5
+        if score > 0:
+            scored.append((score, p["id"], p))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return [p for _, _, p in scored[:limit]]
