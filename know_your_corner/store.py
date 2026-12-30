@@ -104,7 +104,7 @@ def tenant_law() -> dict[str, Any]:
 _STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how",
     "i", "if", "in", "is", "it", "me", "my", "of", "on", "or", "the", "to", "what", "when",
-    "o", "os", "um", "uma", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "para", "por", "que", "com",
+    "o", "os", "um", "uma", "de", "da", "das", "dos", "e", "em", "na", "no", "para", "por", "que", "com",
 }
 
 
