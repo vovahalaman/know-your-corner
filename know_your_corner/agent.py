@@ -17,6 +17,8 @@ from know_your_corner.schemas import Contract
 log = logging.getLogger(__name__)
 
 MAX_ROUNDS = 8
+# The longest real chat had 17 questions and 22,000 tokens. Longer ones start over (api.py); one turn may use twice this.
+MAX_CHAT_TOKENS = 40_000
 
 OnTool = Callable[[str], None] | None  # called with a tool's name just before it runs
 OnText = Callable[[str], None] | None  # called with the answer's text so far, as it arrives
@@ -43,6 +45,7 @@ class Turn:
     pending: Pending | None = None  # set: text is a yes/no question, nothing has been deleted yet
     places: tuple[dict[str, Any], ...] = ()  # pins for a map: {"name", "lat", "lon", "kind": "neighborhood" | "campus"}
     report: dict[str, Any] | None = None  # the contract was checked: contract.card(), shown under the answer. Not sent to Langfuse
+    tokens: int = 0  # length of the chat with this turn
 
 
 MAX_PLACES = 5
@@ -161,6 +164,10 @@ def _run(
             log.exception("model request failed")
             return Turn(FALLBACK, previous_interaction_id, ok=False)
 
+        if reply.calls and reply.tokens > 2 * MAX_CHAT_TOKENS:
+            log.warning("stopped at %d tokens", reply.tokens)
+            return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)
+
         if reply.calls:
             input, waiting, questions = [], [], []
             for call in reply.calls:
@@ -182,14 +189,15 @@ def _run(
             interaction_id = reply.interaction_id
             if waiting:
                 pending = Pending(interaction_id, previous_interaction_id, input, waiting)
-                return Turn(" ".join(questions), previous_interaction_id, ok=True, pending=pending)
+                return Turn(" ".join(questions), previous_interaction_id, ok=True, pending=pending, tokens=reply.tokens)
             continue
 
         if reply.status != "completed" or not reply.text.strip():
             log.warning("unusable reply: status=%s, text length=%d", reply.status, len(reply.text))
             return Turn(FALLBACK, previous_interaction_id, ok=False)
 
-        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus), report=report)
+        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus), report=report,
+                    tokens=reply.tokens)
 
     log.warning("stopped after %d rounds", MAX_ROUNDS)
     return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)

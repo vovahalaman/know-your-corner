@@ -164,6 +164,13 @@ Then go through the same clause again, paragraph by paragraph, and note its risk
 only what the text says, not what it might lead to.\
 """
 
+def about_name(name: str | None) -> str:
+    """Goes after the system instruction. Only the first word: people choose their Google name themselves."""
+    if not name or not name.split():
+        return ""
+    return f"\n\nThe user's first name is {name.split()[0][:40]}. Say it if they ask who they are; otherwise use it rarely."
+
+
 def system_instruction(profile: dict[str, Any] | None = None, today: date | None = None) -> str:
     """profile: what we remember about a logged-in user; None for a guest. Its values are validated by tools.py."""
     text = _SYSTEM_INSTRUCTION.format(today=(today or date.today()).isoformat())

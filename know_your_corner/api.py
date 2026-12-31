@@ -154,13 +154,25 @@ for error in db.Error:
 
 # A yes/no question waits in the page, not on the server. It is signed, so the page can't change what a yes does.
 pending_box = URLSafeSerializer(SECRET, salt="pending")
+# The page also carries how long its chat is, together with Gemini's id of the last answer. Signed for the same reason.
+chat_box = URLSafeSerializer(SECRET, salt="chat")
+
+
+def _open_chat(token: str | None) -> tuple[str | None, int]:
+    """Gemini's id of the last answer, and the chat's length in tokens."""
+    try:
+        interaction_id, tokens = chat_box.loads(token) if token else (None, 0)
+        return interaction_id, tokens
+    except BadSignature:  # changed by the visitor, or from before an update of the app: go on without memory
+        return None, 0
 
 
 def _finished(turn: agent.Turn, user_id: str | None, chat_id: str, question: str, new: bool) -> dict[str, Any]:
     """The last event of a turn. Saves the turn for a logged-in user. new: nothing in this chat was answered before."""
     if not turn.ok:
         return {"error": turn.text}
-    answer = {"text": turn.text, "interaction_id": turn.interaction_id, "places": turn.places}
+    chat = turn.interaction_id and chat_box.dumps([turn.interaction_id, turn.tokens])
+    answer = {"text": turn.text, "interaction_id": chat, "places": turn.places}
     if turn.report:
         answer["report"] = turn.report
     if turn.pending:
@@ -198,7 +210,7 @@ def _stream(run: Callable[..., agent.Turn], user_id: str | None, chat_id: str, q
 
 
 def _not_huge(c: Contract) -> Contract:
-    if len(c.model_dump_json()) > 200_000:  # about ten times a long contract; more would only cost money
+    if len(c.model_dump_json()) > 60_000:  # about three times a long contract; more would only cost money
         raise ValueError("The contract is too large")
     return c
 
@@ -209,21 +221,26 @@ PageContract = Annotated[Contract, AfterValidator(_not_huge)]  # it comes from t
 class Question(BaseModel):
     chat_id: UUID
     text: str = Field(min_length=1, max_length=4000)
-    interaction_id: str | None = None  # from the previous answer, so the agent remembers the chat
+    interaction_id: str | None = Field(None, max_length=2000)  # from the previous answer, so the agent remembers the chat
     contract: PageContract | None = None  # from /api/contract: the page keeps it, the server doesn't
 
 
 @app.post("/api/chat", dependencies=[Depends(_count_question)])
 def chat(q: Question, user_id: Visitor, name: Name) -> StreamingResponse:
+    interaction_id, tokens = _open_chat(q.interaction_id)
+    if tokens > agent.MAX_CHAT_TOKENS:
+        if not user_id:
+            raise HTTPException(429, "This chat has become too long. Please start a new one.")
+        interaction_id = None  # go on with only the last messages, as in a reopened chat
     history = []
-    if user_id and not q.interaction_id:  # a reopened chat: the model gets the earlier messages as text
+    if user_id and not interaction_id:  # a reopened chat: the model gets the earlier messages as text
         try:
             history = db.load_chat(user_id, str(q.chat_id))
         except db.Error:  # the chat still works, just without memory
             log.exception("could not load the history")
 
     def run(**callbacks) -> agent.Turn:
-        return agent.handle(q.text, q.interaction_id, history=history, user_id=user_id, session_id=str(q.chat_id),
+        return agent.handle(q.text, interaction_id, history=history, user_id=user_id, session_id=str(q.chat_id),
                             contract=q.contract, name=name, **callbacks)
 
     return _stream(run, user_id, str(q.chat_id), q.text, new=not q.interaction_id and not history)

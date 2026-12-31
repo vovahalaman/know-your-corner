@@ -26,6 +26,7 @@ class ModelReply:
     status: str
     text: str
     calls: list[ToolCall]
+    tokens: int = 0  # the whole chat so far, which Gemini reads (and bills) again with every call
 
 
 PRIVATE_TOOLS = {"analyse_contract", "get_contract_clauses"}  # their results describe the user's own contract: kept out of Langfuse
@@ -161,6 +162,7 @@ def _send(
             text=text,
             calls=[ToolCall(c["id"], c["name"], json.loads("".join(c["pieces"])) if c["pieces"] else c["arguments"])
                    for c in calls.values()],
+            tokens=(usage and usage.total_tokens) or 0,
         )
         calls = reply.calls
         output: dict[str, Any] = {
