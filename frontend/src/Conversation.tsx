@@ -72,7 +72,8 @@ export function Conversation() {
 
   // Each new question moves to the top, so its answer is read from the first line.
   useEffect(() => {
-    if (turns.length) lastTurn.current?.scrollIntoView()
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (turns.length) lastTurn.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
   }, [turns.length])
 
   function submit(e: FormEvent) {
@@ -114,7 +115,7 @@ export function Conversation() {
                 <article key={i} className="turn" ref={last ? lastTurn : undefined}>
                   <p className="asked">{turn.question}</p>
                   <p role="status">
-                    {turn.status && <span className="step">{turn.status}<span className="caret" /></span>}
+                    {turn.status && <span className="step"><span>{turn.status}</span></span>}
                   </p>
                   <div className="reply" aria-live="polite" aria-busy={turn.busy}>
                     {turn.text && <AnswerText text={turn.text} writing={turn.busy} />}
