@@ -85,16 +85,18 @@ def handle(
     contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
+    name: str | None = None,
 ) -> Turn:
     """history: earlier messages the model doesn't have, for a chat reopened without an interaction id.
 
     user_id: the logged-in user, or None for a guest. It never reaches the model.
     session_id: groups a conversation's turns in Langfuse. It never reaches the model.
     contract: what Gemini read from the contract the user attached; analyse_contract checks it. Not sent to Langfuse.
+    name: the logged-in user's name. The model gets the first word of it.
     """
     with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
         turn = _run(prompts.wrap_message(user_text, history), previous_interaction_id, previous_interaction_id, user_id,
-                    contract, on_tool, on_text)
+                    contract, on_tool, on_text, name)
     tracing.langfuse.update_current_span(
         input=user_text,
         output=turn.text,
@@ -104,9 +106,10 @@ def handle(
     return turn
 
 
+@tracing.observe(name="confirm-turn", as_type="agent", capture_input=False, capture_output=False)
 def confirm(
     pending: Pending, approved: bool, user_id: str | None, contract: Contract | None = None,
-    on_tool: OnTool = None, on_text: OnText = None,
+    on_tool: OnTool = None, on_text: OnText = None, session_id: str | None = None, name: str | None = None,
 ) -> Turn:
     """Continue a paused turn after the user answered yes or no."""
     declined = {"declined": "The user said no. Nothing was changed."}
@@ -114,7 +117,8 @@ def confirm(
         _function_result(c, tools.run_tool(c.name, c.arguments, user_id, confirmed=True) if approved else declined)
         for c in pending.calls
     ]
-    return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text)
+    with tracing.propagate_attributes(session_id=session_id, trace_name="confirm-turn"):
+        return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text, name)
 
 
 def _profile(user_id: str | None) -> dict[str, Any] | None:
@@ -135,6 +139,7 @@ def _run(
     contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
+    name: str | None = None,
 ) -> Turn:
     profile = _profile(user_id)
     system_instruction = prompts.system_instruction(profile)
@@ -150,6 +155,7 @@ def _run(
                 tools=tools.declarations(user_id),
                 previous_interaction_id=interaction_id,
                 on_text=on_text,
+                about_name=prompts.about_name(name),
             )
         except Exception:
             log.exception("model request failed")

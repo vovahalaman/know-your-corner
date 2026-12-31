@@ -66,7 +66,7 @@ export function AnswerText({ text, writing, onPoint, bookmark }: Props) {
       <section key={i} className="place" onMouseEnter={() => onPoint(block.name)} onMouseLeave={() => onPoint()}>
         <div className="place-head">
           <h3>{block.name}</h3>
-          <p className="facts">{block.facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
+          <p className="facts">{block.facts.join('\u00a0・ ')}</p>
         </div>
         <Formatted text={block.text} />
         {bookmark(block.name)}

@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react'
 import { Link } from 'react-router'
-import { deleteChat, logOut, type ChatTitle, type Me, type SavedPlace } from './api'
+import { deleteChat, deleteData, logOut, type ChatTitle, type Me, type SavedPlace } from './api'
 import { Dialog } from './Dialog'
 import { Icon } from './Icon'
 
@@ -17,14 +17,22 @@ type Props = {
 
 export function Sidebar({ me, chats, places, failed, current, onNew, onOpen, onDeleted }: Props) {
   const [deleting, setDeleting] = useState<ChatTitle>()
+  const [erasing, setErasing] = useState(false) // asks before deleting all of this user's data
   const [problem, setProblem] = useState(false)
 
   // The menu opens above everything else on the page, so it has to be told where its button is.
   function placeMenu(e: MouseEvent<HTMLButtonElement>) {
     const button = e.currentTarget.getBoundingClientRect()
     const menu = e.currentTarget.nextElementSibling as HTMLElement
-    menu.style.top = `${Math.min(button.bottom, innerHeight - 64)}px`
-    menu.style.left = `${button.right - 140}px`
+    const height = 44 * menu.childElementCount + 12
+    menu.style.top = `${button.bottom + height < innerHeight ? button.bottom : button.top - height}px` // above it at the end of the page
+    menu.style.right = `${innerWidth - button.right}px`
+  }
+
+  async function erase() {
+    const done = await deleteData()
+    setProblem(!done)
+    if (done) location.assign('/') // a fresh page, so nothing of this user stays on the screen
   }
 
   async function remove(chat: ChatTitle) {
@@ -88,8 +96,25 @@ export function Sidebar({ me, chats, places, failed, current, onNew, onOpen, onD
 
       {me?.name && (
         <div className="account">
-          <span className="name" title={me.name}>{me.name}</span>
-          <button type="button" onClick={logOut}>Log out</button>
+          <span className="face" aria-hidden="true">
+            {me.name[0]} {/* shows when there is no picture, or it doesn't load */}
+            {me.picture && <img src={me.picture} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.hidden = true }} />}
+          </span>
+          <span className="name">{me.name}</span>
+          <button type="button" className="icon" aria-label="Your account" popoverTarget="menu-account" onClick={placeMenu}>
+            <Icon name="more" width={4.4} />
+          </button>
+          <div id="menu-account" popover="auto" className="menu">
+            <a href="/api/account" download>Download my data</a>
+            <button type="button" onClick={(e) => {
+              e.currentTarget.parentElement!.hidePopover()
+              setProblem(false)
+              setErasing(true)
+            }}>
+              Delete my data
+            </button>
+            <button type="button" onClick={logOut}>Log out</button>
+          </div>
         </div>
       )}
       {me?.login && !me.name && (
@@ -104,6 +129,17 @@ export function Sidebar({ me, chats, places, failed, current, onNew, onOpen, onD
           {problem && <p role="alert">Couldn’t delete it. Try again.</p>}
           <button type="button" className="chip" onClick={() => setDeleting(undefined)}>Cancel</button>
           <button type="button" className="pill" onClick={() => remove(deleting)}>Delete</button>
+        </Dialog>
+      )}
+      {erasing && (
+        <Dialog
+          title="Delete all your data?"
+          text="Your chats, your saved places and what I remember about you will be deleted, and you’ll be logged out. This can’t be undone."
+          onClose={() => setErasing(false)}
+        >
+          {problem && <p role="alert">Couldn’t delete it. Try again.</p>}
+          <button type="button" className="chip" onClick={() => setErasing(false)}>Cancel</button>
+          <button type="button" className="pill" onClick={erase}>Delete everything</button>
         </Dialog>
       )}
     </>

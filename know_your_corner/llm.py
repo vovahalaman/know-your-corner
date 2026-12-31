@@ -3,6 +3,7 @@
 import base64
 import json
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -28,6 +29,14 @@ class ModelReply:
 
 
 PRIVATE_TOOLS = {"analyse_contract", "get_contract_clauses"}  # their results describe the user's own contract: kept out of Langfuse
+
+# Without a limit a stuck request waits forever. In seconds; long contracts have taken two minutes.
+ANSWER_TIMEOUT, CONTRACT_TIMEOUT = 60, 150
+
+
+class Busy(RuntimeError):
+    """Gemini failed before any of the answer was shown, usually because it is overloaded."""
+
 
 _lock = threading.Lock()
 _shared: genai.Client | None = None
@@ -74,6 +83,7 @@ def read_pdf(
             response_format={"type": "text", "mime_type": "application/json", "schema": schema},
             generation_config={"thinking_level": "medium"},  # without it, risky clauses of a long contract are missed
             store=False,
+            timeout=CONTRACT_TIMEOUT,
         )
         # no output either: the answer comes from the contract
         generation.update(
@@ -84,14 +94,27 @@ def read_pdf(
         return interaction.output_text or ""
 
 
-def send(
+def send(*args, **kwargs) -> ModelReply:
+    """Like _send(), with one more try if Gemini is busy."""
+    try:
+        return _send(*args, **kwargs)
+    except Busy:
+        time.sleep(1)
+        return _send(*args, **kwargs)
+
+
+def _send(
     input: str | list[dict[str, Any]],
     system_instruction: str,
     tools: list[dict[str, Any]],
     previous_interaction_id: str | None,
     on_text: Callable[[str], None] | None = None,
+    about_name: str = "",
 ) -> ModelReply:
-    """on_text: called with the reply's text so far, each time a piece of it arrives."""
+    """on_text: called with the reply's text so far, each time a piece of it arrives.
+
+    about_name: added to system_instruction, but kept out of Langfuse.
+    """
     with tracing.langfuse.start_as_current_observation(
         as_type="generation",
         name="generate-reply",
@@ -102,10 +125,11 @@ def send(
         stream = _client().interactions.create(
             model=config.MODEL,
             input=input,
-            system_instruction=system_instruction,
+            system_instruction=system_instruction + about_name,
             tools=tools,
             previous_interaction_id=previous_interaction_id,
             stream=True,
+            timeout=ANSWER_TIMEOUT,
         )
         # The final event has no steps, so the text and tool calls are collected from the pieces.
         interaction_id, status, usage, text, thoughts = "", None, None, "", []
@@ -117,7 +141,7 @@ def send(
             elif kind == "interaction.completed":
                 interaction_id, status, usage = event.interaction.id, event.interaction.status, event.interaction.usage
             elif kind == "error":
-                raise RuntimeError(f"model stream failed: {event.error}")
+                raise (RuntimeError if text else Busy)(f"model stream failed: {event.error}")
             elif kind == "step.start" and event.step.type == "function_call":
                 calls[event.index] = {"id": event.step.id, "name": event.step.name,
                                       "arguments": event.step.arguments or {}, "pieces": []}

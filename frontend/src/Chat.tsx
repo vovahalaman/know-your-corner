@@ -1,21 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { listChats, listPlaces, savePlace, type ChatTitle, type SavedPlace } from './api'
+import { Brand } from './Brand'
 import { Conversation } from './Conversation'
 import { Dialog } from './Dialog'
 import { Icon } from './Icon'
 import { Sidebar } from './Sidebar'
 import { useMe } from './useMe'
 import './chat.css'
-
-function Brand() {
-  return (
-    <Link to="/" className="brand">
-      <img src="/logo.png" alt="" width="36" height="37" />
-      know your corner
-    </Link>
-  )
-}
 
 export function Chat() {
   const [menu, setMenu] = useState(false) // on small screens the sidebar opens as a menu
@@ -110,7 +102,7 @@ export function Chat() {
           key={chatId}
           chatId={chatId}
           saved={savedId !== undefined}
-          name={user?.split(' ')[0]}
+          name={user ?? undefined}
           onAnswer={refresh}
           isSaved={(place) => places?.some((p) => p.name === place.name) ?? false}
           onSave={me?.login ? toggleSaved : undefined}

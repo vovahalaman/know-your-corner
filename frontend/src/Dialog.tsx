@@ -9,10 +9,11 @@ export function Dialog({ title, text, onClose, children }: Props) {
   useLayoutEffect(() => {
     const dialog = box.current!
     dialog.showModal()
+    dialog.focus() // not the first button, which would get a black line around it
     return () => dialog.close()
   }, [])
   return (
-    <dialog ref={box} aria-labelledby="dialog-title" onCancel={(e) => { e.preventDefault(); onClose() }}>
+    <dialog ref={box} tabIndex={-1} aria-labelledby="dialog-title" onCancel={(e) => { e.preventDefault(); onClose() }}>
       <h2 id="dialog-title">{title}</h2>
       <p>{text}</p>
       <div className="choices">{children}</div>

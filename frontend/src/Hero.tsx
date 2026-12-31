@@ -4,7 +4,7 @@ import { useMe } from './useMe'
 
 const WORDS = ['neighborhoods', 'rent', 'the commute', 'contracts', 'deposits', 'nightlife']
 
-/** Types a word, waits, deletes it, moves to the next one. Shows the whole word while paused. */
+/** Types a word, waits, deletes it, moves to the next one. Visitors who asked for less motion see one whole word. */
 function useTypedWord(playing: boolean) {
   const [step, setStep] = useState({ i: 0, length: WORDS[0].length, deleting: false })
   useEffect(() => {
@@ -33,14 +33,13 @@ type Props = {
 }
 
 export function Hero({ box, question, onType, onAsk }: Props) {
-  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
   const video = useRef<HTMLVideoElement>(null)
   const word = useTypedWord(playing)
   const me = useMe()
 
   useEffect(() => {
     if (playing) video.current?.play().catch(() => {}) // a browser may block it: the poster stays
-    else video.current?.pause()
   }, [playing])
 
   return (
@@ -56,8 +55,10 @@ export function Hero({ box, question, onType, onAsk }: Props) {
           <img src="/logo.png" alt="" width="36" height="37" />
           know your corner
         </a>
-        {me?.name && <Link to="/chat" className="enter">Open chat</Link>}
-        {me?.login && !me.name && <a href="/api/auth/login" className="enter">Log in</a>}
+        <nav>
+          {me?.login && !me.name && <a href="/api/auth/login" className="enter">Log in</a>}
+          <Link to="/chat" className="pill">Open chat</Link>
+        </nav>
       </header>
 
       <div className="hero-text">
@@ -86,10 +87,6 @@ export function Hero({ box, question, onType, onAsk }: Props) {
           </button>
         </form>
       </div>
-
-      <button type="button" className="pause" onClick={() => setPlaying(!playing)}>
-        {playing ? 'Pause' : 'Play'}
-      </button>
     </section>
   )
 }

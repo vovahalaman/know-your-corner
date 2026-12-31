@@ -45,7 +45,7 @@ async function get<T>(...args: Parameters<typeof call>) {
   return result.ok ? result.data : undefined
 }
 
-export type Me = { name: string | null; login: boolean } // login: false when Google login is not set up
+export type Me = { name: string | null; picture: string | null; login: boolean } // login: false when Google login is not set up
 export type ChatTitle = { id: string; title: string }
 export type OldTurn = { question: string; text: string; places: Place[]; checked_contract: boolean }
 export type SavedPlace = { name: string; rent: { min: number; max: number } | null }
@@ -56,6 +56,9 @@ export const loadChat = (id: string) => call<OldTurn[]>(`/api/chats/${encodeURIC
 export const deleteChat = async (id: string) => (await call(`/api/chats/${id}`, 'DELETE')).ok
 export const listPlaces = () => get<SavedPlace[]>('/api/places')
 export const savePlace = (name: string, saved: boolean) => get<SavedPlace[]>('/api/places', 'POST', { name, saved })
+
+/** Everything saved for this user: chats, places and what the agent remembers. */
+export const deleteData = async () => (await call('/api/account', 'DELETE')).ok
 
 export async function logOut() {
   await call('/api/auth/logout', 'POST')

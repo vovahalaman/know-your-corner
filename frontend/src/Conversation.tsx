@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { AnswerText } from './AnswerText'
 import { ask, confirm, isPlace, loadChat, readContract, type Answer, type Contract, type OnProgress, type Place, type Report } from './api'
 import { Icon } from './Icon'
@@ -47,7 +47,8 @@ const MAX_PDF = 10 * 1024 * 1024 // bytes, the same limit as in Python
 const CONSENT =
   'To read your contract, I need to send it to Google Gemini. It may contain names, ID numbers and addresses, so black ' +
   'those out first if you can. Know Your Corner won’t save the file. The results (rent, dates, any problems and a short ' +
-  'summary of each clause, without names) stay in this chat for your questions. Continue?'
+  'summary of each clause, without names) stay in this page for your questions, and with Google for up to 7 days. ' +
+  '[Privacy](/privacy)\n\nContinue?'
 
 type Saving = {
   isSaved: (place: Place) => boolean
@@ -246,10 +247,6 @@ export function Conversation({ chatId, saved, name, onAnswer, isSaved, onSave }:
                 </span>
               </button>
             </div>
-            <p className="credit">
-              Journey times from <a href="https://transitous.org/sources/">Transitous</a>, map data ©{' '}
-              <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
-            </p>
           </div>
         ) : (
           <div className="col">
@@ -312,6 +309,7 @@ export function Conversation({ chatId, saved, name, onAnswer, isSaved, onSave }:
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
+            disabled={waiting}
             maxLength={4000}
             aria-label="Your question"
             autoComplete="off"
@@ -321,6 +319,9 @@ export function Conversation({ chatId, saved, name, onAnswer, isSaved, onSave }:
             <Icon name="send" width={2.6} />
           </button>
         </form>
+        <p className="ai-note">
+          You’re talking to an AI, so check what matters. <Link to="/privacy" target="_blank">Privacy</Link>
+        </p>
       </div>
     </>
   )

@@ -5,7 +5,7 @@ import { getMe, type Me } from './api'
 export function useMe() {
   const [me, setMe] = useState<Me>()
   useEffect(() => {
-    getMe().then(setMe)
+    getMe().then((me) => setMe(me && { ...me, name: me.name && me.name.split(' ')[0] })) // only the first name
   }, [])
   return me
 }

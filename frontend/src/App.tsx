@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { Footer } from './Footer'
 import { Hero } from './Hero'
 import { Questions } from './Questions'
 
@@ -25,18 +26,12 @@ export function App() {
 
       <section className="closing">
         <p>Find your corner before you land.</p>
-        <button type="button" className="pill" onClick={() => fillBox(question)}>
+        <button type="button" className="pill" onClick={openChat}>
           Ask your first question
         </button>
       </section>
 
-      <footer>
-        <p>A student project at NOVA IMS. Contract checks are not legal advice.</p>
-        <p>
-          Journey times from <a href="https://transitous.org/sources/">Transitous</a>, map data ©{' '}
-          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
-        </p>
-      </footer>
+      <Footer />
     </>
   )
 }

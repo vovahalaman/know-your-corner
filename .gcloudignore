@@ -1,0 +1,2 @@
+# What Google Cloud gets. Without this file it would skip everything in .gitignore, also the fonts.
+#!include:.dockerignore
