@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { logOut } from './api'
 import { Conversation } from './Conversation'
 import { Icon } from './Icon'
+import { useMe } from './useMe'
 import './chat.css'
 
 function Brand() {
@@ -16,6 +18,8 @@ function Brand() {
 export function Chat() {
   const [chat, setChat] = useState(0) // a new number gives a new, empty conversation
   const [menu, setMenu] = useState(false) // on small screens the sidebar opens as a menu
+  const me = useMe()
+  const [search] = useSearchParams()
   const menuButton = useRef<HTMLButtonElement>(null)
 
   function newChat() {
@@ -50,6 +54,15 @@ export function Chat() {
           <Icon name="plus" />
           New chat
         </button>
+        <div className="account">
+          {me?.name && (
+            <>
+              <span className="name" title={me.name}>{me.name}</span>
+              <button type="button" onClick={logOut}>Log out</button>
+            </>
+          )}
+          {me?.login && !me.name && <a href="/api/auth/login" className="new">Log in with Google</a>}
+        </div>
       </aside>
       <div className="veil" onClick={() => setMenu(false)} />
 
@@ -63,6 +76,9 @@ export function Chat() {
             <Icon name="plus" />
           </button>
         </div>
+        {search.get('login') === 'failed' && me && !me.name && (
+          <p className="notice" role="alert">Login didn’t work. <a href="/api/auth/login">Try again</a></p>
+        )}
         <Conversation key={chat} />
       </main>
     </div>

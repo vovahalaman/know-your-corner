@@ -7,6 +7,20 @@ type Progress = { tool?: string; text?: string }
 /** The agent may write "Anjos" for the place that the data calls "Anjos / Intendente". */
 export const isPlace = (place: Place, written: string) => [place.name, ...place.name.split(/ \/ | \(/)].includes(written)
 
+export type Me = { name: string | null; login: boolean } // login: false when Google login is not set up
+
+export async function getMe(): Promise<Me | undefined> {
+  try {
+    const response = await fetch('/api/me')
+    if (response.ok) return await response.json()
+  } catch {} // the page works without it, as for a guest
+}
+
+export async function logOut() {
+  await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {})
+  location.assign('/chat') // a fresh page, so nothing of this user stays on the screen
+}
+
 const FAILED = 'I couldn’t get an answer. Check your connection and try again.'
 
 /** Sends a question. Calls onProgress while the answer is being written, then returns it, or why it failed. */

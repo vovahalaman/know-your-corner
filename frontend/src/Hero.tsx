@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
+import { Link } from 'react-router'
+import { useMe } from './useMe'
 
 const WORDS = ['neighborhoods', 'rent', 'the commute', 'contracts', 'deposits', 'nightlife']
 
@@ -34,6 +36,7 @@ export function Hero({ box, question, onType, onAsk }: Props) {
   const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const video = useRef<HTMLVideoElement>(null)
   const word = useTypedWord(playing)
+  const me = useMe()
 
   useEffect(() => {
     if (playing) video.current?.play().catch(() => {}) // a browser may block it: the poster stays
@@ -53,6 +56,8 @@ export function Hero({ box, question, onType, onAsk }: Props) {
           <img src="/logo.png" alt="" width="36" height="37" />
           know your corner
         </a>
+        {me?.name && <Link to="/chat" className="enter">Open chat</Link>}
+        {me?.login && !me.name && <a href="/api/auth/login" className="enter">Log in</a>}
       </header>
 
       <div className="hero-text">

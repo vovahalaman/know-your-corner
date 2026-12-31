@@ -14,3 +14,7 @@ GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
 GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "eu")  # Interactions API: global, us or eu
 MODEL = "gemini-3.5-flash-lite"
 MONGO_URI = os.getenv("MONGO_URI")
+# Google login of the React page. Without these three, everyone is a guest.
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
+SESSION_SECRET = os.getenv("SESSION_SECRET")  # signs the login cookie: whoever knows it can log in as anyone

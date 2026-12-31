@@ -11,10 +11,12 @@ authors = [
 license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
+    "authlib>=1.9.11",
     "dotenv>=0.9.9",
     "fastapi>=0.169.1",
     "geopandas>=1.2.1",
     "google-genai>=2.34.0",
+    "itsdangerous>=2.2.0",
     "langfuse>=5.3.0",
     "pydantic>=2.14.2",
     "pymongo>=4.20.2",
