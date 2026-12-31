@@ -1,38 +1,74 @@
 // Every call to the Python server.
 
 export type Place = { name: string; lat: number; lon: number; kind: 'neighborhood' | 'campus' }
-export type Answer = { text: string; interaction_id: string | null; places: Place[] }
-type Progress = { tool?: string; text?: string }
+export type Answer = {
+  text: string
+  interaction_id: string | null
+  places: Place[]
+  pending?: string // set: text is a yes/no question, and this goes back to Python with the answer
+  saved?: boolean // only for a logged-in user
+}
+export type OnProgress = (progress: { tool?: string; text?: string }) => void
 
 /** The agent may write "Anjos" for the place that the data calls "Anjos / Intendente". */
-export const isPlace = (place: Place, written: string) => [place.name, ...place.name.split(/ \/ | \(/)].includes(written)
+export const isPlace = (place: { name: string }, written: string) => [place.name, ...place.name.split(/ \/ | \(/)].includes(written)
 
-export type Me = { name: string | null; login: boolean } // login: false when Google login is not set up
+type Result<T> = { ok: true; data: T } | { ok: false; status: number } // status 0: Python can't be reached
 
-export async function getMe(): Promise<Me | undefined> {
+async function call<T>(path: string, method = 'GET', body?: object): Promise<Result<T>> {
   try {
-    const response = await fetch('/api/me')
-    if (response.ok) return await response.json()
-  } catch {} // the page works without it, as for a guest
+    const response = await fetch(path, {
+      method,
+      headers: body && { 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+    })
+    if (!response.ok) return { ok: false, status: response.status }
+    return { ok: true, data: response.status === 204 ? undefined : await response.json() }
+  } catch {
+    return { ok: false, status: 0 }
+  }
 }
 
+/** Like call(), for when only the answer matters: undefined means it didn't work. */
+async function get<T>(...args: Parameters<typeof call>) {
+  const result = await call<T>(...args)
+  return result.ok ? result.data : undefined
+}
+
+export type Me = { name: string | null; login: boolean } // login: false when Google login is not set up
+export type ChatTitle = { id: string; title: string }
+export type OldTurn = { question: string; text: string; places: Place[] }
+export type SavedPlace = { name: string; rent: { min: number; max: number } | null }
+
+export const getMe = () => get<Me>('/api/me')
+export const listChats = () => get<ChatTitle[]>('/api/chats')
+export const loadChat = (id: string) => call<OldTurn[]>(`/api/chats/${encodeURIComponent(id)}`)
+export const deleteChat = async (id: string) => (await call(`/api/chats/${id}`, 'DELETE')).ok
+export const listPlaces = () => get<SavedPlace[]>('/api/places')
+export const savePlace = (name: string, saved: boolean) => get<SavedPlace[]>('/api/places', 'POST', { name, saved })
+
 export async function logOut() {
-  await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {})
+  await call('/api/auth/logout', 'POST')
   location.assign('/chat') // a fresh page, so nothing of this user stays on the screen
 }
 
 const FAILED = 'I couldn’t get an answer. Check your connection and try again.'
 
-/** Sends a question. Calls onProgress while the answer is being written, then returns it, or why it failed. */
-export async function ask(
-  question: { chat_id: string; text: string; interaction_id: string | null },
-  onProgress: (progress: Progress) => void,
-): Promise<Answer | { error: string }> {
+/** Sends a question. */
+export const ask = (question: { chat_id: string; text: string; interaction_id: string | null }, onProgress: OnProgress) =>
+  stream('/api/chat', question, onProgress)
+
+/** Answers a yes/no question from the agent. */
+export const confirm = (pending: string, approved: boolean, onProgress: OnProgress) =>
+  stream('/api/confirm', { pending, approved }, onProgress)
+
+/** Calls onProgress while the answer is being written, then returns it, or why it failed. */
+async function stream(path: string, body: object, onProgress: OnProgress): Promise<Answer | { error: string }> {
   try {
-    const response = await fetch('/api/chat', {
+    const response = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(question),
+      body: JSON.stringify(body),
     })
     if (!response.ok || !response.body) return { error: FAILED }
 

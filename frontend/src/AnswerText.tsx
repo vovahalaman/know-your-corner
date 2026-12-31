@@ -1,4 +1,5 @@
 import type { Root, RootContent } from 'hast'
+import type { ReactNode } from 'react'
 import Markdown from 'react-markdown'
 
 type Block = { kind: 'text' | 'sources'; text: string } | { kind: 'place'; name: string; facts: string[]; text: string }
@@ -57,9 +58,9 @@ function Formatted({ text }: { text: string }) {
   )
 }
 
-type Props = { text: string; writing: boolean; onPoint: (place?: string) => void }
+type Props = { text: string; writing: boolean; onPoint: (place?: string) => void; bookmark: (place: string) => ReactNode }
 
-export function AnswerText({ text, writing, onPoint }: Props) {
+export function AnswerText({ text, writing, onPoint, bookmark }: Props) {
   return toBlocks(writing ? text.replace(UNFINISHED, '') : text).map((block, i) =>
     block.kind === 'place' ? (
       <section key={i} className="place" onMouseEnter={() => onPoint(block.name)} onMouseLeave={() => onPoint()}>
@@ -68,6 +69,7 @@ export function AnswerText({ text, writing, onPoint }: Props) {
           <p className="facts">{block.facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
         </div>
         <Formatted text={block.text} />
+        {bookmark(block.name)}
       </section>
     ) : (
       <div key={i} className={block.kind}>

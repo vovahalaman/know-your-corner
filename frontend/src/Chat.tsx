@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
-import { logOut } from './api'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { listChats, listPlaces, savePlace, type ChatTitle, type SavedPlace } from './api'
 import { Conversation } from './Conversation'
+import { Dialog } from './Dialog'
 import { Icon } from './Icon'
+import { Sidebar } from './Sidebar'
 import { useMe } from './useMe'
 import './chat.css'
 
@@ -16,21 +18,51 @@ function Brand() {
 }
 
 export function Chat() {
-  const [chat, setChat] = useState(0) // a new number gives a new, empty conversation
   const [menu, setMenu] = useState(false) // on small screens the sidebar opens as a menu
   const me = useMe()
+  const [chats, setChats] = useState<ChatTitle[]>()
+  const [places, setPlaces] = useState<SavedPlace[]>()
+  const [failed, setFailed] = useState(false)
+  const [askLogin, setAskLogin] = useState(false)
   const [search] = useSearchParams()
+  const [notice, setNotice] = useState(search.get('login') === 'failed' ? 'Login didn’t work. Please try again.' : '')
   const menuButton = useRef<HTMLButtonElement>(null)
 
-  function newChat() {
-    setChat(chat + 1)
+  // /chat/<id> is a saved chat. A new one gets its id here, and its address once its first answer is saved.
+  const { id: savedId } = useParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [firstId] = useState(() => crypto.randomUUID())
+  const chatId: string = savedId ?? location.state?.id ?? firstId
+
+  function newChat(question?: string) {
+    navigate('/chat', { state: { id: crypto.randomUUID(), question } })
     setMenu(false)
+    setNotice('')
+  }
+
+  const user = me?.name
+  const refresh = useCallback(async () => {
+    if (!user) return
+    const [newChats, newPlaces] = await Promise.all([listChats(), listPlaces()])
+    if (newChats) setChats(newChats)
+    if (newPlaces) setPlaces(newPlaces)
+    setFailed(!newChats || !newPlaces)
+  }, [user])
+  useEffect(() => { refresh() }, [refresh])
+
+  async function toggleSaved(name: string) {
+    if (!user) return setAskLogin(true)
+    const list = await savePlace(name, !places?.some((p) => p.name === name))
+    if (list) setPlaces(list)
+    setNotice(list ? '' : 'Couldn’t update your saved places. Please try again.')
   }
 
   useEffect(() => {
     if (!menu) return
     const close = () => setMenu(false)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    // Escape closes only what is on top
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('dialog[open], :popover-open') && close()
     const wide = matchMedia('(min-width: 901px)')
     wide.addEventListener('change', close)
     addEventListener('keydown', onKey)
@@ -50,19 +82,16 @@ export function Chat() {
             <Icon name="close" size={22} />
           </button>
         </div>
-        <button type="button" className="new" onClick={newChat}>
-          <Icon name="plus" />
-          New chat
-        </button>
-        <div className="account">
-          {me?.name && (
-            <>
-              <span className="name" title={me.name}>{me.name}</span>
-              <button type="button" onClick={logOut}>Log out</button>
-            </>
-          )}
-          {me?.login && !me.name && <a href="/api/auth/login" className="new">Log in with Google</a>}
-        </div>
+        <Sidebar
+          me={me}
+          chats={chats}
+          places={places}
+          failed={failed}
+          current={chatId}
+          onNew={newChat}
+          onOpen={() => { setMenu(false); setNotice('') }}
+          onDeleted={(id) => { refresh(); if (id === chatId) newChat() }}
+        />
       </aside>
       <div className="veil" onClick={() => setMenu(false)} />
 
@@ -72,15 +101,28 @@ export function Chat() {
             <Icon name="menu" size={24} />
           </button>
           <Brand />
-          <button type="button" className="icon" aria-label="New chat" onClick={newChat}>
+          <button type="button" className="icon" aria-label="New chat" onClick={() => newChat()}>
             <Icon name="plus" />
           </button>
         </div>
-        {search.get('login') === 'failed' && me && !me.name && (
-          <p className="notice" role="alert">Login didn’t work. <a href="/api/auth/login">Try again</a></p>
-        )}
-        <Conversation key={chat} />
+        {notice && <p className="notice" role="alert">{notice}</p>}
+        <Conversation
+          key={chatId}
+          chatId={chatId}
+          saved={savedId !== undefined}
+          name={user?.split(' ')[0]}
+          onAnswer={refresh}
+          isSaved={(place) => places?.some((p) => p.name === place.name) ?? false}
+          onSave={me?.login ? toggleSaved : undefined}
+        />
       </main>
+
+      {askLogin && (
+        <Dialog title="Log in to save places" text="Logging in starts a new chat, because this one isn’t saved." onClose={() => setAskLogin(false)}>
+          <button type="button" className="chip" onClick={() => setAskLogin(false)}>Not now</button>
+          <a href="/api/auth/login" className="pill">Log in with Google</a>
+        </Dialog>
+      )}
     </div>
   )
 }

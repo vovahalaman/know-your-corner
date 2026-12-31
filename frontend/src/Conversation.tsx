@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { AnswerText } from './AnswerText'
-import { ask, type Place } from './api'
+import { ask, confirm, isPlace, loadChat, type Answer, type OnProgress, type Place } from './api'
 import { Icon } from './Icon'
 import { PlacesMap } from './PlacesMap'
 import { steadyText } from './steadyText'
@@ -12,6 +12,8 @@ type Turn = {
   text: string
   places: Place[]
   error?: string
+  pending?: string // the agent waits for a yes or no
+  unsaved?: boolean
   busy: boolean
 }
 
@@ -33,32 +35,62 @@ const STEPS: Record<string, string> = {
   get_contract_clauses: 'Looking through your contract',
 }
 
-function Reply({ turn }: { turn: Turn }) {
+type Saving = {
+  isSaved: (place: Place) => boolean
+  onSave?: (name: string) => void // missing: login is not set up, so nobody can save
+}
+
+function Reply({ turn, isSaved, onSave }: { turn: Turn } & Saving) {
   const [hot, setHot] = useState<string>() // the place the mouse is on
+  function bookmark(name: string) {
+    const place = turn.places.find((p) => p.kind === 'neighborhood' && isPlace(p, name))
+    return place && onSave && (
+      <button type="button" className="icon save" aria-label={`Save ${name}`} aria-pressed={isSaved(place)} onClick={() => onSave(place.name)}>
+        <Icon name="save" width={2} />
+      </button>
+    )
+  }
   return (
     <>
       <div className="reply" aria-live="polite" aria-busy={turn.busy}>
-        {turn.text && <AnswerText text={turn.text} writing={turn.busy} onPoint={setHot} />}
+        {turn.text && <AnswerText text={turn.text} writing={turn.busy} onPoint={setHot} bookmark={bookmark} />}
         {turn.error && <p>{turn.error}</p>}
+        {turn.unsaved && <p className="sources">Couldn’t save this answer to your chats.</p>}
       </div>
       {turn.places.length > 0 && <PlacesMap places={turn.places} hot={hot} />}
     </>
   )
 }
 
-export function Conversation() {
+type Props = {
+  chatId: string
+  saved: boolean // the chat is in the database, so its messages are loaded first
+  name?: string
+  onAnswer: () => void
+} & Saving
+
+const LOAD_PROBLEMS: Record<number, string> = {
+  401: 'Log in to open this chat.',
+  404: 'This chat doesn’t exist, or it belongs to another account.',
+  422: 'This chat doesn’t exist, or it belongs to another account.',
+}
+
+export function Conversation({ chatId, saved, name, onAnswer, isSaved, onSave }: Props) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [text, setText] = useState('')
-  const [chatId] = useState(() => crypto.randomUUID())
+  const [loading, setLoading] = useState(saved)
+  const [problem, setProblem] = useState('')
   const interactionId = useRef<string | null>(null)
   const lastTurn = useRef<HTMLElement>(null)
-  const busy = turns.at(-1)?.busy ?? false
+  const onScreen = useRef(true)
+  const waiting = Boolean(turns.at(-1)?.pending)
+  const busy = loading || Boolean(problem) || waiting || (turns.at(-1)?.busy ?? false)
 
-  async function send(question: string, before = turns) {
+  async function run(question: string, before: Turn[], start: (onProgress: OnProgress) => Promise<Answer | { error: string }>) {
     const change = (part: Partial<Turn>) => setTurns((all) => [...all.slice(0, -1), { ...all.at(-1)!, ...part }])
     setTurns([...before, { question, status: 'Thinking', text: '', places: [], busy: true }])
     const writer = steadyText((shown) => change({ status: undefined, text: shown }))
-    const answer = await ask({ chat_id: chatId, text: question, interaction_id: interactionId.current }, (progress) => {
+    const answer = await start((progress) => {
       if (progress.text) return writer.write(progress.text)
       writer.stop()
       change({ status: STEPS[progress.tool!] ?? 'Looking things up', text: '' })
@@ -69,8 +101,35 @@ export function Conversation() {
     }
     interactionId.current = answer.interaction_id
     await writer.finish(answer.text)
-    change({ busy: false, places: answer.places })
+    change({ busy: false, places: answer.places, pending: answer.pending, unsaved: answer.saved === false })
+    onAnswer()
+    // Now the chat has its own address, so a reload opens it again.
+    if (answer.saved && onScreen.current) navigate(`/chat/${chatId}`, { replace: true })
   }
+
+  const send = (question: string, before = turns) =>
+    run(question, before, (onProgress) => ask({ chat_id: chatId, text: question, interaction_id: interactionId.current }, onProgress))
+
+  const decide = (turn: Turn, approved: boolean) =>
+    run(turn.question, turns.slice(0, -1), (onProgress) => confirm(turn.pending!, approved, onProgress))
+
+  useEffect(() => {
+    onScreen.current = true
+    return () => { onScreen.current = false }
+  }, [])
+
+  async function load() {
+    setLoading(true)
+    setProblem('')
+    const result = await loadChat(chatId)
+    if (!onScreen.current) return
+    setLoading(false)
+    if (!result.ok) return setProblem(LOAD_PROBLEMS[result.status] ?? 'Couldn’t open this chat. Check your connection.')
+    opened.current = true
+    setTurns(result.data.map((turn) => ({ ...turn, busy: false })))
+  }
+  const opened = useRef(false) // an opened chat starts at its last answer, without scrolling through the others
+  useEffect(() => { if (saved) load() }, [])
 
   // A question typed on the homepage is asked once, and not again after a reload.
   const location = useLocation()
@@ -80,14 +139,15 @@ export function Conversation() {
     const question = location.state?.question
     if (!question || sentFirst.current) return
     sentFirst.current = true
-    navigate('/chat', { replace: true })
+    navigate('/chat', { replace: true, state: { id: chatId } })
     send(question)
   }, [])
 
   // Each new question moves to the top, so its answer is read from the first line.
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (turns.length) lastTurn.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+    if (turns.length) lastTurn.current?.scrollIntoView({ behavior: still || opened.current ? 'auto' : 'smooth' })
+    if (turns.length) opened.current = false
   }, [turns.length])
 
   function submit(e: FormEvent) {
@@ -101,9 +161,15 @@ export function Conversation() {
   return (
     <>
       <div className="scroll">
-        {turns.length === 0 ? (
+        {loading || problem ? (
+          <div className="col turn">
+            <p role="status">{loading && <span className="step"><span>Opening the chat</span></span>}</p>
+            {problem && <p role="alert">{problem}</p>}
+            {problem.startsWith('Couldn’t') && <button type="button" className="chip" onClick={load}>Try again</button>}
+          </div>
+        ) : turns.length === 0 ? (
           <div className="col start">
-            <h1>Welcome!</h1>
+            <h1>Welcome{name && `, ${name}`}!</h1>
             <div className="starters">
               <button type="button" className="starter" onClick={() => send('Help me find a neighborhood.')}>
                 <span className="pic" aria-hidden="true">
@@ -133,7 +199,13 @@ export function Conversation() {
                   <p role="status">
                     {turn.status && <span className="step"><span>{turn.status}</span></span>}
                   </p>
-                  <Reply turn={turn} />
+                  <Reply turn={turn} isSaved={isSaved} onSave={onSave} />
+                  {last && turn.pending && (
+                    <div className="choices">
+                      <button type="button" className="pill" onClick={() => decide(turn, true)}>Yes</button>
+                      <button type="button" className="chip" onClick={() => decide(turn, false)}>No</button>
+                    </div>
+                  )}
                   {last && turn.error && (
                     <button type="button" className="chip" onClick={() => send(turn.question, turns.slice(0, -1))}>
                       Try again
@@ -166,7 +238,7 @@ export function Conversation() {
             maxLength={4000}
             aria-label="Your question"
             autoComplete="off"
-            placeholder="Ask about living in Lisbon"
+            placeholder={waiting ? 'Answer yes or no first' : 'Ask about living in Lisbon'}
           />
           <button aria-label="Ask" disabled={busy}>
             <Icon name="send" width={2.6} />

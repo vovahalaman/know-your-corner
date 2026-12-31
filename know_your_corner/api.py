@@ -7,17 +7,20 @@ import json
 import logging
 import secrets
 from collections.abc import Callable, Iterator
+from dataclasses import asdict
 from queue import SimpleQueue
 from threading import Thread
+from typing import Annotated, Any
 from uuid import UUID
 
 from authlib.integrations.starlette_client import OAuth, OAuthError
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse, StreamingResponse
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
+from itsdangerous import BadSignature, URLSafeSerializer
 from pydantic import BaseModel, Field
 from starlette.middleware.sessions import SessionMiddleware
 
-from know_your_corner import agent, config
+from know_your_corner import agent, config, db, llm, tools
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="Know Your Corner")
@@ -25,7 +28,8 @@ app = FastAPI(title="Know Your Corner")
 LOGIN = all((config.GOOGLE_CLIENT_ID, config.GOOGLE_CLIENT_SECRET, config.SESSION_SECRET))
 # The cookie is signed: a visitor can read it but not change it. So it holds only the user's id and name.
 # shortcut: the cookie also travels over plain http, set https_only=True before this goes online
-app.add_middleware(SessionMiddleware, secret_key=config.SESSION_SECRET or secrets.token_hex(), same_site="lax")
+SECRET = config.SESSION_SECRET or secrets.token_hex()
+app.add_middleware(SessionMiddleware, secret_key=SECRET, same_site="lax")
 oauth = OAuth()
 oauth.register(
     "google",
@@ -69,24 +73,74 @@ def logout(request: Request) -> None:
     request.session.clear()
 
 
-def _events(run: Callable[..., agent.Turn]) -> Iterator[str]:
-    """Runs a turn and yields one line of JSON per event: {"tool"}, {"text"} so far, then {"done"} or {"error"}."""
+def _user_id(request: Request) -> str | None:
+    return request.session.get("user", {}).get("id")
+
+
+def _logged_in(user_id: Annotated[str | None, Depends(_user_id)]) -> str:
+    if user_id is None:
+        raise HTTPException(401, "Log in first")
+    return user_id
+
+
+# Always from the cookie, never from the page, so nobody can ask for another user's data.
+Visitor = Annotated[str | None, Depends(_user_id)]  # None: a guest
+User = Annotated[str, Depends(_logged_in)]
+
+
+def _database_down(request: Request, e: Exception) -> JSONResponse:
+    log.error("database failed", exc_info=e)
+    return JSONResponse({"detail": "The database can't be reached"}, 503)
+
+
+for error in db.Error:
+    app.add_exception_handler(error, _database_down)
+
+
+# Chats
+
+
+# A yes/no question waits in the page, not on the server. It is signed, so the page can't change what a yes does.
+pending_box = URLSafeSerializer(SECRET, salt="pending")
+
+
+def _finished(turn: agent.Turn, user_id: str | None, chat_id: str, question: str) -> dict[str, Any]:
+    """The last event of a turn. Saves the turn for a logged-in user."""
+    if not turn.ok:
+        return {"error": turn.text}
+    answer = {"text": turn.text, "interaction_id": turn.interaction_id, "places": turn.places}
+    if turn.pending:
+        answer["pending"] = pending_box.dumps([user_id, chat_id, question, asdict(turn.pending)])
+    elif user_id:
+        try:
+            db.save_turn(user_id, chat_id, question, turn.text, turn.places)
+            answer["saved"] = True
+        except db.Error:
+            log.exception("could not save the turn")
+            answer["saved"] = False
+    return {"done": answer}
+
+
+def _stream(run: Callable[..., agent.Turn], user_id: str | None, chat_id: str, question: str) -> StreamingResponse:
+    """Runs a turn and sends one line of JSON per event: {"tool"}, {"text"} so far, then {"done"} or {"error"}."""
     events: SimpleQueue = SimpleQueue()
 
     def work() -> None:
         try:
             turn = run(on_tool=lambda name: events.put({"tool": name}), on_text=lambda text: events.put({"text": text}))
-            answer = {"text": turn.text, "interaction_id": turn.interaction_id, "places": turn.places}
-            events.put({"done": answer} if turn.ok else {"error": turn.text})
+            events.put(_finished(turn, user_id, chat_id, question))
         except Exception:
             log.exception("turn failed")
             events.put({"error": agent.FALLBACK})
         finally:
             events.put(None)
 
-    Thread(target=work).start()  # its own thread, so a closed browser tab doesn't stop the turn halfway
-    for event in iter(events.get, None):
-        yield json.dumps(event, ensure_ascii=False) + "\n"
+    def lines() -> Iterator[str]:
+        Thread(target=work).start()  # its own thread, so a closed browser tab doesn't stop the turn halfway
+        for event in iter(events.get, None):
+            yield json.dumps(event, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(lines(), media_type="application/x-ndjson")
 
 
 class Question(BaseModel):
@@ -95,10 +149,86 @@ class Question(BaseModel):
     interaction_id: str | None = None  # from the previous answer, so the agent remembers the chat
 
 
-# shortcut: the agent treats everyone as a guest until chats are saved, and there is no limit on questions, add a limit before this goes online
+# shortcut: there is no limit on questions, add one before this goes online
 @app.post("/api/chat")
-def chat(q: Question) -> StreamingResponse:
-    def run(**callbacks) -> agent.Turn:
-        return agent.handle(q.text, q.interaction_id, session_id=str(q.chat_id), **callbacks)
+def chat(q: Question, user_id: Visitor) -> StreamingResponse:
+    history = []
+    if user_id and not q.interaction_id:  # a reopened chat: the model gets the earlier messages as text
+        try:
+            history = db.load_chat(user_id, str(q.chat_id))
+        except db.Error:  # the chat still works, just without memory
+            log.exception("could not load the history")
 
-    return StreamingResponse(_events(run), media_type="application/x-ndjson")
+    def run(**callbacks) -> agent.Turn:
+        return agent.handle(q.text, q.interaction_id, history=history, user_id=user_id, session_id=str(q.chat_id), **callbacks)
+
+    return _stream(run, user_id, str(q.chat_id), q.text)
+
+
+class Decision(BaseModel):
+    pending: str
+    approved: bool
+
+
+@app.post("/api/confirm")
+def confirm(d: Decision, user_id: User) -> StreamingResponse:
+    """The user's yes or no to a question from the agent."""
+    try:
+        asked_user, chat_id, question, data = pending_box.loads(d.pending)
+    except BadSignature:
+        raise HTTPException(400, "Unknown question")
+    if asked_user != user_id:
+        raise HTTPException(400, "Unknown question")
+    pending = agent.Pending(**data | {"calls": [llm.ToolCall(**call) for call in data["calls"]]})
+
+    def run(**callbacks) -> agent.Turn:
+        return agent.confirm(pending, d.approved, user_id, **callbacks)
+
+    return _stream(run, user_id, chat_id, question)
+
+
+@app.get("/api/chats")
+def list_chats(user_id: User) -> list[dict[str, str]]:
+    return [{"id": c["_id"], "title": c["title"]} for c in db.list_chats(user_id)]
+
+
+@app.get("/api/chats/{chat_id}")
+def load_chat(chat_id: UUID, user_id: User) -> list[dict[str, Any]]:
+    messages = db.load_chat(user_id, str(chat_id))
+    if not messages:
+        raise HTTPException(404, "No such chat")
+    return [{"question": q["content"], "text": a["content"], "places": a.get("places", [])}
+            for q, a in zip(messages[::2], messages[1::2])]
+
+
+@app.delete("/api/chats/{chat_id}", status_code=204)
+def delete_chat(chat_id: UUID, user_id: User) -> None:
+    db.delete_chat(user_id, str(chat_id))
+
+
+# Saved places
+
+
+def _tool(name: str, args: dict[str, Any], user_id: str) -> dict[str, Any]:
+    result = tools.run_tool(name, args, user_id, confirmed=True)  # the click on the bookmark is the yes
+    if "error" in result:
+        log.warning("%s: %s", name, result["error"])
+        raise HTTPException(400, "That didn't work")
+    return result
+
+
+@app.get("/api/places")
+def list_places(user_id: User) -> list[dict[str, Any]]:
+    return [{"name": p["name"], "rent": p.get("rent_room")} for p in _tool("get_shortlist", {}, user_id)["shortlist"]]
+
+
+class SavedPlace(BaseModel):
+    name: str
+    saved: bool
+
+
+@app.post("/api/places")
+def save_place(p: SavedPlace, user_id: User) -> list[dict[str, Any]]:
+    """Saves or removes a place. Returns the new list."""
+    _tool("save_to_shortlist" if p.saved else "remove_from_shortlist", {"neighborhood": p.name}, user_id)
+    return list_places(user_id)
