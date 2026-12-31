@@ -11,11 +11,14 @@ from dataclasses import dataclass
 from typing import Any
 
 from know_your_corner import db, llm, prompts, store, tools, tracing
+from know_your_corner.contract import card
 from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
 
 MAX_ROUNDS = 8
+# The longest real chat had 17 questions and 22,000 tokens. Longer ones start over (api.py); one turn may use twice this.
+MAX_CHAT_TOKENS = 40_000
 
 OnTool = Callable[[str], None] | None  # called with a tool's name just before it runs
 OnText = Callable[[str], None] | None  # called with the answer's text so far, as it arrives
@@ -41,6 +44,8 @@ class Turn:
     ok: bool
     pending: Pending | None = None  # set: text is a yes/no question, nothing has been deleted yet
     places: tuple[dict[str, Any], ...] = ()  # pins for a map: {"name", "lat", "lon", "kind": "neighborhood" | "campus"}
+    report: dict[str, Any] | None = None  # the contract was checked: contract.card(), shown under the answer. Not sent to Langfuse
+    tokens: int = 0  # length of the chat with this turn
 
 
 MAX_PLACES = 5
@@ -83,16 +88,18 @@ def handle(
     contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
+    name: str | None = None,
 ) -> Turn:
     """history: earlier messages the model doesn't have, for a chat reopened without an interaction id.
 
     user_id: the logged-in user, or None for a guest. It never reaches the model.
     session_id: groups a conversation's turns in Langfuse. It never reaches the model.
     contract: what Gemini read from the contract the user attached; analyse_contract checks it. Not sent to Langfuse.
+    name: the logged-in user's name. The model gets the first word of it.
     """
     with tracing.propagate_attributes(session_id=session_id, trace_name="chat-turn"):
         turn = _run(prompts.wrap_message(user_text, history), previous_interaction_id, previous_interaction_id, user_id,
-                    contract, on_tool, on_text)
+                    contract, on_tool, on_text, name)
     tracing.langfuse.update_current_span(
         input=user_text,
         output=turn.text,
@@ -102,9 +109,10 @@ def handle(
     return turn
 
 
+@tracing.observe(name="confirm-turn", as_type="agent", capture_input=False, capture_output=False)
 def confirm(
     pending: Pending, approved: bool, user_id: str | None, contract: Contract | None = None,
-    on_tool: OnTool = None, on_text: OnText = None,
+    on_tool: OnTool = None, on_text: OnText = None, session_id: str | None = None, name: str | None = None,
 ) -> Turn:
     """Continue a paused turn after the user answered yes or no."""
     declined = {"declined": "The user said no. Nothing was changed."}
@@ -112,7 +120,8 @@ def confirm(
         _function_result(c, tools.run_tool(c.name, c.arguments, user_id, confirmed=True) if approved else declined)
         for c in pending.calls
     ]
-    return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text)
+    with tracing.propagate_attributes(session_id=session_id, trace_name="confirm-turn"):
+        return _run(results, pending.interaction_id, pending.previous_interaction_id, user_id, contract, on_tool, on_text, name)
 
 
 def _profile(user_id: str | None) -> dict[str, Any] | None:
@@ -133,12 +142,14 @@ def _run(
     contract: Contract | None = None,
     on_tool: OnTool = None,
     on_text: OnText = None,
+    name: str | None = None,
 ) -> Turn:
     profile = _profile(user_id)
     system_instruction = prompts.system_instruction(profile)
     # pinned on the map: the saved campus, unless a tool names another this turn; saved as "Name (Institution)"
     saved = (profile or {}).get("campus")
     campus = next((c.name for c in store.campuses() if saved == f"{c.name} ({c.institution})"), None)
+    report = None
     for _ in range(MAX_ROUNDS):
         try:
             reply = llm.send(
@@ -147,10 +158,15 @@ def _run(
                 tools=tools.declarations(user_id),
                 previous_interaction_id=interaction_id,
                 on_text=on_text,
+                about_name=prompts.about_name(name),
             )
         except Exception:
             log.exception("model request failed")
             return Turn(FALLBACK, previous_interaction_id, ok=False)
+
+        if reply.calls and reply.tokens > 2 * MAX_CHAT_TOKENS:
+            log.warning("stopped at %d tokens", reply.tokens)
+            return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)
 
         if reply.calls:
             input, waiting, questions = [], [], []
@@ -161,6 +177,8 @@ def _run(
                     result = tools.run_tool(call.name, call.arguments, user_id, contract=contract)
                     logged = "[not logged]" if call.name in llm.PRIVATE_TOOLS and "error" not in result else result
                     obs.update(output=logged, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
+                if call.name == "analyse_contract" and "error" not in result:
+                    report = card(contract)
                 if isinstance(result.get("campus"), str):
                     campus = result["campus"]
                 if "needs_confirmation" in result:
@@ -171,14 +189,15 @@ def _run(
             interaction_id = reply.interaction_id
             if waiting:
                 pending = Pending(interaction_id, previous_interaction_id, input, waiting)
-                return Turn(" ".join(questions), previous_interaction_id, ok=True, pending=pending)
+                return Turn(" ".join(questions), previous_interaction_id, ok=True, pending=pending, tokens=reply.tokens)
             continue
 
         if reply.status != "completed" or not reply.text.strip():
             log.warning("unusable reply: status=%s, text length=%d", reply.status, len(reply.text))
             return Turn(FALLBACK, previous_interaction_id, ok=False)
 
-        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus))
+        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus), report=report,
+                    tokens=reply.tokens)
 
     log.warning("stopped after %d rounds", MAX_ROUNDS)
     return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)

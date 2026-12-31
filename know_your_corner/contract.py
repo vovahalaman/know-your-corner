@@ -256,6 +256,7 @@ def facts_from(c: Contract) -> dict:
         "tenant_exit_notice_days": c.tenant_notice_days,
         "tenant_nonrenewal_notice_days": c.tenant_nonrenewal_notice_days,
         "landlord_nonrenewal_notice_days": c.landlord_nonrenewal_notice_days,
+        "renews": c.renews is not False,  # by law a lease renews unless it says otherwise
         "rent_increase_percent_per_year": c.rent_increase_percent_per_year,
         "landlord_is_owner": c.landlord_is_owner,
         "sublet_written_authorization": c.sublet_written_authorization,
@@ -267,14 +268,12 @@ def facts_from(c: Contract) -> dict:
 # Check + report
 # ======================================================================
 
-def _line(r: dict) -> str:
-    action = f" {r['what_to_do']}" if r["what_to_do"] else ""
-    source = f" ({r['source']})" if r["source"] else ""
-    return f"{r['problem']}{action}{source}"
+def _finding(text: str, action: str | None = None, source: str | None = None) -> dict:
+    return {"text": text, "action": action, "source": source}
 
 
-def check(c: Contract, lang: str = "en") -> dict[str, list[str]]:
-    """Findings by group:
+def findings(c: Contract, lang: str = "en") -> dict[str, list]:
+    """What the check found, by group. unchecked holds plain names, the others hold _finding()s:
     over_limit  breaks a mandatory legal limit (code)
     ask         worth asking the landlord (code)
     ai_spotted  clauses Gemini thinks are risky; the student should verify
@@ -284,42 +283,65 @@ def check(c: Contract, lang: str = "en") -> dict[str, list[str]]:
 
     for r in check_rules(facts_from(c), store.contract_rules(), lang):
         if r["status"] in ("over_limit", "ask"):
-            out[r["status"]].append(_line(r))
+            out[r["status"]].append(_finding(r["problem"], r["what_to_do"], r["source"]))
         elif r["status"] == "unchecked":
             out["unchecked"].append(r["label"])
 
     for field, text in MISSING.items():
         value = getattr(c, field, None)
         if value is False:
-            out["ask"].append(text)
+            out["ask"].append(_finding(text))
         elif value is None:
             out["unchecked"].append(MISSING_LABELS[field])
+    # Gemini missed real differences and reported false ones, so the report doesn't claim to have compared them.
+    if c.two_language_versions:
+        out["ask"].append(_finding("The contract is in two languages, and I can't check that both say the same.",
+                                   "Compare them, and ask which version counts."))
 
-    out["ai_spotted"] += [f"{_clause(f.clause)} {RED_FLAGS[f.kind]}."
-                          for f in c.red_flags if f.kind in RED_FLAGS]
-    out["ai_spotted"] += [f"{_clause(d.clause)}: the two language versions say different things about "
-                          f"{d.topic}. Ask which version counts." for d in c.version_differences]
+    for clause in c.clauses:
+        name = _clause(clause.number)
+        out["ai_spotted"] += [_finding(f"{name} {RED_FLAGS[kind]}.") for kind in dict.fromkeys(clause.risks)]
     return out
+
+
+def check(c: Contract, lang: str = "en") -> dict[str, list[str]]:
+    """findings() as plain sentences."""
+    def line(f: dict) -> str:
+        return " ".join(filter(None, (f["text"], f["action"], f["source"] and f"({f['source']})")))
+
+    return {group: items if group == "unchecked" else [line(f) for f in items]
+            for group, items in findings(c, lang).items()}
+
+
+def main_facts(c: Contract) -> dict[str, str]:
+    """Rent, dates and so on, as the student reads them. Leaves out what the contract doesn't state."""
+    facts = {}
+    if c.monthly_rent:
+        facts["Rent"] = f"{_eur(c.monthly_rent)} a month"
+    if c.deposit is not None:
+        facts["Deposit"] = _eur(c.deposit)
+    if c.bills_included is not None:
+        limit = f" up to {_eur(c.bills_limit)} a month" if c.bills_limit and c.bills_limit > 0 else ""
+        facts["Bills"] = f"Included{limit}" if c.bills_included else "Not included"
+    for label, value in (("Start", to_date(c.start_date)), ("End", to_date(c.end_date))):
+        if value:
+            facts[label] = f"{value.day} {value:%b %Y}"
+    if c.tenant_notice_days is not None:
+        facts["Notice to leave early"] = f"{c.tenant_notice_days} days"
+    return facts
+
+
+def card(c: Contract) -> dict:
+    """The report in parts, for the web page. report() is the same as text."""
+    checked = to_date(store.contract_rules()["_meta"]["checked_on"])
+    return {"facts": main_facts(c), **findings(c), "checked_on": f"{checked.day} {checked:%B %Y}"}
 
 
 def report(c: Contract, lang: str = "en") -> str:
     found = check(c, lang)
     meta = store.contract_rules()["_meta"]
-
-    facts = []
-    if c.monthly_rent:
-        facts.append(f"{_eur(c.monthly_rent)} a month")
-    if c.deposit is not None:
-        facts.append(f"deposit {_eur(c.deposit)}")
-    start, end = to_date(c.start_date), to_date(c.end_date)
-    if start and end:
-        facts.append(f"{start.day} {start:%b %Y} to {end.day} {end:%b %Y}")
-    if c.bills_included is not None:
-        facts.append("bills included" if c.bills_included else "bills not included")
-    if c.tenant_notice_days is not None:
-        facts.append(f"{c.tenant_notice_days} days' notice to leave early")
-
-    lines = [f"**Your contract:** {' · '.join(facts) or 'the main facts are not stated'}", ""]
+    facts = " · ".join(f"{label}: {value}" for label, value in main_facts(c).items())
+    lines = [f"**Your contract:** {facts or 'the main facts are not stated'}", ""]
     sections = [
         ("over_limit", "**🔴 Goes over a legal limit**"),
         ("ask", "**🟡 Ask your landlord**"),

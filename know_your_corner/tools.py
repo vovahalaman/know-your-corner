@@ -253,14 +253,15 @@ def analyse_contract(args: NoArgs, c: Contract) -> dict[str, Any]:
     return {"report": contract.report(c)}
 
 
-MAX_CLAUSE = 500  # characters: one runaway summary can't flood the model
+MAX_CLAUSE = 4000  # characters: one runaway summary can't flood the model, and a list of fines still fits
 
 
 def get_contract_clauses(args: NoArgs, c: Contract) -> dict[str, Any]:
     if not c.clauses:
         return {"error": "No clauses were read from this contract. Tell the user to check the PDF themselves."}
     return {"clauses": [{"clause": cl.number, "title": cl.title[:80], "summary": cl.summary[:MAX_CLAUSE]}
-                        for cl in c.clauses]}
+                        for cl in c.clauses],
+            "price_list": [line[:200] for line in c.price_list]}
 
 
 # Tools that delete something -> the question the app asks the user first. run_tool() enforces it.
@@ -378,7 +379,7 @@ TOOLS: dict[str, Tool] = {
         needs_contract=True,
     ),
     "get_contract_clauses": Tool(
-        "Summaries of every clause in the contract the user attached, to answer what it says about something.",
+        "Summaries of every clause in the contract the user attached, and its price list or fines, to answer what it says about something.",
         NoArgs,
         get_contract_clauses,
         needs_contract=True,

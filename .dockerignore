@@ -1,0 +1,12 @@
+# Not needed online, or secret (.env). The woff2 fonts are not listed: they have to go along.
+.*
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/public/fonts/*.ttf
+data/gtfs_pt
+data/lisbon_map
+evals
+reports
+research_notes
+scripts

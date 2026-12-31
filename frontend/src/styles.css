@@ -1,0 +1,131 @@
+@font-face { font-family: 'Gotham Pro'; font-weight: 400; font-display: swap; src: url('/fonts/gothampro.woff2') format('woff2'); }
+@font-face { font-family: 'Gotham Pro'; font-weight: 500; font-display: swap; src: url('/fonts/gothampro_medium.woff2') format('woff2'); }
+@font-face { font-family: 'Gotham Pro'; font-weight: 700; font-display: swap; src: url('/fonts/gothampro_bold.woff2') format('woff2'); }
+
+:root {
+  --side: clamp(20px, 3vw, 40px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+html:has(.hero) { background: #000; overscroll-behavior-y: none; } /* no white line or white bounce around the video */
+body { margin: 0; background: #fff; color: #000; font-family: 'Gotham Pro', Montserrat, system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.pill { min-height: 48px; padding: 0 20px; border-radius: 999px; background: #000; color: #fff; font-weight: 500; font-size: 16px; }
+.pill:focus-visible { outline-color: #000; }
+a.pill { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+
+/* Every button in the app fades a bit under the mouse. Not on touch screens, where it would stay faded after a tap. */
+.pill, .chip, .icon, .new, .enter, .ask button, .menu :is(button, a), footer a { transition: opacity .2s; }
+@media (hover: hover) {
+  :is(.pill, .chip, .icon, .new, .enter, .ask button, .menu :is(button, a), footer a):not(:disabled):hover { opacity: .7; }
+}
+
+/* Hero */
+.hero { position: relative; display: flex; align-items: center; justify-content: center; height: 100vh; height: calc(100svh + 1px); min-height: 600px; overflow: hidden; background: #000; color: #fff; }
+.hero video, .shade { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; }
+.shade { background: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.38) 18%, rgba(0,0,0,.38) 84%, rgba(0,0,0,.62)); }
+.hero header { display: flex; justify-content: space-between; gap: 20px; position: absolute; top: 0; left: 0; right: 0; padding: 16px var(--side); }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; }
+.enter { display: inline-flex; align-items: center; white-space: nowrap; min-height: 48px; font-weight: 500; font-size: 17px; text-decoration: none; }
+.hero nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 24px); }
+.hero .pill { background: #fff; color: #000; }
+.hero .pill:focus-visible { outline-color: #fff; }
+.hero-text { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 20px; text-align: center; }
+.hero h1 { font-weight: 700; font-size: clamp(min(44px, 11.4vw), 9.6vw, 144px); line-height: .98; letter-spacing: -.045em; }
+.hero h1 > span { display: block; }
+.typed { white-space: nowrap; }
+.caret { display: inline-block; width: .07em; height: .78em; margin-left: .05em; background: #fff; vertical-align: -.06em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-text > p { margin-top: clamp(20px, 2.4vw, 32px); max-width: 28em; font-weight: 500; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; text-wrap: balance; text-shadow: 0 0 14px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.35); } /* readable over the bright shots */
+.ask { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 600px; margin-top: clamp(28px, 3vw, 44px); padding: 8px 8px 8px clamp(20px, 6vw, 28px); border-radius: 999px; background: #fff; color: #000; }
+.ask input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; }
+.ask input:focus-visible { outline: 0; }
+.ask input::placeholder { color: #595959; opacity: 1; letter-spacing: -.02em; }
+.ask button { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #000; color: #fff; }
+
+/* Questions. Phones: the answer unfolds under its question. */
+.questions { max-width: 1360px; margin: 0 auto; padding: clamp(80px, 10vw, 152px) var(--side); }
+.questions h2 { margin-bottom: clamp(20px, 2.4vw, 36px); font-weight: 700; font-size: clamp(20px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -.035em; }
+.questions h3 { font: inherit; }
+.pick { min-height: 52px; color: #767676; font-weight: 700; font-size: clamp(min(26px, 6.6vw), 3.9vw, 56px); line-height: 1.05; letter-spacing: -.045em; text-align: left; transform-origin: 0 50%; transition: transform .45s var(--ease), color .3s; }
+.pick:hover, .on .pick { color: #000; }
+.on .pick { transform: scale(1.15); }
+.answer { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .45s var(--ease), opacity .3s, visibility .45s; }
+.on .answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.clip { min-height: 0; overflow: hidden; margin: 0 -20px; padding: 0 20px; }
+.card { display: flex; flex-direction: column; align-items: flex-start; margin: 8px 0 30px; padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 0 1px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.1); }
+.card-title { font-weight: 700; font-size: clamp(22px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -.04em; }
+.card-detail { margin: 10px 0 20px; max-width: 24em; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.card .pill { margin-top: auto; }
+.shell { display: none; }
+
+/* Wide screens: one card that never moves. Only the text inside it changes. */
+@media (min-width: 1000px) {
+  .stage { position: relative; }
+  .pick { min-height: 80px; }
+  .on .pick { transform: scale(1.2); }
+  .shell, .answer { position: absolute; top: 0; bottom: 0; right: 0; width: clamp(320px, 31vw, 440px); }
+  .shell { display: block; border-radius: 28px; background: #fff; box-shadow: 0 0 1px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.05), 0 20px 48px rgba(0,0,0,.14); }
+  .answer { display: block; transform: translateY(10px); transition: opacity .15s, transform 0s .15s, visibility 0s .15s; }
+  .on .answer { transform: none; transition: opacity .35s .12s, transform .5s var(--ease) .12s, visibility 0s; }
+  .clip { height: 100%; margin: 0; padding: 0; overflow: visible; }
+  .card { height: 100%; margin: 0; padding: clamp(28px, 2.6vw, 38px); background: none; box-shadow: none; }
+}
+
+/* End of the page */
+.closing { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 0 var(--side) clamp(80px, 10vw, 152px); text-align: center; }
+.closing p { max-width: 17em; font-weight: 700; font-size: clamp(30px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.closing .pill { min-height: 54px; padding: 0 30px; font-size: 17px; }
+footer { background: #f5f5f5; font-size: 15px; line-height: 1.6; }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 40px clamp(24px, 4vw, 64px); max-width: 1360px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) var(--side) 32px; }
+.foot-about p { max-width: 24em; margin-top: 12px; }
+footer .brand { min-height: 0; }
+footer h2 { margin-bottom: 8px; font-weight: 700; font-size: 15px; }
+footer nav a { display: inline-block; padding: 6px 0; font-weight: 500; }
+footer nav li:first-child a { padding-top: 0; }
+footer a:not(.brand, p a) { text-decoration: none; }
+footer, .legal-page { overflow-wrap: break-word; }
+.foot > :not(.foot-about, nav) p { color: #595959; }
+.foot-end { grid-column: 1 / -1; font-size: 14px; }
+
+/* Privacy and terms */
+.legal-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--side); }
+.legal-page { max-width: 760px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) 20px clamp(72px, 9vw, 128px); font-size: 17px; line-height: 1.6; }
+/* the margin takes away the empty space the font has before a big P */
+.legal-page h1 { margin-left: -.06em; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -.045em; }
+.legal-page h2 { margin: 48px 0 12px; font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -.035em; }
+.legal-page p + p, .legal-page ul + p, .legal-page table + p { margin-top: 14px; }
+.legal-page ul { padding-left: 1.2em; list-style: disc; }
+.legal-page li + li { margin-top: 8px; }
+.legal-page .updated { margin-top: 14px; color: #595959; font-size: 15px; }
+.legal-page .lead { margin-top: 32px; font-weight: 500; font-size: 20px; line-height: 1.5; }
+.legal-page table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.legal-page :is(th, td) { padding: 14px 16px 14px 0; border-bottom: 1px solid #dcdcdc; text-align: left; vertical-align: top; }
+.legal-page thead th { padding-top: 0; color: #595959; font-weight: 400; font-size: 14px; }
+.legal-page tbody th { width: 34%; font-weight: 500; }
+
+/* Room for both buttons next to the name; on the narrowest phones only the logo stays */
+@media (max-width: 640px) { .hero header { gap: 12px; } .hero .brand { gap: 10px; } .hero .pill { padding: 0 16px; } }
+@media (max-width: 900px) { .foot { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  .foot { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .foot ul { display: flex; gap: 24px; }
+  footer nav a { padding-top: 0; }
+  /* each row of the table becomes a small list */
+  .legal-page thead { display: none; }
+  .legal-page :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .legal-page tr { padding: 16px 0; border-bottom: 1px solid #dcdcdc; }
+  .legal-page :is(tbody th, td) { width: auto; padding: 0; border: 0; }
+  .legal-page td { margin-top: 6px; }
+  .legal-page td::before { content: attr(data-label) ': '; color: #595959; }
+}
+@media (max-width: 370px) { .hero .brand { gap: 0; font-size: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .pick, .answer, .on .answer { transition: none; }
+}

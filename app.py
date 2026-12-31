@@ -80,6 +80,9 @@ STEPS = {  # what the student sees while a tool runs
 }
 
 
+REPORT_GONE = "The full report isn't saved. Add the PDF again to see it."
+
+
 class Live:
     """Inside an assistant bubble: a status line while the agent works, then the answer as it arrives."""
 
@@ -128,11 +131,14 @@ def finish(prompt: str, turn: agent.Turn, live: Live) -> None:
     live.place.markdown(turn.text)  # replaces the streamed text, or a partial one when the turn failed
     st.session_state.interaction_id = turn.interaction_id
     st.session_state.messages.append({"role": "assistant", "content": turn.text, "places": list(turn.places)})
+    if turn.report:
+        st.session_state.messages[-1]["report"] = contract.report(st.session_state.contract)
+        st.markdown(st.session_state.messages[-1]["report"])
     if turn.places:
         draw_map(st.session_state.messages[-1]["places"], key=f"map-{len(st.session_state.messages) - 1}")
     if user_id and turn.ok:
         try:
-            db.save_turn(user_id, st.session_state.chat_id, prompt, turn.text, turn.places)
+            db.save_turn(user_id, st.session_state.chat_id, prompt, turn.text, turn.places, bool(turn.report))
         except db.Error:
             st.warning("Couldn't save this message to your chat history.")
         else:
@@ -168,6 +174,10 @@ for i, msg in enumerate(st.session_state.messages):
         st.markdown(msg["content"])
         if msg["role"] == "assistant":
             st.empty()  # same slot as Live's status line; otherwise the old text stays visible, greyed out
+        if msg.get("report"):
+            st.markdown(msg["report"])
+        elif msg.get("checked_contract"):
+            st.caption(REPORT_GONE]
         if msg.get("places"):
             draw_map(msg["places"], key=f"map-{i}")
 

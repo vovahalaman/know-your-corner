@@ -16,3 +16,9 @@ __pycache__/
 data/gtfs_pt/
 *.osm.pbf
 /.streamlit/
+
+# Frontend
+node_modules/
+/frontend/dist/
+# Gotham Pro is a paid font: get the files from the team, never push them
+/frontend/public/fonts/

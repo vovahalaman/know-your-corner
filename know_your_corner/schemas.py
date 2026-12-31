@@ -68,32 +68,30 @@ RedFlagKind = Literal[
     "undefined_fees", "entry_without_notice", "short_deadline_loses_rights",
     "rules_changeable_by_landlord", "belongings_abandoned", "missing_annex",
 ]
-VersionTopic = Literal["rent", "deposit", "dates", "notice", "fees", "other"]
-
-
-class RedFlag(BaseModel):
-    kind: RedFlagKind = Field(description=(
-        "undefined_fees: a payment with no stated purpose or amount, or fees 'to be agreed'; "
-        "entry_without_notice: the landlord may enter without giving notice; "
-        "short_deadline_loses_rights: the tenant loses a right if they don't act within a few days; "
-        "rules_changeable_by_landlord: house rules the landlord can change at any time; "
-        "belongings_abandoned: the tenant's belongings can be treated as abandoned or thrown away; "
-        "missing_annex: the contract refers to an annex, such as an inventory, that isn't attached"
-    ))
-    clause: str | None = Field(description="The clause number as written, e.g. '7' or '5.2'; null if there is none")
 
 
 class Clause(BaseModel):
-    number: str | None = Field(description="The clause number as written, e.g. '9' or '5.2'; null if there is none")
+    number: str | None = Field(description=(
+        "The clause number in digits, e.g. '9' for 'Cláusula Nona' or 'Ninth Clause'; null if there is none"
+    ))
     title: str = Field(description="A few words on what it is about, e.g. 'Guests' or 'Deposit return'")
     summary: str = Field(description=(
-        "What the clause says, in plain English, keeping every amount, deadline, condition, permission and ban"
+        "What the clause says, in plain English, keeping every amount, deadline, condition, permission and ban. "
+        "Where it doesn't say what a payment is for, say so. In a contract in two languages, include what only one version says"
     ))
-
-
-class VersionDifference(BaseModel):
-    topic: VersionTopic
-    clause: str | None = Field(description="The clause number as written, e.g. '7'; null if there is none")
+    # Per clause, not one list for the whole contract: in a long contract the model skipped most of them.
+    risks: list[RedFlagKind] = Field(description=(
+        "Every one of these that a paragraph of this clause says; empty if none. "
+        "undefined_fees: a payment whose purpose or amount isn't stated, e.g. a paragraph that has the tenant pay a "
+        "sum at signing without saying what it is for, or costs 'to be agreed'; "
+        "entry_without_notice: the landlord or their staff may enter or inspect the room with no notice mentioned, while the "
+        "tenant is away, or without the tenant being able to object; "
+        "short_deadline_loses_rights: the tenant loses a right if they don't act within a few hours or days; "
+        "rules_changeable_by_landlord: the tenant must follow rules that the landlord may still set, change or communicate during "
+        "the contract; "
+        "belongings_abandoned: belongings left behind count as abandoned or can be thrown away at once, without a warning; "
+        "missing_annex: it refers to an annex that isn't in the document, other than an inventory"
+    ))
 
 
 class Contract(BaseModel):
@@ -105,14 +103,18 @@ class Contract(BaseModel):
     end_date: str | None = Field(description="YYYY-MM-DD, the end of the initial term")
     tenant_notice_days: int | None = Field(description="Days of notice the tenant must give to leave before the end")
     late_fee_percent: float | None = Field(description="Penalty for paying rent late, in percent of the rent owed")
-    late_fee_grace_days: int | None = Field(description="Days of delay after the due date before the late-payment penalty applies")
-    tenant_min_stay_months: int | None = Field(description="Months from the start during which the tenant may not leave early")
+    late_fee_grace_days: int | None = Field(description="Days of delay before the late-payment penalty applies, only if the contract gives a number; else null")
+    tenant_min_stay_months: float | None = Field(description=(
+        "Months from the start during which the tenant may not leave early, e.g. 4 for 'a third of the term' of a 12-month contract"
+    ))
+    renews: bool | None = Field(description="False if the contract says it ends on its end date without renewing")
     tenant_nonrenewal_notice_days: int | None = Field(description="Days of notice the tenant must give to stop the contract renewing")
     landlord_nonrenewal_notice_days: int | None = Field(description="Days of notice the landlord must give to stop the contract renewing")
     rent_increase_percent_per_year: float | None = Field(description="Fixed yearly rent increase in percent, if the contract sets one")
     landlord_is_owner: bool | None = Field(description="False if the person renting out the room is not the owner (subletting)")
     sublet_written_authorization: bool | None = Field(description="True if the owner's written permission to sublet is stated or attached")
-    bills_included: bool | None = Field(description="True if the rent includes electricity, gas and water bills")
+    bills_included: bool | None = Field(description="True if the rent includes electricity, gas and water bills, even up to a limit")
+    bills_limit: float | None = Field(description="EUR per person per month up to which the bills are included; null if no limit is stated")
     states_temporary_reason: bool = Field(description=(
         "The contract says the stay is temporary for a stated reason, such as studies, work or tourism (fins transitórios)"
     ))
@@ -123,14 +125,13 @@ class Contract(BaseModel):
     mentions_receipts: bool = Field(description="Rent receipts or registration with Finanças are mentioned")
     has_inventory: bool = Field(description=(
         "True if an inventory or condition report listing the items appears anywhere in the document, "
-        "e.g. as an annex at the end; False if it is only mentioned"
+        "e.g. as an annex at the end; False if it is only mentioned. A list of prices for lost or damaged items isn't an inventory"
     ))
-    red_flags: list[RedFlag] = Field(description="Only clauses that clearly say one of these things; empty if none")
     two_language_versions: bool = Field(description="The contract is written in two languages, e.g. Portuguese and English")
-    version_differences: list[VersionDifference] = Field(
-        description="Clauses where the two language versions say different things; empty if they match or there is one language"
-    )
-    clauses: list[Clause] = Field(description="Every clause, annex and house rule, in order")
+    price_list: list[str] = Field(description=(
+        "Every line of a price list or table of fines, with its price, e.g. 'Lost bedroom key: €40'; empty if there is none"
+    ))
+    clauses: list[Clause] = Field(description="Every clause, annex and house rule, in order; once each, also when it is in two languages")
 
 
 class ListNeighborhoodsArgs(BaseModel):
