@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { AnswerText } from './AnswerText'
 import { ask, type Place } from './api'
 import { Icon } from './Icon'
+import { PlacesMap } from './PlacesMap'
 import { steadyText } from './steadyText'
 
 type Turn = {
@@ -30,6 +31,19 @@ const STEPS: Record<string, string> = {
   forget_profile: 'Updating what I remember',
   analyse_contract: 'Checking your contract against the law',
   get_contract_clauses: 'Looking through your contract',
+}
+
+function Reply({ turn }: { turn: Turn }) {
+  const [hot, setHot] = useState<string>() // the place the mouse is on
+  return (
+    <>
+      <div className="reply" aria-live="polite" aria-busy={turn.busy}>
+        {turn.text && <AnswerText text={turn.text} writing={turn.busy} onPoint={setHot} />}
+        {turn.error && <p>{turn.error}</p>}
+      </div>
+      {turn.places.length > 0 && <PlacesMap places={turn.places} hot={hot} />}
+    </>
+  )
 }
 
 export function Conversation() {
@@ -94,6 +108,8 @@ export function Conversation() {
               <button type="button" className="starter" onClick={() => send('Help me find a neighborhood.')}>
                 <span className="pic" aria-hidden="true">
                   <img src="/map-card.jpg" alt="" />
+                  <span className="pin" style={{ left: '50%', top: '66%' }}><i /><b>Anjos</b></span>
+                  <span className="pin left" style={{ left: '40%', top: '26%' }}><i /><b>Arroios</b></span>
                 </span>
                 <span className="words">
                   <strong>Find a neighborhood</strong>
@@ -117,10 +133,7 @@ export function Conversation() {
                   <p role="status">
                     {turn.status && <span className="step"><span>{turn.status}</span></span>}
                   </p>
-                  <div className="reply" aria-live="polite" aria-busy={turn.busy}>
-                    {turn.text && <AnswerText text={turn.text} writing={turn.busy} />}
-                    {turn.error && <p>{turn.error}</p>}
-                  </div>
+                  <Reply turn={turn} />
                   {last && turn.error && (
                     <button type="button" className="chip" onClick={() => send(turn.question, turns.slice(0, -1))}>
                       Try again

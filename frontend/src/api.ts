@@ -4,6 +4,9 @@ export type Place = { name: string; lat: number; lon: number; kind: 'neighborhoo
 export type Answer = { text: string; interaction_id: string | null; places: Place[] }
 type Progress = { tool?: string; text?: string }
 
+/** The agent may write "Anjos" for the place that the data calls "Anjos / Intendente". */
+export const isPlace = (place: Place, written: string) => [place.name, ...place.name.split(/ \/ | \(/)].includes(written)
+
 const FAILED = 'I couldn’t get an answer. Check your connection and try again.'
 
 /** Sends a question. Calls onProgress while the answer is being written, then returns it, or why it failed. */

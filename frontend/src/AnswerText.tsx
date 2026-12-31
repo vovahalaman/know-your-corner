@@ -57,10 +57,12 @@ function Formatted({ text }: { text: string }) {
   )
 }
 
-export function AnswerText({ text, writing }: { text: string; writing: boolean }) {
+type Props = { text: string; writing: boolean; onPoint: (place?: string) => void }
+
+export function AnswerText({ text, writing, onPoint }: Props) {
   return toBlocks(writing ? text.replace(UNFINISHED, '') : text).map((block, i) =>
     block.kind === 'place' ? (
-      <section key={i} className="place">
+      <section key={i} className="place" onMouseEnter={() => onPoint(block.name)} onMouseLeave={() => onPoint()}>
         <div className="place-head">
           <h3>{block.name}</h3>
           <p className="facts">{block.facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
