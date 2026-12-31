@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { AnswerText } from './AnswerText'
 import { ask, type Place } from './api'
 import { Icon } from './Icon'
+import { steadyText } from './steadyText'
 
 type Turn = {
   question: string
@@ -42,13 +43,19 @@ export function Conversation() {
   async function send(question: string, before = turns) {
     const change = (part: Partial<Turn>) => setTurns((all) => [...all.slice(0, -1), { ...all.at(-1)!, ...part }])
     setTurns([...before, { question, status: 'Thinking', text: '', places: [], busy: true }])
+    const writer = steadyText((shown) => change({ status: undefined, text: shown }))
     const answer = await ask({ chat_id: chatId, text: question, interaction_id: interactionId.current }, (progress) => {
-      if (progress.tool) change({ status: STEPS[progress.tool] ?? 'Looking things up', text: '' })
-      if (progress.text) change({ status: undefined, text: progress.text })
+      if (progress.text) return writer.write(progress.text)
+      writer.stop()
+      change({ status: STEPS[progress.tool!] ?? 'Looking things up', text: '' })
     })
-    if ('error' in answer) return change({ busy: false, status: undefined, text: '', error: answer.error })
+    if ('error' in answer) {
+      writer.stop()
+      return change({ busy: false, status: undefined, text: '', error: answer.error })
+    }
     interactionId.current = answer.interaction_id
-    change({ busy: false, status: undefined, text: answer.text, places: answer.places })
+    await writer.finish(answer.text)
+    change({ busy: false, places: answer.places })
   }
 
   // A question typed on the homepage is asked once, and not again after a reload.
@@ -110,7 +117,7 @@ export function Conversation() {
                     {turn.status && <span className="step">{turn.status}<span className="caret" /></span>}
                   </p>
                   <div className="reply" aria-live="polite" aria-busy={turn.busy}>
-                    {turn.text && <AnswerText text={turn.text} />}
+                    {turn.text && <AnswerText text={turn.text} writing={turn.busy} />}
                     {turn.error && <p>{turn.error}</p>}
                   </div>
                   {last && turn.error && (
