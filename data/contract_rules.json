@@ -257,6 +257,13 @@
           }
         ]
       },
+      "when": [
+        {
+          "field": "renews",
+          "op": "==",
+          "value": true
+        }
+      ],
       "severity_if_failed": "ask",
       "status": "in_force",
       "source": "Código Civil art. 1098.º n.º 1",
@@ -302,6 +309,13 @@
           }
         ]
       },
+      "when": [
+        {
+          "field": "renews",
+          "op": "==",
+          "value": true
+        }
+      ],
       "severity_if_failed": "ask",
       "status": "in_force",
       "source": "Código Civil art. 1097.º n.º 1",

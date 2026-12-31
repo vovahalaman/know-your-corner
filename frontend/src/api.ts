@@ -1,10 +1,20 @@
 // Every call to the Python server.
 
 export type Place = { name: string; lat: number; lon: number; kind: 'neighborhood' | 'campus' }
+export type Finding = { text: string; action: string | null; source: string | null }
+export type Report = {
+  facts: Record<string, string>
+  over_limit: Finding[]
+  ask: Finding[]
+  ai_spotted: Finding[]
+  unchecked: string[]
+  checked_on: string
+}
 export type Answer = {
   text: string
   interaction_id: string | null
   places: Place[]
+  report?: Report // the contract was checked
   pending?: string // set: text is a yes/no question, and this goes back to Python with the answer
   saved?: boolean // only for a logged-in user
 }
@@ -37,7 +47,7 @@ async function get<T>(...args: Parameters<typeof call>) {
 
 export type Me = { name: string | null; login: boolean } // login: false when Google login is not set up
 export type ChatTitle = { id: string; title: string }
-export type OldTurn = { question: string; text: string; places: Place[] }
+export type OldTurn = { question: string; text: string; places: Place[]; checked_contract: boolean }
 export type SavedPlace = { name: string; rent: { min: number; max: number } | null }
 
 export const getMe = () => get<Me>('/api/me')
@@ -54,13 +64,29 @@ export async function logOut() {
 
 const FAILED = 'I couldn’t get an answer. Check your connection and try again.'
 
+/** What Python read from a contract. The page only passes it on with each question. */
+export type Contract = { is_rental_contract: boolean }
+
+export async function readContract(chatId: string, pdf: File): Promise<Contract | undefined> {
+  try {
+    const response = await fetch(`/api/contract?chat_id=${chatId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/pdf' },
+      body: pdf,
+    })
+    if (response.ok) return await response.json()
+  } catch {} // the chat says that it didn't work
+}
+
+type Question = { chat_id: string; text: string; interaction_id: string | null; contract?: Contract }
+
 /** Sends a question. */
-export const ask = (question: { chat_id: string; text: string; interaction_id: string | null }, onProgress: OnProgress) =>
+export const ask = (question: Question, onProgress: OnProgress) =>
   stream('/api/chat', question, onProgress)
 
 /** Answers a yes/no question from the agent. */
-export const confirm = (pending: string, approved: boolean, onProgress: OnProgress) =>
-  stream('/api/confirm', { pending, approved }, onProgress)
+export const confirm = (decision: { pending: string; approved: boolean; contract?: Contract }, onProgress: OnProgress) =>
+  stream('/api/confirm', decision, onProgress)
 
 /** Calls onProgress while the answer is being written, then returns it, or why it failed. */
 async function stream(path: string, body: object, onProgress: OnProgress): Promise<Answer | { error: string }> {

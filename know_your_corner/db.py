@@ -29,8 +29,11 @@ def _chats() -> Collection:
 
 
 # Every query filters on user_id, so a user can only reach their own chats.
-def save_turn(user_id: str, chat_id: str, question: str, answer: str, places: Sequence[dict[str, Any]] = ()) -> None:
-    reply = {"role": "assistant", "content": answer} | ({"places": list(places)} if places else {})
+def save_turn(user_id: str, chat_id: str, question: str, answer: str, places: Sequence[dict[str, Any]] = (),
+              checked_contract: bool = False) -> None:
+    """checked_contract: the answer had a contract report. Only that fact is saved, never the report."""
+    reply = ({"role": "assistant", "content": answer} | ({"places": list(places)} if places else {})
+             | ({"checked_contract": True} if checked_contract else {}))
     _chats().update_one(
         {"_id": chat_id, "user_id": user_id},
         {

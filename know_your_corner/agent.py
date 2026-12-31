@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from know_your_corner import db, llm, prompts, store, tools, tracing
+from know_your_corner.contract import card
 from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
@@ -41,6 +42,7 @@ class Turn:
     ok: bool
     pending: Pending | None = None  # set: text is a yes/no question, nothing has been deleted yet
     places: tuple[dict[str, Any], ...] = ()  # pins for a map: {"name", "lat", "lon", "kind": "neighborhood" | "campus"}
+    report: dict[str, Any] | None = None  # the contract was checked: contract.card(), shown under the answer. Not sent to Langfuse
 
 
 MAX_PLACES = 5
@@ -139,6 +141,7 @@ def _run(
     # pinned on the map: the saved campus, unless a tool names another this turn; saved as "Name (Institution)"
     saved = (profile or {}).get("campus")
     campus = next((c.name for c in store.campuses() if saved == f"{c.name} ({c.institution})"), None)
+    report = None
     for _ in range(MAX_ROUNDS):
         try:
             reply = llm.send(
@@ -161,6 +164,8 @@ def _run(
                     result = tools.run_tool(call.name, call.arguments, user_id, contract=contract)
                     logged = "[not logged]" if call.name in llm.PRIVATE_TOOLS and "error" not in result else result
                     obs.update(output=logged, metadata={"call_id": call.id}, level="WARNING" if "error" in result else None)
+                if call.name == "analyse_contract" and "error" not in result:
+                    report = card(contract)
                 if isinstance(result.get("campus"), str):
                     campus = result["campus"]
                 if "needs_confirmation" in result:
@@ -178,7 +183,7 @@ def _run(
             log.warning("unusable reply: status=%s, text length=%d", reply.status, len(reply.text))
             return Turn(FALLBACK, previous_interaction_id, ok=False)
 
-        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus))
+        return Turn(reply.text, reply.interaction_id, ok=True, places=_places(reply.text, campus), report=report)
 
     log.warning("stopped after %d rounds", MAX_ROUNDS)
     return Turn(TOO_MANY_ROUNDS, previous_interaction_id, ok=False)

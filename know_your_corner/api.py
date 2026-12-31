@@ -18,9 +18,11 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from itsdangerous import BadSignature, URLSafeSerializer
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.sessions import SessionMiddleware
 
-from know_your_corner import agent, config, db, llm, tools
+from know_your_corner import agent, config, contract, db, llm, tools
+from know_your_corner.schemas import Contract
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="Know Your Corner")
@@ -109,11 +111,13 @@ def _finished(turn: agent.Turn, user_id: str | None, chat_id: str, question: str
     if not turn.ok:
         return {"error": turn.text}
     answer = {"text": turn.text, "interaction_id": turn.interaction_id, "places": turn.places}
+    if turn.report:
+        answer["report"] = turn.report
     if turn.pending:
         answer["pending"] = pending_box.dumps([user_id, chat_id, question, asdict(turn.pending)])
     elif user_id:
         try:
-            db.save_turn(user_id, chat_id, question, turn.text, turn.places)
+            db.save_turn(user_id, chat_id, question, turn.text, turn.places, bool(turn.report))
             answer["saved"] = True
         except db.Error:
             log.exception("could not save the turn")
@@ -147,6 +151,7 @@ class Question(BaseModel):
     chat_id: UUID
     text: str = Field(min_length=1, max_length=4000)
     interaction_id: str | None = None  # from the previous answer, so the agent remembers the chat
+    contract: Contract | None = None  # from /api/contract: the page keeps it, the server doesn't
 
 
 # shortcut: there is no limit on questions, add one before this goes online
@@ -160,7 +165,8 @@ def chat(q: Question, user_id: Visitor) -> StreamingResponse:
             log.exception("could not load the history")
 
     def run(**callbacks) -> agent.Turn:
-        return agent.handle(q.text, q.interaction_id, history=history, user_id=user_id, session_id=str(q.chat_id), **callbacks)
+        return agent.handle(q.text, q.interaction_id, history=history, user_id=user_id, session_id=str(q.chat_id),
+                            contract=q.contract, **callbacks)
 
     return _stream(run, user_id, str(q.chat_id), q.text)
 
@@ -168,6 +174,7 @@ def chat(q: Question, user_id: Visitor) -> StreamingResponse:
 class Decision(BaseModel):
     pending: str
     approved: bool
+    contract: Contract | None = None
 
 
 @app.post("/api/confirm")
@@ -182,7 +189,7 @@ def confirm(d: Decision, user_id: User) -> StreamingResponse:
     pending = agent.Pending(**data | {"calls": [llm.ToolCall(**call) for call in data["calls"]]})
 
     def run(**callbacks) -> agent.Turn:
-        return agent.confirm(pending, d.approved, user_id, **callbacks)
+        return agent.confirm(pending, d.approved, user_id, contract=d.contract, **callbacks)
 
     return _stream(run, user_id, chat_id, question)
 
@@ -197,13 +204,36 @@ def load_chat(chat_id: UUID, user_id: User) -> list[dict[str, Any]]:
     messages = db.load_chat(user_id, str(chat_id))
     if not messages:
         raise HTTPException(404, "No such chat")
-    return [{"question": q["content"], "text": a["content"], "places": a.get("places", [])}
+    return [{"question": q["content"], "text": a["content"], "places": a.get("places", []),
+             "checked_contract": a.get("checked_contract", False)}
             for q, a in zip(messages[::2], messages[1::2])]
 
 
 @app.delete("/api/chats/{chat_id}", status_code=204)
 def delete_chat(chat_id: UUID, user_id: User) -> None:
     db.delete_chat(user_id, str(chat_id))
+
+
+# Contracts
+
+
+MAX_PDF = 10 * 1024 * 1024  # bytes
+
+
+@app.post("/api/contract")
+async def read_contract(request: Request, chat_id: UUID) -> Contract:
+    """The body is the PDF itself. Nothing is stored: the facts go back to the page, which sends them with each question."""
+    pdf = bytearray()
+    async for part in request.stream():
+        pdf += part
+        if len(pdf) > MAX_PDF:
+            raise HTTPException(413, "The PDF is larger than 10 MB")
+    if not pdf.startswith(b"%PDF-"):  # the file's name alone proves nothing
+        raise HTTPException(415, "Not a PDF")
+    result = await run_in_threadpool(contract.read, bytes(pdf), str(chat_id))
+    if result is None:
+        raise HTTPException(502, "The contract could not be read")
+    return result
 
 
 # Saved places

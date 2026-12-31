@@ -72,6 +72,7 @@ def read_pdf(
                 {"type": "text", "text": "Extract the contract's details."},
             ],
             response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+            generation_config={"thinking_level": "medium"},  # without it, risky clauses of a long contract are missed
             store=False,
         )
         # no output either: the answer comes from the contract
