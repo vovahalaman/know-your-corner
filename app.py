@@ -66,6 +66,7 @@ STEPS = {  # what the student sees while a tool runs
     "list_neighborhoods": "🏘️ Looking through neighborhoods…",
     "get_neighborhood": "🏘️ Reading about the neighborhood…",
     "direct_routes": "🚇 Checking commute times…",
+    "compare_neighborhoods": "📊 Comparing neighborhoods…",
     "list_residences": "🏠 Looking up student residences…",
     "get_living_costs": "💶 Checking living costs…",
     "get_safety_info": "🛡️ Checking safety information…",
@@ -171,10 +172,12 @@ with st.sidebar:
 for i, msg in enumerate(st.session_state.messages):
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+        if msg["role"] == "assistant":
+            st.empty()  # same slot as Live's status line; otherwise the old text stays visible, greyed out
         if msg.get("report"):
             st.markdown(msg["report"])
         elif msg.get("checked_contract"):
-            st.caption(REPORT_GONE)
+            st.caption(REPORT_GONE]
         if msg.get("places"):
             draw_map(msg["places"], key=f"map-{i}")
 

@@ -158,6 +158,14 @@ class DirectRoutesArgs(BaseModel):
     campus: str = Field(description="University, school or campus, e.g. 'NOVA IMS'")
 
 
+class CompareNeighborhoodsArgs(BaseModel):
+    neighborhoods: list[str] = Field(
+        min_length=2, max_length=3, description="The two or three neighborhoods to compare, e.g. ['Arroios', 'Benfica']"
+    )
+    campus: str | None = Field(None, description="Where the user studies, e.g. 'NOVA IMS'; adds commute times")
+    max_room_rent: int | None = Field(None, description="The user's budget in EUR per month, if they stated one; adds budget_fit")
+
+
 class ListResidencesArgs(BaseModel):
     max_price: int | None = Field(None, description="Only residences whose cheapest option is at or below this many EUR per month")
     neighborhood: str | None = Field(None, description="Only residences in this neighborhood, e.g. 'Benfica'")
