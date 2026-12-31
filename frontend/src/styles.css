@@ -32,7 +32,7 @@ a { color: inherit; }
 .typed { white-space: nowrap; }
 .caret { display: inline-block; width: .07em; height: .78em; margin-left: .05em; background: #fff; vertical-align: -.06em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero-text > p { margin-top: clamp(20px, 2.4vw, 32px); max-width: 28em; font-weight: 500; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; text-wrap: balance; }
+.hero-text > p { margin-top: clamp(20px, 2.4vw, 32px); max-width: 28em; font-weight: 500; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; text-wrap: balance; text-shadow: 0 0 14px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.35); } /* readable over the bright shots */
 .ask { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 600px; margin-top: clamp(28px, 3vw, 44px); padding: 8px 8px 8px clamp(20px, 6vw, 28px); border-radius: 999px; background: #fff; color: #000; }
 .ask input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; }
 .ask input:focus-visible { outline: 0; }

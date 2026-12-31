@@ -140,7 +140,7 @@ export function Conversation({ chatId, saved, name, onAnswer, isSaved, onSave }:
         contract.current = undefined // a new file replaces the old one, even if it can't be read
         onProgress({ tool: 'read_contract' })
         const facts = await readContract(chatId, pdf)
-        if (!facts) return { error: 'I couldn’t read that contract. Please try again.' }
+        if ('error' in facts) return facts
         if (!facts.is_rental_contract) {
           return { text: 'That doesn’t look like a rental contract.', interaction_id: interactionId.current, places: [] }
         }

@@ -64,18 +64,25 @@ export async function logOut() {
 
 const FAILED = 'I couldn’t get an answer. Check your connection and try again.'
 
+/** Status 429 is the daily limit: Python sends the sentence to show. */
+const whyNot = async (response: Response, otherwise: string): Promise<string> =>
+  response.status === 429 ? (await response.json()).detail : otherwise
+
 /** What Python read from a contract. The page only passes it on with each question. */
 export type Contract = { is_rental_contract: boolean }
 
-export async function readContract(chatId: string, pdf: File): Promise<Contract | undefined> {
+export async function readContract(chatId: string, pdf: File): Promise<Contract | { error: string }> {
+  const unread = 'I couldn’t read that contract. Please try again.'
   try {
     const response = await fetch(`/api/contract?chat_id=${chatId}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/pdf' },
       body: pdf,
     })
-    if (response.ok) return await response.json()
-  } catch {} // the chat says that it didn't work
+    return response.ok ? await response.json() : { error: await whyNot(response, unread) }
+  } catch {
+    return { error: unread }
+  }
 }
 
 type Question = { chat_id: string; text: string; interaction_id: string | null; contract?: Contract }
@@ -96,7 +103,7 @@ async function stream(path: string, body: object, onProgress: OnProgress): Promi
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     })
-    if (!response.ok || !response.body) return { error: FAILED }
+    if (!response.ok || !response.body) return { error: await whyNot(response, FAILED) }
 
     // Python sends one line of JSON per event. A piece of the stream can end in the middle of a line.
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()

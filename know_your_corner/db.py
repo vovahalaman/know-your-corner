@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from functools import cache
 from typing import Any
 
-from pymongo import MongoClient
+from pymongo import MongoClient, ReturnDocument
 from pymongo.collection import Collection
 from pymongo.errors import PyMongoError
 
@@ -94,6 +94,23 @@ def update_profile(user_id: str, fields: dict[str, Any]) -> None:
 
 def forget_profile(user_id: str, fields: list[str]) -> None:
     _users().update_one({"_id": user_id}, {"$unset": dict.fromkeys(fields, "")})
+
+
+# Questions per day: {"_id": "2026-12-31 <who>", "day", "count"}. MongoDB deletes each one after two days.
+@cache
+def _usage() -> Collection:
+    usage = client()["know_your_corner"]["usage"]
+    usage.create_index("day", expireAfterSeconds=2 * 24 * 60 * 60)
+    return usage
+
+
+def count_question(who: str) -> int:
+    """Adds one question for today and returns how many that makes."""
+    day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    return _usage().find_one_and_update(
+        {"_id": f"{day:%Y-%m-%d} {who}"}, {"$inc": {"count": 1}, "$set": {"day": day}},
+        upsert=True, return_document=ReturnDocument.AFTER,
+    )["count"]
 
 
 if __name__ == "__main__":
