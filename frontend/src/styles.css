@@ -36,7 +36,7 @@ a { color: inherit; }
 .ask { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 600px; margin-top: clamp(28px, 3vw, 44px); padding: 8px 8px 8px clamp(20px, 6vw, 28px); border-radius: 999px; background: #fff; color: #000; }
 .ask input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; }
 .ask input:focus-visible { outline: 0; }
-.ask input::placeholder { color: #595959; opacity: 1; }
+.ask input::placeholder { color: #595959; opacity: 1; letter-spacing: -.02em; }
 .ask button { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #000; color: #fff; }
 .pause { position: absolute; left: var(--side); bottom: 16px; min-height: 44px; font-weight: 500; font-size: 15px; }
 

@@ -56,7 +56,11 @@ export function Sidebar({ me, chats, places, failed, current, onNew, onOpen, onD
                       <Icon name="more" width={4.4} />
                     </button>
                     <div id={`menu-${chat.id}`} popover="auto" className="menu">
-                      <button type="button" popoverTarget={`menu-${chat.id}`} popoverTargetAction="hide" onClick={() => { setProblem(false); setDeleting(chat) }}>
+                      <button type="button" onClick={(e) => {
+                        e.currentTarget.parentElement!.hidePopover() // first, so the dialog gives the keyboard back to the ··· button
+                        setProblem(false)
+                        setDeleting(chat)
+                      }}>
                         Delete
                       </button>
                     </div>
